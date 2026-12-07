@@ -1,17 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Shared machinery for the v3 pipeline: paths, config loading, and applying the config to
-the core pipeline's plant model *before* its controller is imported.
-
-Why order matters. `mpc2` (its controller) computes every rating, the battery energy, the
-tank energy, the voltage sensitivities and the device buses once, at import time, from the
-plant module. So sizes, locations and capacitors are patched onto the plant module first, and
-only then is anything that imports `mpc2` loaded.
-
-Why dataclass defaults are patched and not class attributes. `BESSParams` and `HFCParams` are
-dataclasses. Assigning `HFCParams.P_FC_max = x` (what 00_config/plant_sizes.py does) changes
-the class attribute but NOT the default the generated __init__ uses, so `HFCParams()` still
-returns the delivered 1 MW. This module rewrites the __init__ defaults instead, and checks it.
-"""
 import importlib.util
 import inspect
 import io
@@ -22,8 +8,8 @@ import sys
 import numpy as np
 
 LIB = os.path.dirname(os.path.abspath(__file__))
-V3 = os.path.dirname(LIB)
-TREE = os.path.join(V3, "_tree")
+ROOT = os.path.dirname(LIB)
+TREE = os.path.join(ROOT, "_tree")
 PAPER = os.path.join(TREE, "paper", "main", "journal")
 J = os.path.join(TREE, "Journal_")
 DELIVERED_FORECASTS = os.path.join(J, "Fix", "forecasts")
@@ -34,7 +20,6 @@ DELIVERED = {"A_PV_m2": 10160.0, "PV_MWp": 0.18 * 10160.0 / 1000.0, "WIND_MW": 3
              "C_rated_Ah": 8000.0, "BESS_usable_MWh": None}
 
 
-# ───────────────────────────────────────────────────────────── config
 def load_config(path):
     spec = importlib.util.spec_from_file_location("v3_config", path)
     cfg = importlib.util.module_from_spec(spec)
@@ -77,12 +62,7 @@ def forecast_dir(run_dir, cfg):
 
 
 def prepare_forecasts(run_dir, cfg, years):
-    """Write rescaled copies of the forecasts when ratings or load differ from plant B.
-
-    The forecaster normalises every channel by its rating, so a resized plant's forecast is the
-    delivered forecast times the rating ratio (the core pipeline measured this to float32 rounding,
-    Fix/code/forecast_equivariance.py). No retraining is needed.
-    """
+    """Write rescaled copies of the forecasts when ratings or load differ from plant B."""
     d = forecast_dir(run_dir, cfg)
     if d == DELIVERED_FORECASTS:
         return d
@@ -98,7 +78,6 @@ def prepare_forecasts(run_dir, cfg, years):
     return d
 
 
-# ───────────────────────────────────────────────────────────── patch helpers
 def set_defaults(func, **kw):
     """Rewrite the default values of named keyword parameters of a function."""
     params = [p for p in inspect.signature(func).parameters.values()
@@ -121,7 +100,7 @@ _BOOT = {}
 
 
 def bootstrap(cfg, run_dir, hours=None):
-    """Apply the config to the plant, then import the controller stack. Idempotent."""
+    """Apply the config to the plant, then import the controller stack."""
     if _BOOT:
         return _BOOT
     os.environ.setdefault("PYTHONDONTWRITEBYTECODE", "1")
@@ -165,8 +144,18 @@ def bootstrap(cfg, run_dir, hours=None):
             return d
         W.build = build_load_scaled
 
-    # 4. the core pipeline's settings: plant split, guard band, forecast location
+    import tariff4 as G4
+    if G4.enabled(cfg):
+        import voltagefix as _VF
+        _off = lambda *a, **k: False                     # noqa: E731
+        _VF.apply = lambda *a, **k: {"disabled": "grid-connected (v4)"}
+        _VF.patch_scoring = _off
+        _VF.patch_planner_class = _off
+        _VF.patch_plant_scoring = _off
     import settings
+    if G4.enabled(cfg):
+        settings.VOLTAGE_SHED_FIX = False
+        settings.CURTAIL_FIX = False
     sc = scales(cfg)
     settings.PLANT_B = True
     settings.PLANT_SPLIT = (sc["pv_scale"], sc["wind_scale"])
@@ -181,12 +170,28 @@ def bootstrap(cfg, run_dir, hours=None):
     import indicators as IND
     set_defaults(S3.set_bess, c_rated=c_rated, p_max=float(cfg.BESS_P_MW) * 1e6)
     settings.apply()
+    import ubound as _UB
+    _UB.NET_BOUNDS[0] = bool(getattr(cfg, "PLANNER_NET_BOUNDS", False))
+    _UB.GROSS_CHARGE[0] = bool(getattr(cfg, "PLANNER_GROSS_CHARGE", False))
 
     def _fc(year, mode="v3"):
         return np.load(os.path.join(fdir, "forecast_residual_%d.npy" % year))
     S3.FC.forecasts = _fc
 
     import network_profiles as NP                       # applies the scoring corrections
+    if G4.enabled(cfg):
+        import curtailfix as _CF
+
+        def _delivered_all(tr):                          # exported, not curtailed
+            pv = np.asarray(tr["P_pv"], float)
+            wd = np.asarray(tr["P_wind"], float)
+            return pv, wd, np.zeros_like(pv)
+        _CF.delivered = _delivered_all
+        G4.wrap_indicators(IND, cfg, M2)
+        import drl_env as _E
+        G4.patch_drl_reward(_E, cfg)
+        _E.PROD_DATA = fdir
+        S3.FC.forecasts = _fc                            # drl_env rebinds it on import
     _BOOT.update(W=W, m=m, M2=M2, S3=S3, IND=IND, NP=NP, settings=settings,
                  c_rated=c_rated, forecast_dir=fdir, forecasts=_fc)
     return _BOOT

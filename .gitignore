@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.npz
 *.npy
+code/_tree/
+code/runs/
+*.log.tmp

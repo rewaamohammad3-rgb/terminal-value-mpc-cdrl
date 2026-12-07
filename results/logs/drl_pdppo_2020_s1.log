@@ -1,0 +1,78 @@
+  agents: no guard_band.json, the cost limit stays at the literal 0.00376
+  MPC advisor network, trained on the MPC's day-ahead schedules of [2013, 2014, 2015, 2016]
+    advisor epoch   0  MSE vs MPC schedule 0.0527
+    advisor epoch 100  MSE vs MPC schedule 0.0055
+    advisor epoch 200  MSE vs MPC schedule 0.0040
+    advisor epoch 300  MSE vs MPC schedule 0.0033
+    advisor epoch 399  MSE vs MPC schedule 0.0029
+  behaviour cloning on the MPC's day-ahead schedules of [2013, 2014, 2015, 2016]
+    BC epoch   0  action MSE 0.0653
+    BC epoch  50  action MSE 0.0044
+    BC epoch 100  action MSE 0.0034
+    BC epoch 150  action MSE 0.0029
+    BC epoch 200  action MSE 0.0027
+    BC epoch 250  action MSE 0.0025
+    BC epoch 299  action MSE 0.0024
+    ep   0  (imitation policy)  val cost ratio 23.842 %
+    critic warm-up: 5 training years, policy held at the imitation policy
+    ep   5  train   -4801.8  val cost ratio 23.839 %  (best 23.839 @ ep 5)
+    ep  10  train   -4020.9  val cost ratio 23.826 %  (best 23.826 @ ep 10)
+    ep  15  train   -3662.3  val cost ratio 23.824 %  (best 23.824 @ ep 15)
+    ep  20  train   -4062.2  val cost ratio 23.824 %  (best 23.824 @ ep 15)
+    ep  25  train   -3725.2  val cost ratio 23.810 %  (best 23.810 @ ep 25)
+    ep  30  train   -3498.9  val cost ratio 23.821 %  (best 23.810 @ ep 25)
+    ep  35  train   -4180.9  val cost ratio 23.816 %  (best 23.810 @ ep 25)
+    ep  40  train   -4699.4  val cost ratio 23.816 %  (best 23.810 @ ep 25)
+    ep  45  train   -4680.3  val cost ratio 23.816 %  (best 23.810 @ ep 25)
+    ep  50  train   -4297.6  val cost ratio 23.839 %  (best 23.810 @ ep 25)
+    ep  55  train   -4871.9  val cost ratio 23.822 %  (best 23.810 @ ep 25)
+    ep  60  train   -3931.8  val cost ratio 23.844 %  (best 23.810 @ ep 25)
+    ep  65  train   -4803.3  val cost ratio 23.834 %  (best 23.810 @ ep 25)
+    ep  70  train   -4021.5  val cost ratio 23.846 %  (best 23.810 @ ep 25)
+    ep  75  train   -3660.9  val cost ratio 23.862 %  (best 23.810 @ ep 25)
+    ep  80  train   -4064.0  val cost ratio 23.844 %  (best 23.810 @ ep 25)
+    ep  85  train   -3725.6  val cost ratio 23.843 %  (best 23.810 @ ep 25)
+    ep  90  train   -3510.8  val cost ratio 23.859 %  (best 23.810 @ ep 25)
+    ep  95  train   -4170.7  val cost ratio 23.850 %  (best 23.810 @ ep 25)
+    ep 100  train   -4698.2  val cost ratio 23.823 %  (best 23.810 @ ep 25)
+    ep 105  train   -4677.9  val cost ratio 23.833 %  (best 23.810 @ ep 25)
+    ep 110  train   -4302.3  val cost ratio 23.828 %  (best 23.810 @ ep 25)
+    ep 115  train   -4857.4  val cost ratio 23.832 %  (best 23.810 @ ep 25)
+    ep 120  train   -3923.5  val cost ratio 23.831 %  (best 23.810 @ ep 25)
+    ep 125  train   -4795.6  val cost ratio 23.858 %  (best 23.810 @ ep 25)
+    ep 130  train   -4021.3  val cost ratio 23.843 %  (best 23.810 @ ep 25)
+    ep 135  train   -3655.0  val cost ratio 23.863 %  (best 23.810 @ ep 25)
+    ep 140  train   -4065.4  val cost ratio 23.846 %  (best 23.810 @ ep 25)
+    ep 145  train   -3726.5  val cost ratio 23.877 %  (best 23.810 @ ep 25)
+    ep 150  train   -3506.3  val cost ratio 23.868 %  (best 23.810 @ ep 25)
+    ep 155  train   -4180.6  val cost ratio 23.885 %  (best 23.810 @ ep 25)
+    ep 160  train   -4704.0  val cost ratio 23.887 %  (best 23.810 @ ep 25)
+    ep 165  train   -4682.0  val cost ratio 23.875 %  (best 23.810 @ ep 25)
+    ep 170  train   -4301.9  val cost ratio 23.888 %  (best 23.810 @ ep 25)
+    ep 175  train   -4871.8  val cost ratio 23.886 %  (best 23.810 @ ep 25)
+    ep 180  train   -3938.2  val cost ratio 23.885 %  (best 23.810 @ ep 25)
+    ep 185  train   -4805.3  val cost ratio 23.897 %  (best 23.810 @ ep 25)
+    ep 190  train   -4028.0  val cost ratio 23.880 %  (best 23.810 @ ep 25)
+    ep 195  train   -3662.1  val cost ratio 23.905 %  (best 23.810 @ ep 25)
+    ep 200  train   -4075.5  val cost ratio 23.907 %  (best 23.810 @ ep 25)
+    ep 205  train   -3730.1  val cost ratio 23.945 %  (best 23.810 @ ep 25)
+    ep 210  train   -3522.0  val cost ratio 23.927 %  (best 23.810 @ ep 25)
+    ep 215  train   -4181.8  val cost ratio 23.926 %  (best 23.810 @ ep 25)
+    ep 220  train   -4713.0  val cost ratio 23.914 %  (best 23.810 @ ep 25)
+    ep 225  train   -4694.4  val cost ratio 23.931 %  (best 23.810 @ ep 25)
+    ep 230  train   -4299.1  val cost ratio 23.915 %  (best 23.810 @ ep 25)
+    ep 235  train   -4878.5  val cost ratio 23.933 %  (best 23.810 @ ep 25)
+    ep 240  train   -3937.6  val cost ratio 23.910 %  (best 23.810 @ ep 25)
+    ep 245  train   -4805.9  val cost ratio 23.920 %  (best 23.810 @ ep 25)
+    ep 250  train   -4029.9  val cost ratio 23.931 %  (best 23.810 @ ep 25)
+    ep 255  train   -3659.6  val cost ratio 23.909 %  (best 23.810 @ ep 25)
+    ep 260  train   -4074.5  val cost ratio 23.911 %  (best 23.810 @ ep 25)
+    ep 265  train   -3730.5  val cost ratio 23.927 %  (best 23.810 @ ep 25)
+    ep 270  train   -3509.4  val cost ratio 23.900 %  (best 23.810 @ ep 25)
+    ep 275  train   -4167.9  val cost ratio 23.873 %  (best 23.810 @ ep 25)
+    ep 280  train   -4702.8  val cost ratio 23.863 %  (best 23.810 @ ep 25)
+    ep 285  train   -4681.4  val cost ratio 23.875 %  (best 23.810 @ ep 25)
+    ep 290  train   -4297.2  val cost ratio 23.846 %  (best 23.810 @ ep 25)
+    ep 295  train   -4873.8  val cost ratio 23.846 %  (best 23.810 @ ep 25)
+    ep 300  train   -3927.7  val cost ratio 23.834 %  (best 23.810 @ ep 25)
+DRL pdppo_2020_s1: cost ratio 29.942 % (exact 31.684 %), exact compliance 100.00 %, 16 min

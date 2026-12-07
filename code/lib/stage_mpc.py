@@ -1,17 +1,3 @@
-# -*- coding: utf-8 -*-
-"""One closed-loop MPC year, then exact DistFlow scoring of it.
-
-    python stage_mpc.py <run_dir> <year> [--hours N]
-
-Uses the core pipeline's controller unchanged: `run_stage3.run` (MPC2 + dispatch layer + voltage
-clip) with all four of its corrections applied through `settings.apply`, and its exact scorer
-`network_profiles.solve_distflow` (served-load and curtailment corrections included).
-
-Writes into <run_dir>/mpc/:
-    trace_<year>.npz     hourly plant record (also the residual DRL arm's reference)
-    network_<year>.npz   exact voltages per bus, branch flows, losses, linearised voltages
-    kpi_<year>.json      the study's indicators plus exact compliance and violation counts
-"""
 import os
 import sys
 import time
@@ -58,7 +44,7 @@ def main():
         extra = {}
         k = IND.clean(dayahead.run_mpc_year(b, cfg, year, hours=hours, capture=extra))
         cap["schedule"] = extra["schedule"]             # the committed 24 h plans, (N, 3)
-    else:                                               # its original: re-plan every hour
+    else:
         k = IND.clean(S3.run(year=year, forecast="v3", horizon=int(cfg.HORIZON), rho=0.01,
                              lam_v=10.0, lam_term=800.0, s_conv=float(cfg.S_CONV_MVA),
                              c_rated=b["c_rated"], p_max=float(cfg.BESS_P_MW) * 1e6,
@@ -98,7 +84,19 @@ def main():
              reverse_branches=int(np.sum((ex["P_br"] < -1e-6).any(0))),
              wall_minutes=(time.time() - t0) / 60.0,
              plant=core.plant_summary(b))
+    import tariff4 as G4
+    if G4.enabled(cfg):
+        k.update(G4.econ_exact(cfg, ex, cap, M2))
     core.dump_json(k, os.path.join(out, "kpi_%d.json" % year))
+    if "cost_ratio_pct" in k:
+        print("MPC %d: cost %.1f k (ratio %.2f %% of grid-only), import %.0f MWh, export %.0f MWh, "
+              "self-sufficiency %.2f %%, exact compliance %.2f %% (%d over, %d under), "
+              "V %.4f..%.4f pu, %.1f min"
+              % (year, k["cost_corr_k_exact"], k["cost_ratio_pct_exact"], k["import_MWh"],
+                 k["export_MWh"], k["self_sufficiency_pct"], k["kappa_exact_pct"],
+                 k["over_hours"], k["under_hours"], k["v_min_exact"], k["v_max_exact"],
+                 k["wall_minutes"]), flush=True)
+        return
     print("MPC %d: deficit %.3f %%, exact compliance %.2f %% (%d over, %d under), "
           "V %.4f..%.4f pu, %.1f min"
           % (year, k.get("D_L_corrected_pct", float("nan")), k["kappa_exact_pct"],

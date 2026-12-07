@@ -1,27 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-v3 pipeline runner.  Edit config.py, then:
-
-    python run.py                    MPC on all MPC_YEARS, MPC demos, DRL (if enabled), figures
-    python run.py --quick            2-week smoke test of every stage (~5 min), into runs/<RUN_NAME>_quick
-    python run.py --stages mpc       only the MPC (+ exact network scoring)
-    python run.py --stages demos,drl only the DRL (demos = MPC schedules 2005-2016 to imitate)
-    python run.py --stages plots     only redraw figures from results already on disk
-    python run.py --workers 6        override WORKERS
-    python run.py --force            redo finished years/cells of this RUN_NAME
-    python run.py --config my_other_config.py
-
-    python compare.py base H2bus6_cap33-0.3      side-by-side figures of finished runs
-
-Output (all inside v3/runs/<RUN_NAME>/):
-    config_used.py   exact copy of the config this run used
-    plant_used.json  the plant read back from the live model (sizes, buses, capacitors)
-    mpc/             per-year traces, exact network results, KPI json
-    drl/             per-cell results, training histories, test-year traces
-    figures/         network/, mpc/, drl/, summary/   (PNG + PDF)
-    summary.csv      one row per year: MPC and DRL deficit, compliance, losses, violations
-    logs/            one log per process, plus run.log
-"""
 import argparse
 import filecmp
 import io
@@ -49,7 +25,7 @@ def say(log, msg):
 
 
 def pool(jobs, workers, log):
-    """Run (name, cmd, logfile) jobs, `workers` at a time. Returns the names that failed."""
+    """Run (name, cmd, logfile) jobs, `workers` at a time."""
     pending, running, failed = list(jobs), [], []
     while pending or running:
         while pending and len(running) < workers:
@@ -79,7 +55,7 @@ def pool(jobs, workers, log):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=os.path.join(HERE, "config.py"))
-    ap.add_argument("--stages", default="mpc,demos,drl,plots")
+    ap.add_argument("--stages", default="mpc,demos,drl")
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--quick", action="store_true")
@@ -170,12 +146,6 @@ def main():
         if bad:
             say(log, "DRL failures: %s" % bad)
 
-    if "plots" in stages:
-        say(log, "figures and summary")
-        cmd = [PY, os.path.join(LIB, "plots.py"), run_dir]
-        r = subprocess.run(cmd, cwd=LIB, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
-        if r.returncode != 0:
-            say(log, "plotting failed (exit %s)" % r.returncode)
     say(log, "done: %s" % run_dir)
 
 

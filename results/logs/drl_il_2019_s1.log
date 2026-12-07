@@ -1,0 +1,17 @@
+  agents: no guard_band.json, the cost limit stays at the literal 0.00376
+  MPC advisor network, trained on the MPC's day-ahead schedules of [2013, 2014, 2015, 2016]
+    advisor epoch   0  MSE vs MPC schedule 0.0527
+    advisor epoch 100  MSE vs MPC schedule 0.0055
+    advisor epoch 200  MSE vs MPC schedule 0.0040
+    advisor epoch 300  MSE vs MPC schedule 0.0033
+    advisor epoch 399  MSE vs MPC schedule 0.0029
+  behaviour cloning on the MPC's day-ahead schedules of [2013, 2014, 2015, 2016]
+    BC epoch   0  action MSE 0.0653
+    BC epoch  50  action MSE 0.0044
+    BC epoch 100  action MSE 0.0034
+    BC epoch 150  action MSE 0.0029
+    BC epoch 200  action MSE 0.0027
+    BC epoch 250  action MSE 0.0025
+    BC epoch 299  action MSE 0.0024
+    ep   0  (imitation policy)  val cost ratio 23.842 %
+DRL il_2019_s1: cost ratio 29.889 % (exact 31.636 %), exact compliance 100.00 %, 3 min

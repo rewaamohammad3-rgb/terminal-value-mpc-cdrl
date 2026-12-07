@@ -1,0 +1,2228 @@
+[
+ {
+  "ep": 0,
+  "val_score": 23.793599951567742,
+  "val_return": -4288.987803443697,
+  "phase": "imitation"
+ },
+ {
+  "ep": 1,
+  "year": 2006,
+  "train_return": -3718.288161745761,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 2,
+  "year": 2007,
+  "train_return": -4302.541123690614,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 3,
+  "year": 2008,
+  "train_return": -3647.1064136627947,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 4,
+  "year": 2009,
+  "train_return": -4698.290222460766,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 5,
+  "year": 2010,
+  "train_return": -4796.1980383713735,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.78677663332435,
+  "val_return": -4287.789605177337
+ },
+ {
+  "ep": 6,
+  "year": 2011,
+  "train_return": -3498.4430162948393,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 7,
+  "year": 2012,
+  "train_return": -4860.483947002684,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 8,
+  "year": 2013,
+  "train_return": -4057.435220318354,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 9,
+  "year": 2014,
+  "train_return": -4676.174254838991,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 10,
+  "year": 2015,
+  "train_return": -4020.335290118586,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.791753426553143,
+  "val_return": -4288.659037187923
+ },
+ {
+  "ep": 11,
+  "year": 2016,
+  "train_return": -4166.289941517079,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 12,
+  "year": 2005,
+  "train_return": -3932.3435306435526,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 13,
+  "year": 2006,
+  "train_return": -3716.8117282310723,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 14,
+  "year": 2007,
+  "train_return": -4300.015785768768,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 15,
+  "year": 2008,
+  "train_return": -3642.5782313988893,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.793926672832423,
+  "val_return": -4289.0473835122975
+ },
+ {
+  "ep": 16,
+  "year": 2009,
+  "train_return": -4702.5968062054,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 17,
+  "year": 2010,
+  "train_return": -4803.254297700241,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 18,
+  "year": 2011,
+  "train_return": -3491.6242646917935,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 19,
+  "year": 2012,
+  "train_return": -4872.954925297344,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 20,
+  "year": 2013,
+  "train_return": -4062.364561443252,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.786961175838144,
+  "val_return": -4287.816208462022
+ },
+ {
+  "ep": 21,
+  "year": 2014,
+  "train_return": -4675.122824224511,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 22,
+  "year": 2015,
+  "train_return": -4025.0113654389156,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 23,
+  "year": 2016,
+  "train_return": -4165.876790821344,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 24,
+  "year": 2005,
+  "train_return": -3935.58108652009,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 25,
+  "year": 2006,
+  "train_return": -3711.2258683852706,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79009744803986,
+  "val_return": -4288.368345610952
+ },
+ {
+  "ep": 26,
+  "year": 2007,
+  "train_return": -4294.010412311837,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 27,
+  "year": 2008,
+  "train_return": -3648.2610177693196,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 28,
+  "year": 2009,
+  "train_return": -4695.811386357133,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 29,
+  "year": 2010,
+  "train_return": -4796.932698614147,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 30,
+  "year": 2011,
+  "train_return": -3502.7553700586805,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.789179157682575,
+  "val_return": -4288.212424132113
+ },
+ {
+  "ep": 31,
+  "year": 2012,
+  "train_return": -4870.415649338874,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 32,
+  "year": 2013,
+  "train_return": -4057.6321151463794,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 33,
+  "year": 2014,
+  "train_return": -4681.376175713018,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 34,
+  "year": 2015,
+  "train_return": -4021.8795772555814,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 35,
+  "year": 2016,
+  "train_return": -4166.5959479940875,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.785496020030365,
+  "val_return": -4287.560851922637
+ },
+ {
+  "ep": 36,
+  "year": 2005,
+  "train_return": -3941.1018886054994,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 37,
+  "year": 2006,
+  "train_return": -3717.64719894187,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 38,
+  "year": 2007,
+  "train_return": -4297.603661542965,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 39,
+  "year": 2008,
+  "train_return": -3654.9448294906983,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 40,
+  "year": 2009,
+  "train_return": -4698.527934601666,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.78829070398673,
+  "val_return": -4288.032748019479
+ },
+ {
+  "ep": 41,
+  "year": 2010,
+  "train_return": -4798.312611706153,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 42,
+  "year": 2011,
+  "train_return": -3495.855335959815,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 43,
+  "year": 2012,
+  "train_return": -4868.765041579151,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 44,
+  "year": 2013,
+  "train_return": -4059.258201089208,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 45,
+  "year": 2014,
+  "train_return": -4676.550305021458,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.792548584631568,
+  "val_return": -4288.797068200912
+ },
+ {
+  "ep": 46,
+  "year": 2015,
+  "train_return": -4016.992269059311,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 47,
+  "year": 2016,
+  "train_return": -4165.261218949856,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 48,
+  "year": 2005,
+  "train_return": -3928.917830107037,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 49,
+  "year": 2006,
+  "train_return": -3715.3919555020348,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 50,
+  "year": 2007,
+  "train_return": -4297.383133025893,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.792671648154624,
+  "val_return": -4288.786503772599
+ },
+ {
+  "ep": 51,
+  "year": 2008,
+  "train_return": -3644.5427606994626,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 52,
+  "year": 2009,
+  "train_return": -4705.693889555921,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 53,
+  "year": 2010,
+  "train_return": -4798.3565789071845,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 54,
+  "year": 2011,
+  "train_return": -3495.8807334018406,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 55,
+  "year": 2012,
+  "train_return": -4866.379589939723,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.796149326974678,
+  "val_return": -4289.432437963033
+ },
+ {
+  "ep": 56,
+  "year": 2013,
+  "train_return": -4066.3886959769848,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 57,
+  "year": 2014,
+  "train_return": -4672.453729645901,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 58,
+  "year": 2015,
+  "train_return": -4016.660299988205,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 59,
+  "year": 2016,
+  "train_return": -4173.26822854848,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 60,
+  "year": 2005,
+  "train_return": -3928.913806055726,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.801250490966282,
+  "val_return": -4290.337299902508
+ },
+ {
+  "ep": 61,
+  "year": 2006,
+  "train_return": -3724.489907710672,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 62,
+  "year": 2007,
+  "train_return": -4295.75887151143,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 63,
+  "year": 2008,
+  "train_return": -3650.84033886293,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 64,
+  "year": 2009,
+  "train_return": -4697.357413075843,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 65,
+  "year": 2010,
+  "train_return": -4805.38153224984,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79497186520925,
+  "val_return": -4289.230562733505
+ },
+ {
+  "ep": 66,
+  "year": 2011,
+  "train_return": -3499.256129397307,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 67,
+  "year": 2012,
+  "train_return": -4860.021096353607,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 68,
+  "year": 2013,
+  "train_return": -4059.187148202907,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 69,
+  "year": 2014,
+  "train_return": -4676.846789835131,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 70,
+  "year": 2015,
+  "train_return": -4017.596358455505,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.794051533440605,
+  "val_return": -4289.0544827235935
+ },
+ {
+  "ep": 71,
+  "year": 2016,
+  "train_return": -4165.204731870639,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 72,
+  "year": 2005,
+  "train_return": -3938.7199365769907,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 73,
+  "year": 2006,
+  "train_return": -3717.0446597602217,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 74,
+  "year": 2007,
+  "train_return": -4299.008361727109,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 75,
+  "year": 2008,
+  "train_return": -3649.1963280348295,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.78881462407459,
+  "val_return": -4288.116777459824
+ },
+ {
+  "ep": 76,
+  "year": 2009,
+  "train_return": -4696.154494980624,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 77,
+  "year": 2010,
+  "train_return": -4804.069450083931,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 78,
+  "year": 2011,
+  "train_return": -3493.7648487384963,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 79,
+  "year": 2012,
+  "train_return": -4867.658661152903,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 80,
+  "year": 2013,
+  "train_return": -4060.8759084979624,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.802127705296492,
+  "val_return": -4290.515286607138
+ },
+ {
+  "ep": 81,
+  "year": 2014,
+  "train_return": -4676.119894853148,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 82,
+  "year": 2015,
+  "train_return": -4021.6261882377557,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 83,
+  "year": 2016,
+  "train_return": -4174.38195158909,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 84,
+  "year": 2005,
+  "train_return": -3932.883507795864,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 85,
+  "year": 2006,
+  "train_return": -3720.2859139538346,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.80015370817788,
+  "val_return": -4290.1646112395665
+ },
+ {
+  "ep": 86,
+  "year": 2007,
+  "train_return": -4299.056883901183,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 87,
+  "year": 2008,
+  "train_return": -3655.559194065703,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 88,
+  "year": 2009,
+  "train_return": -4700.3525736107795,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 89,
+  "year": 2010,
+  "train_return": -4798.043380850474,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 90,
+  "year": 2011,
+  "train_return": -3503.9326243833807,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79846436114952,
+  "val_return": -4289.854488245676
+ },
+ {
+  "ep": 91,
+  "year": 2012,
+  "train_return": -4869.766766836607,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 92,
+  "year": 2013,
+  "train_return": -4064.0679079816437,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 93,
+  "year": 2014,
+  "train_return": -4680.626117684341,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 94,
+  "year": 2015,
+  "train_return": -4024.1163562153897,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 95,
+  "year": 2016,
+  "train_return": -4169.486096189152,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.789297137366937,
+  "val_return": -4288.192513912883
+ },
+ {
+  "ep": 96,
+  "year": 2005,
+  "train_return": -3936.9470356139273,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 97,
+  "year": 2006,
+  "train_return": -3719.0040432183027,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 98,
+  "year": 2007,
+  "train_return": -4296.896203752331,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 99,
+  "year": 2008,
+  "train_return": -3649.396837441146,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 100,
+  "year": 2009,
+  "train_return": -4702.800901142636,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.801666588635342,
+  "val_return": -4290.42735401366
+ },
+ {
+  "ep": 101,
+  "year": 2010,
+  "train_return": -4801.303373140891,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 102,
+  "year": 2011,
+  "train_return": -3497.99222405161,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 103,
+  "year": 2012,
+  "train_return": -4870.5440061736645,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 104,
+  "year": 2013,
+  "train_return": -4060.4288348783107,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 105,
+  "year": 2014,
+  "train_return": -4680.693942391151,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.800807597576625,
+  "val_return": -4290.268123087061
+ },
+ {
+  "ep": 106,
+  "year": 2015,
+  "train_return": -4022.666395332522,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 107,
+  "year": 2016,
+  "train_return": -4169.511698789406,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 108,
+  "year": 2005,
+  "train_return": -3934.8840419597514,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 109,
+  "year": 2006,
+  "train_return": -3715.5046107606386,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 110,
+  "year": 2007,
+  "train_return": -4294.054735825306,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.802321004429498,
+  "val_return": -4290.551078025686
+ },
+ {
+  "ep": 111,
+  "year": 2008,
+  "train_return": -3650.705921130065,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 112,
+  "year": 2009,
+  "train_return": -4700.815065032366,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 113,
+  "year": 2010,
+  "train_return": -4794.401899868839,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 114,
+  "year": 2011,
+  "train_return": -3491.3148043587134,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 115,
+  "year": 2012,
+  "train_return": -4863.619512551752,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.80386173633331,
+  "val_return": -4290.829391215002
+ },
+ {
+  "ep": 116,
+  "year": 2013,
+  "train_return": -4059.738495904388,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 117,
+  "year": 2014,
+  "train_return": -4675.817366310646,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 118,
+  "year": 2015,
+  "train_return": -4016.9623558446683,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 119,
+  "year": 2016,
+  "train_return": -4174.903602678161,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 120,
+  "year": 2005,
+  "train_return": -3930.8850433184357,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79303939062317,
+  "val_return": -4288.876442509336
+ },
+ {
+  "ep": 121,
+  "year": 2006,
+  "train_return": -3719.366611799664,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 122,
+  "year": 2007,
+  "train_return": -4294.368534091013,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 123,
+  "year": 2008,
+  "train_return": -3645.3066630763806,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 124,
+  "year": 2009,
+  "train_return": -4702.248551359011,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 125,
+  "year": 2010,
+  "train_return": -4810.251292275307,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.793977555881256,
+  "val_return": -4289.059761791406
+ },
+ {
+  "ep": 126,
+  "year": 2011,
+  "train_return": -3500.1678776845474,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 127,
+  "year": 2012,
+  "train_return": -4868.22524224096,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 128,
+  "year": 2013,
+  "train_return": -4059.0934036848744,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 129,
+  "year": 2014,
+  "train_return": -4683.160246068536,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 130,
+  "year": 2015,
+  "train_return": -4019.9831532568655,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79435099598824,
+  "val_return": -4289.119211939386
+ },
+ {
+  "ep": 131,
+  "year": 2016,
+  "train_return": -4176.092223206105,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 132,
+  "year": 2005,
+  "train_return": -3929.930592650594,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 133,
+  "year": 2006,
+  "train_return": -3715.0394400685427,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 134,
+  "year": 2007,
+  "train_return": -4303.340647592415,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 135,
+  "year": 2008,
+  "train_return": -3648.934286773532,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79294193520164,
+  "val_return": -4288.884931214166
+ },
+ {
+  "ep": 136,
+  "year": 2009,
+  "train_return": -4693.027808858773,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 137,
+  "year": 2010,
+  "train_return": -4803.918682326895,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 138,
+  "year": 2011,
+  "train_return": -3501.6038263584223,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 139,
+  "year": 2012,
+  "train_return": -4866.979081392778,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 140,
+  "year": 2013,
+  "train_return": -4065.082311123833,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.798132644791306,
+  "val_return": -4289.778956285878
+ },
+ {
+  "ep": 141,
+  "year": 2014,
+  "train_return": -4682.478336070804,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 142,
+  "year": 2015,
+  "train_return": -4017.016431766105,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 143,
+  "year": 2016,
+  "train_return": -4168.94855194314,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 144,
+  "year": 2005,
+  "train_return": -3934.1543145631704,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 145,
+  "year": 2006,
+  "train_return": -3716.2074848057277,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.791207025932607,
+  "val_return": -4288.563125688932
+ },
+ {
+  "ep": 146,
+  "year": 2007,
+  "train_return": -4295.122756966703,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 147,
+  "year": 2008,
+  "train_return": -3645.2734326901277,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 148,
+  "year": 2009,
+  "train_return": -4702.365104163884,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 149,
+  "year": 2010,
+  "train_return": -4799.72192899907,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 150,
+  "year": 2011,
+  "train_return": -3494.6575866309663,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.800040051365926,
+  "val_return": -4290.147285884304
+ },
+ {
+  "ep": 151,
+  "year": 2012,
+  "train_return": -4861.756639756269,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 152,
+  "year": 2013,
+  "train_return": -4060.9064078120546,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 153,
+  "year": 2014,
+  "train_return": -4676.524582824202,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 154,
+  "year": 2015,
+  "train_return": -4020.355525557317,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 155,
+  "year": 2016,
+  "train_return": -4172.960603614354,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79762794455231,
+  "val_return": -4289.723508212974
+ },
+ {
+  "ep": 156,
+  "year": 2005,
+  "train_return": -3938.519496948421,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 157,
+  "year": 2006,
+  "train_return": -3716.934220355451,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 158,
+  "year": 2007,
+  "train_return": -4292.819519891498,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 159,
+  "year": 2008,
+  "train_return": -3656.177520686285,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 160,
+  "year": 2009,
+  "train_return": -4696.575992655421,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.791755679598026,
+  "val_return": -4288.685183737308
+ },
+ {
+  "ep": 161,
+  "year": 2010,
+  "train_return": -4809.057277373891,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 162,
+  "year": 2011,
+  "train_return": -3486.427467370028,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 163,
+  "year": 2012,
+  "train_return": -4870.975876158598,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 164,
+  "year": 2013,
+  "train_return": -4056.66979210103,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 165,
+  "year": 2014,
+  "train_return": -4679.3353468608475,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.793871190568403,
+  "val_return": -4289.057792502164
+ },
+ {
+  "ep": 166,
+  "year": 2015,
+  "train_return": -4021.921891047229,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 167,
+  "year": 2016,
+  "train_return": -4164.522332489989,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 168,
+  "year": 2005,
+  "train_return": -3935.492603540688,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 169,
+  "year": 2006,
+  "train_return": -3717.169712268891,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 170,
+  "year": 2007,
+  "train_return": -4294.940187280653,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79742359756459,
+  "val_return": -4289.679420428382
+ },
+ {
+  "ep": 171,
+  "year": 2008,
+  "train_return": -3652.2490404685127,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 172,
+  "year": 2009,
+  "train_return": -4695.845517472378,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 173,
+  "year": 2010,
+  "train_return": -4802.6862682284755,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 174,
+  "year": 2011,
+  "train_return": -3490.058420954644,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 175,
+  "year": 2012,
+  "train_return": -4866.226958105504,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.788702183497648,
+  "val_return": -4288.11077312768
+ },
+ {
+  "ep": 176,
+  "year": 2013,
+  "train_return": -4061.3994647235286,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 177,
+  "year": 2014,
+  "train_return": -4677.107933842625,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 178,
+  "year": 2015,
+  "train_return": -4021.2074645291113,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 179,
+  "year": 2016,
+  "train_return": -4170.744196318742,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 180,
+  "year": 2005,
+  "train_return": -3936.3531557864976,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.786201775678606,
+  "val_return": -4287.661852023295
+ },
+ {
+  "ep": 181,
+  "year": 2006,
+  "train_return": -3708.3424233393694,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 182,
+  "year": 2007,
+  "train_return": -4296.953289773794,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 183,
+  "year": 2008,
+  "train_return": -3646.2148380716094,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 184,
+  "year": 2009,
+  "train_return": -4696.918466804974,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 185,
+  "year": 2010,
+  "train_return": -4797.688489474752,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.7977487190727,
+  "val_return": -4289.724814182813
+ },
+ {
+  "ep": 186,
+  "year": 2011,
+  "train_return": -3487.9191517277136,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 187,
+  "year": 2012,
+  "train_return": -4863.300802232304,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 188,
+  "year": 2013,
+  "train_return": -4054.526692013103,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 189,
+  "year": 2014,
+  "train_return": -4680.658157185878,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 190,
+  "year": 2015,
+  "train_return": -4016.8171353781636,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.789203523438825,
+  "val_return": -4288.202001998994
+ },
+ {
+  "ep": 191,
+  "year": 2016,
+  "train_return": -4169.617023199099,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 192,
+  "year": 2005,
+  "train_return": -3932.597755779076,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 193,
+  "year": 2006,
+  "train_return": -3716.44688210647,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 194,
+  "year": 2007,
+  "train_return": -4306.987829319261,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 195,
+  "year": 2008,
+  "train_return": -3651.1468970416818,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.798054895931834,
+  "val_return": -4289.776620415814
+ },
+ {
+  "ep": 196,
+  "year": 2009,
+  "train_return": -4701.905894025114,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 197,
+  "year": 2010,
+  "train_return": -4794.588531711027,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 198,
+  "year": 2011,
+  "train_return": -3493.928842255126,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 199,
+  "year": 2012,
+  "train_return": -4869.73871870811,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 200,
+  "year": 2013,
+  "train_return": -4057.52516139002,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.7966103313044,
+  "val_return": -4289.530003348886
+ },
+ {
+  "ep": 201,
+  "year": 2014,
+  "train_return": -4678.279160177695,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 202,
+  "year": 2015,
+  "train_return": -4012.3396446431934,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 203,
+  "year": 2016,
+  "train_return": -4164.108968119958,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 204,
+  "year": 2005,
+  "train_return": -3936.393468205163,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 205,
+  "year": 2006,
+  "train_return": -3714.275252207796,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79495972384509,
+  "val_return": -4289.248878117526
+ },
+ {
+  "ep": 206,
+  "year": 2007,
+  "train_return": -4294.239715423217,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 207,
+  "year": 2008,
+  "train_return": -3639.727420309312,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 208,
+  "year": 2009,
+  "train_return": -4693.251459827956,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 209,
+  "year": 2010,
+  "train_return": -4793.93664131942,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 210,
+  "year": 2011,
+  "train_return": -3491.04149374431,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.796700152284608,
+  "val_return": -4289.556469483181
+ },
+ {
+  "ep": 211,
+  "year": 2012,
+  "train_return": -4864.682419642991,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 212,
+  "year": 2013,
+  "train_return": -4060.1203746071287,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 213,
+  "year": 2014,
+  "train_return": -4679.208991635821,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 214,
+  "year": 2015,
+  "train_return": -4021.022885950481,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 215,
+  "year": 2016,
+  "train_return": -4163.995165183565,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.80017465815181,
+  "val_return": -4290.155757654
+ },
+ {
+  "ep": 216,
+  "year": 2005,
+  "train_return": -3931.8208339486064,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 217,
+  "year": 2006,
+  "train_return": -3712.7767720977927,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 218,
+  "year": 2007,
+  "train_return": -4300.317378994974,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 219,
+  "year": 2008,
+  "train_return": -3651.2406500680813,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 220,
+  "year": 2009,
+  "train_return": -4711.161578498812,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.800053909904136,
+  "val_return": -4290.115580888163
+ },
+ {
+  "ep": 221,
+  "year": 2010,
+  "train_return": -4795.29368388835,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 222,
+  "year": 2011,
+  "train_return": -3502.5453544687066,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 223,
+  "year": 2012,
+  "train_return": -4866.954286992965,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 224,
+  "year": 2013,
+  "train_return": -4056.757430310443,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 225,
+  "year": 2014,
+  "train_return": -4677.122118718847,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79915057452451,
+  "val_return": -4289.984628125297
+ },
+ {
+  "ep": 226,
+  "year": 2015,
+  "train_return": -4025.184327547302,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 227,
+  "year": 2016,
+  "train_return": -4172.056000444671,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 228,
+  "year": 2005,
+  "train_return": -3931.4995672860837,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 229,
+  "year": 2006,
+  "train_return": -3710.7332058172215,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 230,
+  "year": 2007,
+  "train_return": -4296.964033025652,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79182489636392,
+  "val_return": -4288.658297474929
+ },
+ {
+  "ep": 231,
+  "year": 2008,
+  "train_return": -3649.916833826888,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 232,
+  "year": 2009,
+  "train_return": -4700.848074854586,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 233,
+  "year": 2010,
+  "train_return": -4799.520121759585,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 234,
+  "year": 2011,
+  "train_return": -3497.287033037198,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 235,
+  "year": 2012,
+  "train_return": -4861.668588773207,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.79955438033921,
+  "val_return": -4290.043959897187
+ },
+ {
+  "ep": 236,
+  "year": 2013,
+  "train_return": -4062.616614802222,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 237,
+  "year": 2014,
+  "train_return": -4681.11963800891,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 238,
+  "year": 2015,
+  "train_return": -4018.2306961883714,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 239,
+  "year": 2016,
+  "train_return": -4171.815012173691,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 240,
+  "year": 2005,
+  "train_return": -3930.79893818599,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.787448538622435,
+  "val_return": -4287.897067729914
+ },
+ {
+  "ep": 241,
+  "year": 2006,
+  "train_return": -3719.077167834662,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 242,
+  "year": 2007,
+  "train_return": -4305.855426067605,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 243,
+  "year": 2008,
+  "train_return": -3646.7438544450333,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 244,
+  "year": 2009,
+  "train_return": -4699.414927296853,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 245,
+  "year": 2010,
+  "train_return": -4799.020916203925,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.787301061618244,
+  "val_return": -4287.881050406333
+ },
+ {
+  "ep": 246,
+  "year": 2011,
+  "train_return": -3491.973828760293,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 247,
+  "year": 2012,
+  "train_return": -4873.630767407193,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 248,
+  "year": 2013,
+  "train_return": -4064.5612372830897,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 249,
+  "year": 2014,
+  "train_return": -4682.583682839173,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 250,
+  "year": 2015,
+  "train_return": -4017.8150033419415,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.788927769994416,
+  "val_return": -4288.156859018192
+ },
+ {
+  "ep": 251,
+  "year": 2016,
+  "train_return": -4170.240404573771,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 252,
+  "year": 2005,
+  "train_return": -3930.922484477377,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 253,
+  "year": 2006,
+  "train_return": -3712.317664033577,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 254,
+  "year": 2007,
+  "train_return": -4290.706757420773,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 255,
+  "year": 2008,
+  "train_return": -3649.7114210791647,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.785400865044355,
+  "val_return": -4287.521802050913
+ },
+ {
+  "ep": 256,
+  "year": 2009,
+  "train_return": -4698.312863599942,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 257,
+  "year": 2010,
+  "train_return": -4795.328331623064,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 258,
+  "year": 2011,
+  "train_return": -3488.5241645236356,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 259,
+  "year": 2012,
+  "train_return": -4861.429458938144,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 260,
+  "year": 2013,
+  "train_return": -4063.0645400446833,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.7827228054002,
+  "val_return": -4287.058189848031
+ },
+ {
+  "ep": 261,
+  "year": 2014,
+  "train_return": -4678.247977975349,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 262,
+  "year": 2015,
+  "train_return": -4018.1793310143657,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 263,
+  "year": 2016,
+  "train_return": -4175.3957475018,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 264,
+  "year": 2005,
+  "train_return": -3931.4611599020323,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 265,
+  "year": 2006,
+  "train_return": -3720.2222336557757,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.78035514014067,
+  "val_return": -4286.632600519224
+ },
+ {
+  "ep": 266,
+  "year": 2007,
+  "train_return": -4292.618871237433,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 267,
+  "year": 2008,
+  "train_return": -3647.7107893002863,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 268,
+  "year": 2009,
+  "train_return": -4694.0732642818175,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 269,
+  "year": 2010,
+  "train_return": -4797.736984345633,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 270,
+  "year": 2011,
+  "train_return": -3487.5440942892965,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.784628268348502,
+  "val_return": -4287.4089852678135
+ },
+ {
+  "ep": 271,
+  "year": 2012,
+  "train_return": -4869.666299986273,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 272,
+  "year": 2013,
+  "train_return": -4056.6613384202647,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 273,
+  "year": 2014,
+  "train_return": -4684.161293725764,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 274,
+  "year": 2015,
+  "train_return": -4018.778756243052,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 275,
+  "year": 2016,
+  "train_return": -4169.621313555864,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.782046007878183,
+  "val_return": -4286.952107009814
+ },
+ {
+  "ep": 276,
+  "year": 2005,
+  "train_return": -3937.986464597815,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 277,
+  "year": 2006,
+  "train_return": -3708.9311376090473,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 278,
+  "year": 2007,
+  "train_return": -4299.98409120538,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 279,
+  "year": 2008,
+  "train_return": -3650.8771065470746,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 280,
+  "year": 2009,
+  "train_return": -4700.654735382346,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.785946284268775,
+  "val_return": -4287.655870917783
+ },
+ {
+  "ep": 281,
+  "year": 2010,
+  "train_return": -4800.423040503687,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 282,
+  "year": 2011,
+  "train_return": -3500.878517304737,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 283,
+  "year": 2012,
+  "train_return": -4864.840597754965,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 284,
+  "year": 2013,
+  "train_return": -4058.4099250263566,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 285,
+  "year": 2014,
+  "train_return": -4673.739174215042,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.782216092480454,
+  "val_return": -4286.980268839135
+ },
+ {
+  "ep": 286,
+  "year": 2015,
+  "train_return": -4015.9894697469003,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 287,
+  "year": 2016,
+  "train_return": -4169.320522529663,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 288,
+  "year": 2005,
+  "train_return": -3935.7791721746817,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 289,
+  "year": 2006,
+  "train_return": -3717.0984335379612,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 290,
+  "year": 2007,
+  "train_return": -4291.060932161545,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.78179616442688,
+  "val_return": -4286.915108769985
+ },
+ {
+  "ep": 291,
+  "year": 2008,
+  "train_return": -3644.472797462006,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 292,
+  "year": 2009,
+  "train_return": -4697.215973470116,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 293,
+  "year": 2010,
+  "train_return": -4797.011013456649,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 294,
+  "year": 2011,
+  "train_return": -3489.5781069315817,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 295,
+  "year": 2012,
+  "train_return": -4863.49542194635,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.785995881129466,
+  "val_return": -4287.685807981529
+ },
+ {
+  "ep": 296,
+  "year": 2013,
+  "train_return": -4063.8925228327325,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 297,
+  "year": 2014,
+  "train_return": -4670.225058465173,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 298,
+  "year": 2015,
+  "train_return": -4020.497112238754,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 299,
+  "year": 2016,
+  "train_return": -4160.590291408784,
+  "train_cost": 0.0,
+  "mult": 0.0
+ },
+ {
+  "ep": 300,
+  "year": 2005,
+  "train_return": -3929.2928234714013,
+  "train_cost": 0.0,
+  "mult": 0.0,
+  "val_score": 23.782418138161166,
+  "val_return": -4287.031564150077
+ }
+]

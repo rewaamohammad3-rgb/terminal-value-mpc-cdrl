@@ -1,19 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Day-ahead operation: one 24-hour schedule per day, committed at 00:00, plus a real-time layer.
-
-    MPC      At hour 0 of every day the core pipeline's MPC2 (same SOCP, same corrections) is solved
-             once on the 24 h forecast issued at that hour. Its whole 24-hour plan (battery,
-             hydrogen, converter reactive power) is committed. During the day its real-time
-             dispatch layer only absorbs the forecast error of each hour (battery first, then
-             hydrogen) and its voltage clip (VBand) keeps the realised band, exactly as in
-             run_stage3.run. Nothing is re-optimised intraday.
-
-    DRL      The same day-ahead structure: at 00:00 the agent observes the plant state, the
-             calendar and the 24 h forecast, and outputs a 24 x 3 schedule (72 actions in
-             [-1, 1]). The plant executes it hour by hour through the same real-time layer.
-             The agent is first trained to imitate the MPC's day-ahead schedules on the
-             historical years (behaviour cloning), then fine-tuned with constrained RL.
-"""
 import numpy as np
 
 import core
@@ -21,12 +5,8 @@ import core
 H_DAY = 24
 
 
-# ───────────────────────────────────────────────────────────── the full 24 h MPC plan
 class _Capture(object):
-    """Wraps clarabel.DefaultSolver inside mpc2 so the whole solution vector is kept.
-
-    MPC2.solve returns only the first hour; the day-ahead schedule needs all 24.
-    """
+    """Wraps clarabel.DefaultSolver inside mpc2 so the whole solution vector is kept."""
     last = None
 
     def __init__(self, real):
@@ -61,15 +41,14 @@ def install_capture(M2):
 def new_controller(b, cfg, horizon=H_DAY):
     M2 = b["M2"]
     install_capture(M2)
-    return M2.MPC2(horizon=horizon, rho=0.01, lam_v=10.0, lam_term=800.0, s_res=0.3,
-                   s_conv=float(cfg.S_CONV_MVA))
+    ctl = M2.MPC2(horizon=horizon, rho=0.01, lam_v=10.0, lam_term=800.0, s_res=float(getattr(cfg, "S_RES", 0.3)),
+                  s_conv=float(cfg.S_CONV_MVA))
+    import tariff4 as G4
+    return G4.apply_prices(ctl, M2, cfg)
 
 
 def plan_day(b, ctl, soc, soh2, Fday, pb_prev, ph_prev, s_term):
-    """Solve once; return (pb, ph, q) arrays of length 24 in MW / Mvar, or None if infeasible.
-
-    Fday: (24, 3) forecast in MW (load, PV, wind) issued at 00:00 for the coming day.
-    """
+    """Solve once; return (pb, ph, q) arrays of length 24 in MW / Mvar, or None if infeasible."""
     M2 = b["M2"]
     cap = M2.clarabel.DefaultSolver
     L, pv, wd = Fday[:, 0], Fday[:, 1], Fday[:, 2]
@@ -90,15 +69,7 @@ def plan_day(b, ctl, soc, soh2, Fday, pb_prev, ph_prev, s_term):
 
 
 def no_shed_charging(pb, ph, L, R, el_min):
-    """Never charge storage while demand is being shed.
-
-    The real-time layer pushes each hour's forecast error into the battery and hydrogen unit.
-    When the realised renewable output is below what the 00:00 forecast assumed, that can leave
-    the battery or electrolyser charging in an hour where load is unserved: the plant then sheds
-    demand to fill storage, which is never worth it (the energy comes back at 96 % or 38 %).
-    Charging is therefore limited to the realised renewable surplus; the electrolyser is cut
-    first (lower round trip), then the battery. Discharging is untouched.
-    """
+    """Never charge storage while demand is being shed."""
     if L - R - pb - ph <= 1e-9:                       # demand is fully served: nothing to do
         return pb, ph
     excess = (max(-pb, 0.0) + max(-ph, 0.0)) - max(R - L, 0.0)
@@ -116,14 +87,13 @@ def no_shed_charging(pb, ph, L, R, el_min):
     return pb, ph
 
 
-# ───────────────────────────────────────────────────────────── MPC closed loop, day-ahead
 def run_mpc_year(b, cfg, year, hours=None, capture=None):
     """run_stage3.run, with the plan made once per day instead of once per hour."""
     import time
     m, W, M2, S3, IND = b["m"], b["W"], b["M2"], b["S3"], b["IND"]
     from dispatch import Dispatch
     from run_stage2 import terminal_target
-    s_conv, s_res, soh2_0 = float(cfg.S_CONV_MVA), 0.3, 0.5
+    s_conv, s_res, soh2_0 = float(cfg.S_CONV_MVA), float(getattr(cfg, "S_RES", 0.3)), 0.5
     fc_min = el_min = 0.15
     bess = S3.set_bess(b["c_rated"], float(cfg.BESS_P_MW) * 1e6)
     df = W.profile_frame(year)
@@ -181,9 +151,7 @@ def run_mpc_year(b, cfg, year, hours=None, capture=None):
     return k
 
 
-# ───────────────────────────────────────────────────────────── DRL environment, day-ahead
 def make_plant_class(E, b):
-    """A day-ahead wrapper around the core pipeline's hourly DRL plant (drl_env.Plant)."""
     M2 = b["M2"]
 
     class DayAheadPlant(E.Plant):
@@ -243,7 +211,7 @@ def make_plant_class(E, b):
             return self.day_obs()
 
         def step_day(self, A):
-            """Execute one 24 h schedule. A: (72,) or (24, 3) in [-1, 1]."""
+            """Execute one 24 h schedule."""
             A = np.asarray(A, np.float64).reshape(H_DAY, 3)
             t0 = self.t
             k = min(H_DAY, self.N - t0)

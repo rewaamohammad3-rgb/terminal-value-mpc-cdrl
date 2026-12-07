@@ -1,26 +1,3 @@
-# -*- coding: utf-8 -*-
-"""One DRL cell: train on 2005-2016, select the checkpoint on 2017-2018 by deficit, score once on
-the held-out test year with exact DistFlow.
-
-    python stage_drl.py <run_dir> <algo> <test_year> <seed> [--episodes N]
-
-DRL_MODE = "day_ahead" (default)
-    The agent decides once per day at 00:00: observation = plant state + calendar + the 24 h
-    forecast; action = the 24 h schedule (battery, hydrogen, converter reactive power, 72 values).
-    0. MPC advisor: a small neural network is trained on the MPC's day-ahead decisions of
-       DRL_DEMO_YEARS (default four years) to predict the MPC's 24 h schedule from the 00:00
-       observation. Its prediction is appended to the agent's observation every day
-       (DRL_MPC_HINT), so the agent always "sees" what the MPC would do, without solving an MPC.
-    1. Behaviour cloning: the policy is initialised to reproduce the MPC's schedules on the same
-       years, and the value critics are fitted to the MPC's returns (DRL_IMITATION).
-    2. Fine-tuning with the core pipeline's constrained algorithm (FP-PPO, PD-PPO, FOCOPS or CPO),
-       one training year per episode. Episode 0 (the cloned policy) is a candidate checkpoint, so
-       fine-tuning can never make the selected agent worse on validation than the clone.
-DRL_MODE = "hourly"
-    The core pipeline's original protocol (train.run): one action per hour.
-
-Writes into <run_dir>/drl/: result_*.json, history_*.json, traces/*.npz
-"""
 import os
 import sys
 import time
@@ -31,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core  # noqa: E402
 
 TRAIN_YEARS = list(range(2005, 2017))
+SEL_KEY = "cost_ratio_pct"
 VAL_YEARS = [2017, 2018]
 
 
@@ -196,9 +174,6 @@ def run_dayahead(run_dir, cfg, algo, test, seed, episodes, log):
         episodes = 0
         agent = AG.make("fpppo", obs_dim, DA.ACT, seed=seed)
     else:
-        # Fine-tuning starts from a policy that already matches the MPC, so it must move
-        # gently: a small step size (or trust region for CPO) keeps the policy from being
-        # thrown away by the first noisy updates.
         hyper = {"delta": float(getattr(cfg, "DRL_CPO_DELTA", 0.002))} if algo == "cpo" else \
             {"lr": float(getattr(cfg, "DRL_FT_LR", 2e-5))}
         agent = AG.make(algo, obs_dim, DA.ACT, seed=seed, **hyper)
@@ -211,7 +186,7 @@ def run_dayahead(run_dir, cfg, algo, test, seed, episodes, log):
 
     def validate():
         ks = [score(p, agent, exact=False) for p in pv]
-        return float(np.mean([k["D_L_corrected_pct"] for k in ks])), \
+        return float(np.mean([k[SEL_KEY] for k in ks])), \
             float(np.mean([k["return"] for k in ks]))
 
     vd, vr = validate()
@@ -219,8 +194,8 @@ def run_dayahead(run_dir, cfg, algo, test, seed, episodes, log):
     # if DRL_SELECT_EP0 is set; otherwise each algorithm is reported on its own fine-tuning.
     sel0 = imitation_only or bool(getattr(cfg, "DRL_SELECT_EP0", False))
     best = {"score": vd if sel0 else np.inf, "state": agent.state(), "ep": 0}
-    hist.append({"ep": 0, "val_deficit": vd, "val_return": vr, "phase": "imitation"})
-    log("    ep   0  (imitation policy)  val deficit %.3f %%" % vd)
+    hist.append({"ep": 0, "val_score": vd, "val_return": vr, "phase": "imitation"})
+    log("    ep   0  (imitation policy)  val cost ratio %.3f %%" % vd)
 
     every = max(1, int(getattr(cfg, "DRL_EVAL_EVERY", 5)))
     buf = AG.Rollout(400, obs_dim, DA.ACT)
@@ -260,10 +235,10 @@ def run_dayahead(run_dir, cfg, algo, test, seed, episodes, log):
              "mult": getattr(agent, "mult", 0.0)}
         if ep % every == 0 or ep == episodes:
             vd, vr = validate()
-            h.update(val_deficit=vd, val_return=vr)
+            h.update(val_score=vd, val_return=vr)
             if vd < best["score"]:
                 best = {"score": vd, "state": agent.state(), "ep": ep}
-            log("    ep %3d  train %+9.1f  val deficit %.3f %%  (best %.3f @ ep %d)"
+            log("    ep %3d  train %+9.1f  val cost ratio %.3f %%  (best %.3f @ ep %d)"
                 % (ep, R, vd, best["score"], best["ep"]))
         hist.append(h)
 
@@ -284,6 +259,10 @@ def run_dayahead(run_dir, cfg, algo, test, seed, episodes, log):
                         Q_slack=ex["Q_slack"].astype(np.float32))
     np.savez_compressed(os.path.join(run_dir, "drl", "traces", "%s_%d_s%d.npz" % (algo, test, seed)),
                         **tr)
+    import tariff4 as G4
+    if G4.enabled(cfg):
+        tr["soh2"] = np.asarray(pt.env.log["soh2"][:pt.N], float)
+        out.update(G4.econ_exact(cfg, ex, tr, b["M2"]))
     vm = ex["v"][:, 1:]
     out.update(over_hours=int((vm > 1.05).any(1).sum()), under_hours=int((vm < 0.95).any(1).sum()),
                v_min_bus=int(vm.min(0).argmin() + 2), v_max_bus=int(vm.max(0).argmax() + 2))
@@ -291,7 +270,7 @@ def run_dayahead(run_dir, cfg, algo, test, seed, episodes, log):
                imitation=use_bc, mpc_hint=use_hint, demo_years=demo_years,
                advisor_mse=adv_mse, bc_action_mse=bc_mse,
                train_years=TRAIN_YEARS, val_year=VAL_YEARS, episodes=episodes,
-               env_steps_days=steps, best_episode=best["ep"], val_deficit_pct=best["score"],
+               env_steps_days=steps, best_episode=best["ep"], val_score_pct=best["score"],
                multiplier=getattr(agent, "mult", 0.0), minutes=(time.time() - t0) / 60.0)
     return out, hist
 
@@ -333,8 +312,8 @@ def main():
     res["plant"] = core.plant_summary(b)
     core.dump_json(hist, os.path.join(out, "history_%s.json" % tag))
     core.dump_json(res, os.path.join(out, "result_%s.json" % tag))
-    print("DRL %s: deficit %.3f %%, exact compliance %.2f %%, %.0f min"
-          % (tag, res.get("D_L_corrected_pct", float("nan")),
+    print("DRL %s: cost ratio %.3f %% (exact %.3f %%), exact compliance %.2f %%, %.0f min"
+          % (tag, res.get("cost_ratio_pct", float("nan")), res.get("cost_ratio_pct_exact", float("nan")),
              res.get("kappa_exact_pct", float("nan")), res["wall_minutes"]), flush=True)
 
 

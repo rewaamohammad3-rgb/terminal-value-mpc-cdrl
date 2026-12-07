@@ -1,64 +1,98 @@
 # terminal-value-mpc-cdrl
 
-Supporting material for the manuscript
+Code and results for the paper
 
 > **Learning Terminal Storage Values for Model Predictive Control of a Hydrogen–Battery Microgrid**
 
-The repository lets readers check the reported results: the scripts written for this study, the
-run configurations, the weather input, and the result files behind every table and figure of the
-paper (annual indicators, training histories, trained policy weights and run logs).
+A day-ahead MPC schedules a grid-connected PV–wind–battery–hydrogen plant on the IEEE 33-bus
+feeder under a time-of-use tariff. In MPC-CPO, a CPO agent sets the MPC's end-of-day values of
+stored hydrogen and battery energy once a day. It is compared with the MPC and with four
+constrained DRL policies (FP-PPO, PD-PPO, FOCOPS, CPO) that learn the schedule directly.
+Training years 2005–2016, validation 2017–2018, test 2019–2023.
 
-## Contents
+## Layout
 
 ```
 code/
-  run.py, config.py, compare.py      pipeline driver and run configuration (MPC and Case 1 CDRL policies)
-  lib/                               day-ahead wrappers, training stages, network validation, plots
-  configs/                           the plant/run configurations used during the study
-  mpc_cpo/                           the proposed MPC-CPO (CPO agent that sets the MPC terminal values)
-  paper_figures/                     scripts that draw the data figures of the manuscript
-  requirements.txt
-data/weather/
-  pvgis_hurghada_2005_2023.csv       hourly PVGIS-SARAH3 data, Hurghada, Egypt (27.18 N, 33.80 E), 2005-2023
-results/
-  mpc_and_cdrl/                      MPC and the four Case 1 CDRL policies (FP-PPO, PD-PPO, FOCOPS, CPO)
-  mpc_cpo/                           Case 2: MPC-CPO, four seeds
+  config.py                  plant, tariff and training settings (one file for every stage)
+  run.py                     job runner used by S1 and S2
+  S0_sizing_screen.py        PV/wind sizing and siting screen against the voltage limits
+  S1_mpc.py                  MPC on the test years, scored on the nonlinear DistFlow model
+  S2_case1_drl.py            Case 1: MPC clone and the four CDRL policies (3 seeds)
+  S3_case2_mpc_cpo.py        Case 2: MPC-CPO (5 seeds)
+  S4_results.py              summary tables
+  S5_figures.py              paper figures and tables
+  S6_demand_sensitivity.py   evening peak and ±20 % demand
+  train_forecaster.py        residual LSTM forecaster
+  lib/                       planner, real-time layer, tariff, training stages
+  mpc_drl_targets/           MPC-CPO environment and training loop
+  analysis/                  daily costs and bootstrap confidence intervals
+data/weather/                PVGIS hourly weather, Hurghada, Egypt, 2005–2023
+results/                     output of the runs reported in the paper
 ```
 
-Each results folder holds `summary.md` / `summary.csv` (five-year indicators), `config_used.py`
-(the exact configuration of the run), `mpc/` and `drl/` (per-year result and training-history JSON
-files and the trained network weights, `.pt`), `values/` (checks that MPC-CPO with a zero action
-reproduces the MPC), `figures/` (PDF figures and the CSV/Markdown tables behind them) and `logs/`. The internal run name `my_new_scenario9_MIQP_DRL` appears in some files; it is only a
-folder label.
+## Running
 
-## Where the paper's numbers are
+Python 3.12, `pip install -r code/requirements.txt`, then from `code/`:
+
+```
+python S1_mpc.py
+python S2_case1_drl.py --workers 8
+python S3_case2_mpc_cpo.py --workers 5
+python S5_figures.py
+python S6_demand_sensitivity.py
+python analysis/bootstrap_ci.py
+```
+
+Results are written to `code/runs/<RUN_NAME>/`. `python run.py --quick` runs a two-week smoke
+test of S1 and S2. S3 takes about 17 min per seed and S2 about 10–18 min per method and seed.
+
+The scripts call a core simulation package (plant model, SOCP planner, real-time dispatch, DRL
+agents and the nonlinear DistFlow model). It is not part of this repository and is available from
+the corresponding author on reasonable request. `lib/build_tree.py` sets it up from a folder named
+`pipeline_codes_20261113` placed next to `code/`.
+
+## Results
+
+`results/` has the same structure as `code/runs/<RUN_NAME>/`:
+
+| Folder / file | Contents |
+|---|---|
+| `config_used.py` | settings of the run |
+| `mpc/` | MPC indicators per test year |
+| `drl/` | test results (`result_*.json`), training histories and trained weights (`*.pt`) |
+| `values/` | check that MPC-CPO with a zero action reproduces the MPC |
+| `tables/`, `figures/` | output of `S5_figures.py` |
+| `stats/` | confidence intervals of the differences from the MPC |
+| `sensitivity/` | demand sensitivity |
+| `logs/` | training and run logs |
+
+The hourly traces and network files (`.npz`, about 600 MB) are not included; they are needed to
+redraw the hourly figures and to recompute the daily comparisons and confidence intervals, and
+are available on request. The logs
+were written under the internal run name `v8`.
 
 | Paper | File |
 |---|---|
-| Table 6 (online performance, 2019–2023) | `results/mpc_and_cdrl/summary.md`, `results/mpc_cpo/summary.md` (MPC-CPO is listed as "MPC+CPO values") |
-| Table 5, Figure 8 (Case 1 training) | `results/mpc_and_cdrl/drl/history_*_s0.json` |
-| Table 7, Figures 10–11 (Case 2) | `results/mpc_cpo/drl/history_mpcdrl_train_s*.json`, `results/mpc_cpo/drl/result_mpcdrl_*.json` |
-| Figure 13 (day-by-day comparison) | `results/*/figures/drl/daily_paired_vs_mpc.csv` |
-| Table 8 (plant utilization) | `results/*/figures/utilisation/utilisation_summary.csv` |
-| Plant and run settings (Tables 2–4) | `results/*/config_used.py` |
+| Table 2 | `results/tables/T1_plant_tariff.md` |
+| Table 4 | `results/drl/history_*.json`, `results/logs/` |
+| Table 5, Figure 6 | `results/tables/T2_main_results.md`, `results/stats/bootstrap_ci.md`, `results/figures/F01_*` |
+| Table 6, Figures 7–9 | `results/tables/T4_case2_per_year.md`, `T5_case2_seeds.md`, `results/figures/F04_*`, `F05_*`, `F06_*` |
+| Table 7 | `results/tables/T6_energy_cost_breakdown.md` |
+| Table 8 | `results/sensitivity/S6_demand_sensitivity.md` |
+| Figure 3 | `results/figures/F00_value_concept.pdf` |
+| Figure 5 | `results/figures/F03_case1_training.pdf` |
+| Figures 10–12 | `results/figures/F08_*`, `F10_*`, `F12_*` |
+| Figure 13 | `results/figures/F07_daily_paired.pdf`, `results/tables/T7_daily_paired.md` |
+| Figure 14 | `results/figures/F09_hourly_profiles.pdf` |
 
-## What is not included
+## Data
 
-* **Core simulation code.** The plant model, the SOCP-MPC controller, the real-time layer, the CDRL
-  agents and the exact DistFlow scorer that the scripts in `code/` call are not part of this
-  repository; they are available from the corresponding author on reasonable request. The scripts
-  here therefore document the procedure but do not run on their own.
-* **Hourly traces and forecasts** (`.npz`, `.npy`, about 400 MB) are omitted for size; they are needed
-  to redraw the hourly figures and are available on request.
-
-## Data source and terms
-
-The weather data are from the Photovoltaic Geographical Information System (PVGIS) of the European
-Commission Joint Research Centre, https://re.jrc.ec.europa.eu/pvg_tools/en/ (PVGIS © European Union,
-2001–2026). Reuse is authorised provided the source is acknowledged.
+Weather data: PVGIS, European Commission Joint Research Centre,
+https://re.jrc.ec.europa.eu/pvg_tools/en/ (© European Union, 2001–2026). Reuse is authorised
+provided the source is acknowledged.
 
 ## Licence
 
-The code and result files in this repository are released under the MIT License (see `LICENSE`).
-The PVGIS weather file in `data/weather/` is not covered by that licence; it remains subject to the
-PVGIS terms above.
+Code and result files: MIT (see `LICENSE`). The PVGIS file in `data/weather/` is not covered by
+that licence and remains under the PVGIS terms above.
