@@ -1,0 +1,113 @@
+02:27:05  S6 terminal-value benchmarks, run v8, 14 workers
+02:27:05  1/3 grid search of fixed (w_H, w_B) on [2017, 2018]: 49 pairs
+02:27:05    98 run(s) to do, 0 cached, 14 workers
+02:27:27    9/98 done (0.4 min)
+02:27:37    18/98 done (0.5 min)
+02:27:39    27/98 done (0.6 min)
+02:27:47    36/98 done (0.7 min)
+02:27:57    45/98 done (0.9 min)
+02:27:58    54/98 done (0.9 min)
+02:28:07    63/98 done (1.0 min)
+02:28:15    72/98 done (1.2 min)
+02:28:17    81/98 done (1.2 min)
+02:28:25    90/98 done (1.3 min)
+02:28:28    98/98 done (1.4 min)
+02:28:30     plain MPC (w = 1) validation 22.357 %; best fixed w_H = 2.08, w_B = 2.08: 22.110 %
+02:28:30  2/3 seasonal search on [2017, 2018], starting from the best fixed pair
+02:28:30    98 run(s) to do, 0 cached, 14 workers
+02:28:51    9/98 done (0.4 min)
+02:29:00    18/98 done (0.5 min)
+02:29:01    27/98 done (0.5 min)
+02:29:10    36/98 done (0.7 min)
+02:29:19    45/98 done (0.8 min)
+02:29:20    54/98 done (0.8 min)
+02:29:29    63/98 done (1.0 min)
+02:29:38    72/98 done (1.1 min)
+02:29:39    81/98 done (1.2 min)
+02:29:48    90/98 done (1.3 min)
+02:29:49    98/98 done (1.3 min)
+02:29:51     Dec-Feb: w_H = 1.00, w_B = 3.00, validation 22.050 %
+02:29:51    96 run(s) to do, 2 cached, 14 workers
+02:30:13    9/96 done (0.4 min)
+02:30:22    18/96 done (0.5 min)
+02:30:23    27/96 done (0.5 min)
+02:30:33    36/96 done (0.7 min)
+02:30:42    45/96 done (0.9 min)
+02:30:43    54/96 done (0.9 min)
+02:30:52    63/96 done (1.0 min)
+02:31:01    72/96 done (1.2 min)
+02:31:02    81/96 done (1.2 min)
+02:31:11    90/96 done (1.3 min)
+02:31:11    96/96 done (1.3 min)
+02:31:13     Mar-May: w_H = 0.69, w_B = 2.08, validation 21.807 %
+02:31:13    96 run(s) to do, 2 cached, 14 workers
+02:31:36    9/96 done (0.4 min)
+02:31:45    18/96 done (0.5 min)
+02:31:46    27/96 done (0.5 min)
+02:31:56    36/96 done (0.7 min)
+02:32:05    45/96 done (0.9 min)
+02:32:06    54/96 done (0.9 min)
+02:32:16    63/96 done (1.0 min)
+02:32:25    72/96 done (1.2 min)
+02:32:26    81/96 done (1.2 min)
+02:32:35    90/96 done (1.4 min)
+02:32:36    96/96 done (1.4 min)
+02:32:38     Jun-Aug: w_H = 0.69, w_B = 3.00, validation 21.671 %
+02:32:38    96 run(s) to do, 2 cached, 14 workers
+02:32:59    9/96 done (0.4 min)
+02:33:09    18/96 done (0.5 min)
+02:33:10    27/96 done (0.5 min)
+02:33:20    36/96 done (0.7 min)
+02:33:28    45/96 done (0.8 min)
+02:33:30    54/96 done (0.9 min)
+02:33:39    63/96 done (1.0 min)
+02:33:48    72/96 done (1.2 min)
+02:33:50    81/96 done (1.2 min)
+02:33:59    90/96 done (1.3 min)
+02:34:00    96/96 done (1.4 min)
+02:34:02     Sep-Nov: w_H = 2.08, w_B = 2.08, validation 21.671 %
+02:34:02  3/3 test years [2019, 2020, 2021, 2022, 2023] on the exact network
+02:34:02    15 run(s) to do, 0 cached, 14 workers
+02:34:22    1/15 done (0.3 min)
+02:34:22    2/15 done (0.3 min)
+02:34:23    3/15 done (0.3 min)
+02:34:23    4/15 done (0.4 min)
+02:34:23    5/15 done (0.4 min)
+02:34:23    6/15 done (0.4 min)
+02:34:23    7/15 done (0.4 min)
+02:34:23    8/15 done (0.4 min)
+02:34:24    9/15 done (0.4 min)
+02:34:24    10/15 done (0.4 min)
+02:34:38    11/15 done (0.6 min)
+02:34:38    12/15 done (0.6 min)
+02:34:40    13/15 done (0.6 min)
+02:34:40    14/15 done (0.6 min)
+02:34:45    15/15 done (0.7 min)
+02:34:47    2 run(s) to do, 0 cached, 14 workers
+02:35:15    1/2 done (0.5 min)
+02:35:15    2/2 done (0.5 min)
+02:35:15  Corrected cost ratio (%) on the exact network, test years [2019, 2020, 2021, 2022, 2023]; validation = cost ratio on [2017, 2018] used for selection. Best fixed pair w_H = 2.08, w_B = 2.08. Seasonal pairs (w_H, w_B): Dec-Feb 1.00/3.00; Mar-May 0.69/2.08; Jun-Aug 0.69/3.00; Sep-Nov 2.08/2.08.
+02:35:15  | Method | validation (%) | 2019 | 2020 | 2021 | 2022 | 2023 | mean (%) | Δ vs MPC (pp) | Δ cost (k/yr) | κ_V exact (%) |
+02:35:15  |---|---|---|---|---|---|---|---|---|---|---|
+02:35:15  | MPC, fixed values (w = 1) | 22.357 | 30.091 | 29.943 | 21.606 | 23.258 | 30.884 | 27.157 | --- | --- | 100.00 |
+02:35:15  | MPC, optimized fixed values | 22.110 | 30.430 | 30.623 | 21.411 | 23.841 | 31.132 | 27.487 | +0.331 | +5.3 | 100.00 |
+02:35:15  | MPC, seasonal values | 21.671 | 29.816 | 29.995 | 20.858 | 23.174 | 30.486 | 26.866 | -0.291 | -4.7 | 100.00 |
+02:35:15  | MPC, 48 h horizon | 22.285 | 30.085 | 29.889 | 21.528 | 23.265 | 30.798 | 27.113 | -0.044 | -0.7 | 100.00 |
+16:48:24  S6 terminal-value benchmarks, run v11, 8 workers
+16:48:24  1/3 grid search of fixed (w_H, w_B) on [2017, 2018]: 49 pairs
+16:48:24     plain MPC (w = 1) validation 22.357 %; best fixed w_H = 2.08, w_B = 2.08: 22.110 %
+16:48:24  2/3 seasonal search on [2017, 2018], starting from the best fixed pair
+16:48:24     Dec-Feb: w_H = 1.00, w_B = 3.00, validation 22.050 %
+16:48:24     Mar-May: w_H = 0.69, w_B = 2.08, validation 21.807 %
+16:48:24     Jun-Aug: w_H = 0.69, w_B = 3.00, validation 21.671 %
+16:48:24     Sep-Nov: w_H = 2.08, w_B = 2.08, validation 21.671 %
+16:48:24  3/3 test years [2019, 2020, 2021, 2022, 2023] on the exact network
+16:48:24  Corrected cost ratio (%) on the exact network, test years [2019, 2020, 2021, 2022, 2023]; validation = cost ratio on [2017, 2018] used for selection. Best fixed pair w_H = 2.08, w_B = 2.08. Seasonal pairs (w_H, w_B): Dec-Feb 1.00/3.00; Mar-May 0.69/2.08; Jun-Aug 0.69/3.00; Sep-Nov 2.08/2.08.
+16:48:24  | Method | validation (%) | 2019 | 2020 | 2021 | 2022 | 2023 | mean (%) | Δ vs MPC (pp) | Δ cost (k/yr) | κ_V exact (%) |
+16:48:24  |---|---|---|---|---|---|---|---|---|---|---|
+16:48:24  | MPC, fixed values (w = 1) | 22.357 | 30.091 | 29.943 | 21.606 | 23.258 | 30.884 | 27.157 | --- | --- | 100.00 |
+16:48:24  | MPC, optimized fixed values | 22.110 | 30.430 | 30.623 | 21.411 | 23.841 | 31.132 | 27.487 | +0.331 | +5.3 | 100.00 |
+16:48:24  | MPC, seasonal values | 21.671 | 29.816 | 29.995 | 20.858 | 23.174 | 30.486 | 26.866 | -0.291 | -4.7 | 100.00 |
+16:48:24  | MPC, 48 h horizon | 22.285 | 30.085 | 29.889 | 21.528 | 23.265 | 30.798 | 27.113 | -0.044 | -0.7 | 100.00 |
+16:48:24  | MPC-CPO, mean of 10 seeds | 22.288 | 30.067 | 29.938 | 21.562 | 23.225 | 30.839 | 27.126 | -0.030 | -0.5 | 100.00 |
+16:48:24  | MPC-CPO, seed 2 (selected on validation) | 22.234 | 29.979 | 29.851 | 21.550 | 23.178 | 30.796 | 27.071 | -0.086 | -1.4 | 100.00 |

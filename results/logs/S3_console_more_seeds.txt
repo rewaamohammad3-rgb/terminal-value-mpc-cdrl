@@ -1,0 +1,41 @@
+00:57:14  started seed 5  (log: code/runs\v11\logs\case2_s5.log)
+00:57:14  started seed 6  (log: code/runs\v11\logs\case2_s6.log)
+00:57:14  started seed 7  (log: code/runs\v11\logs\case2_s7.log)
+00:57:14  started seed 8  (log: code/runs\v11\logs\case2_s8.log)
+00:57:14  started seed 9  (log: code/runs\v11\logs\case2_s9.log)
+01:16:47  finished seed 9 (20 min)
+      training done: best validation 22.307 % at episode 35 (episode 0 = plain MPC 22.357 %)
+      TEST 2019 s9: anchored MPC (zero action) nan % (plain MPC, main run 28.198 %) -> MPC-CPO 28.141 %, compliance 100.00 %
+      TEST 2020 s9: anchored MPC (zero action) nan % (plain MPC, main run 28.074 %) -> MPC-CPO 28.004 %, compliance 100.00 %
+      TEST 2021 s9: anchored MPC (zero action) nan % (plain MPC, main run 19.745 %) -> MPC-CPO 19.730 %, compliance 100.00 %
+      TEST 2022 s9: anchored MPC (zero action) nan % (plain MPC, main run 21.396 %) -> MPC-CPO 21.386 %, compliance 100.00 %
+      TEST 2023 s9: anchored MPC (zero action) nan % (plain MPC, main run 28.996 %) -> MPC-CPO 28.938 %, compliance 100.00 %
+01:16:57  finished seed 8 (20 min)
+      training done: best validation 22.246 % at episode 60 (episode 0 = plain MPC 22.357 %)
+      TEST 2019 s8: anchored MPC (zero action) nan % (plain MPC, main run 28.198 %) -> MPC-CPO 28.212 %, compliance 100.00 %
+      TEST 2020 s8: anchored MPC (zero action) nan % (plain MPC, main run 28.074 %) -> MPC-CPO 28.016 %, compliance 100.00 %
+      TEST 2021 s8: anchored MPC (zero action) nan % (plain MPC, main run 19.745 %) -> MPC-CPO 19.704 %, compliance 100.00 %
+      TEST 2022 s8: anchored MPC (zero action) nan % (plain MPC, main run 21.396 %) -> MPC-CPO 21.323 %, compliance 100.00 %
+      TEST 2023 s8: anchored MPC (zero action) nan % (plain MPC, main run 28.996 %) -> MPC-CPO 28.887 %, compliance 100.00 %
+01:17:07  finished seed 7 (20 min)
+      training done: best validation 22.242 % at episode 25 (episode 0 = plain MPC 22.357 %)
+      TEST 2019 s7: anchored MPC (zero action) nan % (plain MPC, main run 28.198 %) -> MPC-CPO 28.121 %, compliance 100.00 %
+      TEST 2020 s7: anchored MPC (zero action) nan % (plain MPC, main run 28.074 %) -> MPC-CPO 28.045 %, compliance 100.00 %
+      TEST 2021 s7: anchored MPC (zero action) nan % (plain MPC, main run 19.745 %) -> MPC-CPO 19.618 %, compliance 100.00 %
+      TEST 2022 s7: anchored MPC (zero action) nan % (plain MPC, main run 21.396 %) -> MPC-CPO 21.324 %, compliance 100.00 %
+      TEST 2023 s7: anchored MPC (zero action) nan % (plain MPC, main run 28.996 %) -> MPC-CPO 28.879 %, compliance 100.00 %
+01:17:12  finished seed 6 (20 min)
+      training done: best validation 22.264 % at episode 45 (episode 0 = plain MPC 22.357 %)
+      TEST 2019 s6: anchored MPC (zero action) nan % (plain MPC, main run 28.198 %) -> MPC-CPO 28.160 %, compliance 100.00 %
+      TEST 2020 s6: anchored MPC (zero action) nan % (plain MPC, main run 28.074 %) -> MPC-CPO 28.119 %, compliance 100.00 %
+      TEST 2021 s6: anchored MPC (zero action) nan % (plain MPC, main run 19.745 %) -> MPC-CPO 19.652 %, compliance 100.00 %
+      TEST 2022 s6: anchored MPC (zero action) nan % (plain MPC, main run 21.396 %) -> MPC-CPO 21.336 %, compliance 100.00 %
+      TEST 2023 s6: anchored MPC (zero action) nan % (plain MPC, main run 28.996 %) -> MPC-CPO 28.910 %, compliance 100.00 %
+01:17:42  finished seed 5 (20 min)
+      training done: best validation 22.286 % at episode 50 (episode 0 = plain MPC 22.357 %)
+      TEST 2019 s5: anchored MPC (zero action) 28.198 % (plain MPC, main run 28.198 %) -> MPC-CPO 28.130 %, compliance 100.00 %
+      TEST 2020 s5: anchored MPC (zero action) 28.074 % (plain MPC, main run 28.074 %) -> MPC-CPO 28.025 %, compliance 100.00 %
+      TEST 2021 s5: anchored MPC (zero action) 19.745 % (plain MPC, main run 19.745 %) -> MPC-CPO 19.724 %, compliance 100.00 %
+      TEST 2022 s5: anchored MPC (zero action) 21.396 % (plain MPC, main run 21.396 %) -> MPC-CPO 21.337 %, compliance 100.00 %
+      TEST 2023 s5: anchored MPC (zero action) 28.996 % (plain MPC, main run 28.996 %) -> MPC-CPO 28.971 %, compliance 100.00 %
+Case 2 done in 20 min

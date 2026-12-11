@@ -1,0 +1,73 @@
+03:06:49  S7 demand sensitivity, run v8, seeds [0, 1, 2, 3, 4], 3 workers
+03:06:49    130 run(s) to do, 0 cached, 3 workers
+03:10:14    13/130 done (3.4 min)
+03:12:42    26/130 done (5.9 min)
+03:13:57    39/130 done (7.1 min)
+03:15:12    52/130 done (8.4 min)
+03:16:11    65/130 done (9.4 min)
+03:17:11    78/130 done (10.4 min)
+03:18:11    91/130 done (11.4 min)
+03:19:36    104/130 done (12.8 min)
+03:21:11    117/130 done (14.4 min)
+03:22:10    130/130 done (15.4 min)
+03:22:13  Corrected cost ratio (%) on the exact network, mean of test years [2019, 2020, 2021, 2022, 2023]. MPC-CPO: the policies trained in S3 on the base demand, not retrained. Seed 2 is the one selected on validation.
+03:22:13  | Demand profile | demand (GWh/yr) | peak (MW) | peak hour | MPC (%) | MPC-CPO mean (%) | Δ mean (pp) | seed-years better | MPC-CPO seed 2 (%) | Δ seed 2 (pp) | κ_V exact min (%) |
+03:22:13  |---|---|---|---|---|---|---|---|---|---|---|
+03:22:13  | base (peak 12:00) | 17.5 | 3.18 | 12:00 | 27.157 | 27.143 | -0.014 | 11/25 | 27.071 | -0.086 | 100.00 |
+03:22:13  | evening peak (19:00) | 17.5 | 3.07 | 19:00 | 30.084 | 30.061 | -0.023 | 12/25 | 30.007 | -0.077 | 99.99 |
+03:22:13  | demand -20 % | 14.0 | 2.54 | 12:00 | 15.741 | 15.667 | -0.074 | 20/25 | 15.533 | -0.207 | 100.00 |
+03:22:13  | demand +20 % | 21.0 | 3.82 | 12:00 | 36.727 | 36.734 | +0.008 | 10/25 | 36.666 | -0.061 | 99.93 |
+03:22:13  
+03:22:13  | Extra (V8, E4) | base | evening | scale0.8 | scale1.2 |
+03:22:13  |---|---|---|---|---|
+03:22:13  | MPC, tuned fixed | 27.487 | 30.362 | 14.910 | 37.103 |
+03:22:13  | MPC, seasonal | 26.866 | 30.026 | 14.826 | 36.707 |
+16:48:24  S7 demand sensitivity, run v11, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 8 workers
+16:48:24    75 run(s) to do, 90 cached, 8 workers
+16:49:10    7/75 done (0.8 min)
+16:49:38    14/75 done (1.2 min)
+16:50:00    21/75 done (1.6 min)
+16:50:11    28/75 done (1.8 min)
+16:50:20    35/75 done (1.9 min)
+16:50:31    42/75 done (2.1 min)
+16:50:41    49/75 done (2.3 min)
+16:50:50    56/75 done (2.4 min)
+16:50:59    63/75 done (2.6 min)
+16:51:07    70/75 done (2.7 min)
+16:51:11    75/75 done (2.8 min)
+16:51:14  Corrected cost ratio (%) on the exact network, mean of test years [2019, 2020, 2021, 2022, 2023]. MPC-CPO: the policies trained in S3 on the base demand, not retrained. Seed 2 is the one selected on validation.
+16:51:14  | Demand profile | demand (GWh/yr) | peak (MW) | peak hour | MPC (%) | MPC-CPO mean (%) | Δ mean (pp) | seed-years better | MPC-CPO seed 2 (%) | Δ seed 2 (pp) | κ_V exact min (%) |
+16:51:14  |---|---|---|---|---|---|---|---|---|---|---|
+16:51:14  | base (peak 12:00) | 17.5 | 3.18 | 12:00 | 27.157 | 27.126 | -0.030 | 34/50 | 27.071 | -0.086 | 100.00 |
+16:51:14  | evening peak (19:00) | 17.5 | 3.07 | 19:00 | 30.084 | 30.030 | -0.054 | 35/50 | 30.007 | -0.077 | 99.99 |
+16:51:14  | demand -20 % | 14.0 | 2.54 | 12:00 | 15.741 | 15.634 | -0.106 | 45/50 | 15.533 | -0.207 | 100.00 |
+16:51:14  | demand +20 % | 21.0 | 3.82 | 12:00 | 36.727 | 36.721 | -0.006 | 29/50 | 36.666 | -0.061 | 99.93 |
+16:51:14  
+16:51:14  | Extra (V8, E4) | base | evening | scale0.8 | scale1.2 |
+16:51:14  |---|---|---|---|---|
+16:51:54  S7 demand sensitivity, run v11, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 8 workers
+16:51:54  Corrected cost ratio (%) on the exact network, mean of test years [2019, 2020, 2021, 2022, 2023]. MPC-CPO: the policies trained in S3 on the base demand, not retrained. Seed 2 is the one selected on validation.
+16:51:54  | Demand profile | demand (GWh/yr) | peak (MW) | peak hour | MPC (%) | MPC-CPO mean (%) | Δ mean (pp) | seed-years better | MPC-CPO seed 2 (%) | Δ seed 2 (pp) | κ_V exact min (%) |
+16:51:54  |---|---|---|---|---|---|---|---|---|---|---|
+16:51:54  | base (peak 12:00) | 17.5 | 3.18 | 12:00 | 27.157 | 27.126 | -0.030 | 34/50 | 27.071 | -0.086 | 100.00 |
+16:51:54  | evening peak (19:00) | 17.5 | 3.07 | 19:00 | 30.084 | 30.030 | -0.054 | 35/50 | 30.007 | -0.077 | 99.99 |
+16:51:54  | demand -20 % | 14.0 | 2.54 | 12:00 | 15.741 | 15.634 | -0.106 | 45/50 | 15.533 | -0.207 | 100.00 |
+16:51:54  | demand +20 % | 21.0 | 3.82 | 12:00 | 36.727 | 36.721 | -0.006 | 29/50 | 36.666 | -0.061 | 99.93 |
+16:51:54  
+16:51:54  | Extra (V8, E4) | base | evening | scale0.8 | scale1.2 |
+16:51:54  |---|---|---|---|---|
+16:51:54  | MPC, tuned fixed | 27.487 | 30.362 | 14.910 | 37.103 |
+16:51:54  | MPC, seasonal | 26.866 | 30.026 | 14.826 | 36.707 |
+16:52:16  S7 demand sensitivity, run v11, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 8 workers
+16:52:16  Corrected cost ratio (%) on the exact network, mean of test years [2019, 2020, 2021, 2022, 2023]. MPC-CPO: the policies trained in S3 on the base demand, not retrained. Seed 2 is the one selected on validation.
+16:52:16  | Demand profile | demand (GWh/yr) | peak (MW) | peak hour | MPC (%) | MPC-CPO mean (%) | Δ mean (pp) | seed-years better | MPC-CPO seed 2 (%) | Δ seed 2 (pp) | κ_V exact min (%) |
+16:52:16  |---|---|---|---|---|---|---|---|---|---|---|
+16:52:16  | base (peak 12:00) | 17.5 | 3.18 | 12:00 | 27.157 | 27.126 | -0.030 | 34/50 | 27.071 | -0.086 | 100.00 |
+16:52:16  | evening peak (19:00) | 17.5 | 3.07 | 19:00 | 30.084 | 30.030 | -0.054 | 35/50 | 30.007 | -0.077 | 99.99 |
+16:52:16  | demand -20 % | 14.0 | 2.54 | 12:00 | 15.741 | 15.634 | -0.106 | 45/50 | 15.533 | -0.207 | 100.00 |
+16:52:16  | demand +20 % | 21.0 | 3.82 | 12:00 | 36.727 | 36.721 | -0.006 | 29/50 | 36.666 | -0.061 | 99.93 |
+16:52:16  
+16:52:16  | Extra (V8, E4) | base | evening | scale0.8 | scale1.2 |
+16:52:16  |---|---|---|---|---|
+16:52:16  | MPC, tuned fixed | 27.487 | 30.362 | 14.910 | 37.103 |
+16:52:16  | MPC, seasonal | 26.866 | 30.026 | 14.826 | 36.707 |

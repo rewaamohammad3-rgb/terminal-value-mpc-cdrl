@@ -118,6 +118,9 @@ def bootstrap(cfg, run_dir, hours=None):
     # 1. ratings, as dataclass defaults so every later instantiation sees them
     c_rated = c_rated_for(m, cfg.BESS_USABLE_MWH)
     set_defaults(m.BESSParams.__init__, C_rated=c_rated, P_max=float(cfg.BESS_P_MW) * 1e6)
+    if abs(float(getattr(cfg, "BESS_ETA", 0.98)) - 0.98) > 1e-12:
+        set_defaults(m.BESSParams.__init__, eta_c=float(cfg.BESS_ETA))
+        assert abs(m.BESSParams().eta_c - float(cfg.BESS_ETA)) < 1e-12
     set_defaults(m.HFCParams.__init__, P_FC_max=float(cfg.FC_MW) * 1e6,
                  P_elec_max=float(cfg.EL_MW) * 1e6, V_tank=float(cfg.TANK_M3))
     h = m.HFCParams()

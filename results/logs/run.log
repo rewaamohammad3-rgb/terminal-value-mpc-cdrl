@@ -10,7 +10,7 @@
 02:23:31    finished MPC 2021 (0.3 min)  MPC 2021: cost 354.2 k (ratio 21.98 % of grid-only), import 4215 MWh, export 1948 MWh, self-sufficiency 75.94 %, exact compliance 100.00 % (0 over, 0 under), V 0.9602..1.0362 pu, 0.1 min
 02:23:31    finished MPC 2022 (0.3 min)  MPC 2022: cost 383.4 k (ratio 23.75 % of grid-only), import 4256 MWh, export 1034 MWh, self-sufficiency 75.74 %, exact compliance 100.00 % (0 over, 0 under), V 0.9535..1.0358 pu, 0.1 min
 02:23:31    finished MPC 2023 (0.3 min)  MPC 2023: cost 502.7 k (ratio 31.17 % of grid-only), import 5515 MWh, export 973 MWh, self-sufficiency 68.54 %, exact compliance 100.00 % (0 over, 0 under), V 0.9567..1.0366 pu, 0.1 min
-02:23:31  done: D:\Journal_Paper\V8\Code\runs\v8
+02:23:31  done: code/runs\v8
 02:26:49  run v8  stages mpc  workers 5
 02:26:49  MPC: 5 year(s) to solve (about 3-6 min each)
 02:26:49    started  MPC 2019
@@ -23,7 +23,7 @@
 02:27:05    finished MPC 2021 (0.3 min)  MPC 2021: cost 348.1 k (ratio 21.61 % of grid-only), import 4209 MWh, export 1978 MWh, self-sufficiency 75.98 %, exact compliance 100.00 % (0 over, 0 under), V 0.9602..1.0363 pu, 0.1 min
 02:27:05    finished MPC 2022 (0.3 min)  MPC 2022: cost 375.4 k (ratio 23.26 % of grid-only), import 4244 MWh, export 1074 MWh, self-sufficiency 75.80 %, exact compliance 100.00 % (0 over, 0 under), V 0.9526..1.0358 pu, 0.1 min
 02:27:05    finished MPC 2023 (0.3 min)  MPC 2023: cost 498.0 k (ratio 30.88 % of grid-only), import 5505 MWh, export 997 MWh, self-sufficiency 68.60 %, exact compliance 100.00 % (0 over, 0 under), V 0.9570..1.0366 pu, 0.1 min
-02:27:05  done: D:\Journal_Paper\V8\Code\runs\v8
+02:27:05  done: code/runs\v8
 02:35:18  run v8  stages demos,drl  workers 9
 02:35:18  MPC demonstrations for imitation: 4 year(s) (about 0.5 min each)
 02:35:18    started  demos 2013
@@ -185,4 +185,358 @@
 04:24:23    finished DRL cpo_2023_s0 (12.6 min)  DRL cpo_2023_s0: cost ratio 30.440 % (exact 32.192 %), exact compliance 100.00 %, 13 min
 04:24:37    finished DRL cpo_2023_s1 (12.6 min)  DRL cpo_2023_s1: cost ratio 30.443 % (exact 32.192 %), exact compliance 100.00 %, 13 min
 04:24:37    finished DRL cpo_2023_s2 (12.5 min)  DRL cpo_2023_s2: cost ratio 30.411 % (exact 32.161 %), exact compliance 100.00 %, 12 min
-04:24:37  done: D:\Journal_Paper\V8\Code\runs\v8
+04:24:37  done: code/runs\v8
+00:57:12  run v11  stages demos,drl  workers 9
+00:57:12  MPC demonstrations for imitation: 0 year(s) (about 0.5 min each)
+00:57:12  DRL: 175 cell(s) to train, 9 at a time
+00:57:12    started  DRL il_2019_s3
+00:57:12    started  DRL il_2019_s4
+00:57:12    started  DRL il_2019_s5
+00:57:12    started  DRL il_2019_s6
+00:57:12    started  DRL il_2019_s7
+00:57:12    started  DRL il_2019_s8
+00:57:12    started  DRL il_2019_s9
+00:57:12    started  DRL il_2020_s3
+00:57:12    started  DRL il_2020_s4
+00:58:52    finished DRL il_2019_s4 (1.7 min)  DRL il_2019_s4: cost ratio 29.891 % (exact 31.636 %), exact compliance 100.00 %, 2 min
+00:58:52    finished DRL il_2019_s5 (1.7 min)  DRL il_2019_s5: cost ratio 29.928 % (exact 31.673 %), exact compliance 100.00 %, 2 min
+00:58:52    finished DRL il_2019_s6 (1.7 min)  DRL il_2019_s6: cost ratio 29.899 % (exact 31.650 %), exact compliance 100.00 %, 2 min
+00:58:52    finished DRL il_2019_s7 (1.7 min)  DRL il_2019_s7: cost ratio 29.897 % (exact 31.647 %), exact compliance 100.00 %, 2 min
+00:58:52    finished DRL il_2019_s9 (1.7 min)  DRL il_2019_s9: cost ratio 29.913 % (exact 31.661 %), exact compliance 100.00 %, 2 min
+00:58:52    finished DRL il_2020_s3 (1.7 min)  DRL il_2020_s3: cost ratio 29.924 % (exact 31.671 %), exact compliance 100.00 %, 2 min
+00:58:52    started  DRL il_2020_s5
+00:58:52    started  DRL il_2020_s6
+00:58:52    started  DRL il_2020_s7
+00:58:52    started  DRL il_2020_s8
+00:58:52    started  DRL il_2020_s9
+00:58:52    started  DRL il_2021_s3
+00:58:54    finished DRL il_2019_s3 (1.7 min)  DRL il_2019_s3: cost ratio 29.907 % (exact 31.658 %), exact compliance 100.00 %, 2 min
+00:58:54    finished DRL il_2019_s8 (1.7 min)  DRL il_2019_s8: cost ratio 29.897 % (exact 31.648 %), exact compliance 100.00 %, 2 min
+00:58:54    finished DRL il_2020_s4 (1.7 min)  DRL il_2020_s4: cost ratio 29.913 % (exact 31.651 %), exact compliance 100.00 %, 2 min
+00:58:54    started  DRL il_2021_s4
+00:58:54    started  DRL il_2021_s5
+00:58:54    started  DRL il_2021_s6
+01:00:35    finished DRL il_2020_s5 (1.7 min)  DRL il_2020_s5: cost ratio 29.947 % (exact 31.688 %), exact compliance 100.00 %, 2 min
+01:00:35    finished DRL il_2020_s6 (1.7 min)  DRL il_2020_s6: cost ratio 29.939 % (exact 31.690 %), exact compliance 100.00 %, 2 min
+01:00:35    finished DRL il_2020_s7 (1.7 min)  DRL il_2020_s7: cost ratio 29.928 % (exact 31.672 %), exact compliance 100.00 %, 2 min
+01:00:35    finished DRL il_2020_s8 (1.7 min)  DRL il_2020_s8: cost ratio 29.928 % (exact 31.673 %), exact compliance 100.00 %, 2 min
+01:00:35    finished DRL il_2020_s9 (1.7 min)  DRL il_2020_s9: cost ratio 29.958 % (exact 31.704 %), exact compliance 100.00 %, 2 min
+01:00:35    finished DRL il_2021_s3 (1.7 min)  DRL il_2021_s3: cost ratio 21.184 % (exact 22.898 %), exact compliance 100.00 %, 2 min
+01:00:35    started  DRL il_2021_s7
+01:00:35    started  DRL il_2021_s8
+01:00:35    started  DRL il_2021_s9
+01:00:35    started  DRL il_2022_s3
+01:00:35    started  DRL il_2022_s4
+01:00:35    started  DRL il_2022_s5
+01:00:37    finished DRL il_2021_s4 (1.7 min)  DRL il_2021_s4: cost ratio 21.196 % (exact 22.899 %), exact compliance 100.00 %, 2 min
+01:00:37    finished DRL il_2021_s5 (1.7 min)  DRL il_2021_s5: cost ratio 21.174 % (exact 22.882 %), exact compliance 100.00 %, 2 min
+01:00:37    finished DRL il_2021_s6 (1.7 min)  DRL il_2021_s6: cost ratio 21.183 % (exact 22.892 %), exact compliance 100.00 %, 2 min
+01:00:37    started  DRL il_2022_s6
+01:00:37    started  DRL il_2022_s7
+01:00:37    started  DRL il_2022_s8
+01:02:40    finished DRL il_2022_s4 (2.1 min)  DRL il_2022_s4: cost ratio 23.414 % (exact 25.089 %), exact compliance 100.00 %, 2 min
+01:02:40    started  DRL il_2022_s9
+01:02:44    finished DRL il_2022_s5 (2.2 min)  DRL il_2022_s5: cost ratio 23.452 % (exact 25.138 %), exact compliance 100.00 %, 2 min
+01:02:44    started  DRL il_2023_s3
+01:02:46    finished DRL il_2021_s8 (2.2 min)  DRL il_2021_s8: cost ratio 21.222 % (exact 22.937 %), exact compliance 100.00 %, 2 min
+01:02:46    finished DRL il_2022_s6 (2.2 min)  DRL il_2022_s6: cost ratio 23.432 % (exact 25.123 %), exact compliance 100.00 %, 2 min
+01:02:46    started  DRL il_2023_s4
+01:02:46    started  DRL il_2023_s5
+01:02:48    finished DRL il_2021_s7 (2.2 min)  DRL il_2021_s7: cost ratio 21.203 % (exact 22.906 %), exact compliance 100.00 %, 2 min
+01:02:48    finished DRL il_2021_s9 (2.2 min)  DRL il_2021_s9: cost ratio 21.201 % (exact 22.910 %), exact compliance 100.00 %, 2 min
+01:02:48    finished DRL il_2022_s3 (2.2 min)  DRL il_2022_s3: cost ratio 23.428 % (exact 25.116 %), exact compliance 100.00 %, 2 min
+01:02:48    finished DRL il_2022_s7 (2.2 min)  DRL il_2022_s7: cost ratio 23.437 % (exact 25.122 %), exact compliance 100.00 %, 2 min
+01:02:48    finished DRL il_2022_s8 (2.2 min)  DRL il_2022_s8: cost ratio 23.404 % (exact 25.097 %), exact compliance 100.00 %, 2 min
+01:02:48    started  DRL il_2023_s6
+01:02:48    started  DRL il_2023_s7
+01:02:48    started  DRL il_2023_s8
+01:02:48    started  DRL il_2023_s9
+01:02:48    started  DRL fpppo_2019_s3
+01:04:49    finished DRL il_2022_s9 (2.2 min)  DRL il_2022_s9: cost ratio 23.443 % (exact 25.128 %), exact compliance 100.00 %, 2 min
+01:04:49    started  DRL fpppo_2019_s4
+01:04:51    finished DRL il_2023_s3 (2.1 min)  DRL il_2023_s3: cost ratio 30.443 % (exact 32.190 %), exact compliance 100.00 %, 2 min
+01:04:51    started  DRL fpppo_2019_s5
+01:04:53    finished DRL il_2023_s4 (2.1 min)  DRL il_2023_s4: cost ratio 30.424 % (exact 32.172 %), exact compliance 100.00 %, 2 min
+01:04:53    finished DRL il_2023_s5 (2.1 min)  DRL il_2023_s5: cost ratio 30.428 % (exact 32.169 %), exact compliance 100.00 %, 2 min
+01:04:53    started  DRL fpppo_2019_s6
+01:04:53    started  DRL fpppo_2019_s7
+01:04:55    finished DRL il_2023_s6 (2.1 min)  DRL il_2023_s6: cost ratio 30.456 % (exact 32.207 %), exact compliance 100.00 %, 2 min
+01:04:55    started  DRL fpppo_2019_s8
+01:04:57    finished DRL il_2023_s7 (2.2 min)  DRL il_2023_s7: cost ratio 30.462 % (exact 32.209 %), exact compliance 100.00 %, 2 min
+01:04:57    finished DRL il_2023_s8 (2.2 min)  DRL il_2023_s8: cost ratio 30.434 % (exact 32.186 %), exact compliance 100.00 %, 2 min
+01:04:57    finished DRL il_2023_s9 (2.2 min)  DRL il_2023_s9: cost ratio 30.464 % (exact 32.207 %), exact compliance 100.00 %, 2 min
+01:04:57    started  DRL fpppo_2019_s9
+01:04:57    started  DRL fpppo_2020_s3
+01:04:57    started  DRL fpppo_2020_s4
+01:21:59    finished DRL fpppo_2019_s3 (19.2 min)  DRL fpppo_2019_s3: cost ratio 29.844 % (exact 31.583 %), exact compliance 100.00 %, 19 min
+01:21:59    started  DRL fpppo_2020_s5
+01:23:12    finished DRL fpppo_2019_s6 (18.3 min)  DRL fpppo_2019_s6: cost ratio 29.881 % (exact 31.638 %), exact compliance 100.00 %, 18 min
+01:23:12    started  DRL fpppo_2020_s6
+01:23:22    finished DRL fpppo_2020_s3 (18.4 min)  DRL fpppo_2020_s3: cost ratio 29.912 % (exact 31.645 %), exact compliance 100.00 %, 18 min
+01:23:22    started  DRL fpppo_2020_s7
+01:23:24    finished DRL fpppo_2019_s4 (18.6 min)  DRL fpppo_2019_s4: cost ratio 29.803 % (exact 31.565 %), exact compliance 100.00 %, 18 min
+01:23:24    started  DRL fpppo_2020_s8
+01:23:28    finished DRL fpppo_2019_s5 (18.6 min)  DRL fpppo_2019_s5: cost ratio 29.868 % (exact 31.613 %), exact compliance 100.00 %, 19 min
+01:23:28    finished DRL fpppo_2019_s8 (18.5 min)  DRL fpppo_2019_s8: cost ratio 29.883 % (exact 31.640 %), exact compliance 100.00 %, 18 min
+01:23:28    started  DRL fpppo_2020_s9
+01:23:28    started  DRL fpppo_2021_s3
+01:23:32    finished DRL fpppo_2020_s4 (18.6 min)  DRL fpppo_2020_s4: cost ratio 29.846 % (exact 31.608 %), exact compliance 100.00 %, 19 min
+01:23:32    started  DRL fpppo_2021_s4
+01:23:38    finished DRL fpppo_2019_s7 (18.8 min)  DRL fpppo_2019_s7: cost ratio 29.903 % (exact 31.653 %), exact compliance 100.00 %, 19 min
+01:23:38    started  DRL fpppo_2021_s5
+01:23:40    finished DRL fpppo_2019_s9 (18.7 min)  DRL fpppo_2019_s9: cost ratio 29.901 % (exact 31.641 %), exact compliance 100.00 %, 19 min
+01:23:40    started  DRL fpppo_2021_s6
+01:39:53    finished DRL fpppo_2020_s5 (17.9 min)  DRL fpppo_2020_s5: cost ratio 29.923 % (exact 31.672 %), exact compliance 100.00 %, 18 min
+01:39:53    started  DRL fpppo_2021_s7
+01:40:46    finished DRL fpppo_2020_s6 (17.6 min)  DRL fpppo_2020_s6: cost ratio 29.933 % (exact 31.686 %), exact compliance 100.00 %, 18 min
+01:40:46    started  DRL fpppo_2021_s8
+01:40:56    finished DRL fpppo_2020_s7 (17.6 min)  DRL fpppo_2020_s7: cost ratio 29.911 % (exact 31.653 %), exact compliance 100.00 %, 17 min
+01:40:56    finished DRL fpppo_2020_s8 (17.5 min)  DRL fpppo_2020_s8: cost ratio 29.946 % (exact 31.700 %), exact compliance 100.00 %, 17 min
+01:40:56    finished DRL fpppo_2020_s9 (17.5 min)  DRL fpppo_2020_s9: cost ratio 29.962 % (exact 31.703 %), exact compliance 100.00 %, 17 min
+01:40:56    finished DRL fpppo_2021_s4 (17.4 min)  DRL fpppo_2021_s4: cost ratio 21.124 % (exact 22.852 %), exact compliance 100.00 %, 17 min
+01:40:56    started  DRL fpppo_2021_s9
+01:40:56    started  DRL fpppo_2022_s3
+01:40:56    started  DRL fpppo_2022_s4
+01:40:56    started  DRL fpppo_2022_s5
+01:40:58    finished DRL fpppo_2021_s3 (17.5 min)  DRL fpppo_2021_s3: cost ratio 21.167 % (exact 22.861 %), exact compliance 100.00 %, 17 min
+01:40:58    finished DRL fpppo_2021_s5 (17.3 min)  DRL fpppo_2021_s5: cost ratio 21.139 % (exact 22.847 %), exact compliance 100.00 %, 17 min
+01:40:58    started  DRL fpppo_2022_s6
+01:40:58    started  DRL fpppo_2022_s7
+01:41:04    finished DRL fpppo_2021_s6 (17.4 min)  DRL fpppo_2021_s6: cost ratio 21.160 % (exact 22.874 %), exact compliance 100.00 %, 17 min
+01:41:04    started  DRL fpppo_2022_s8
+01:54:53    finished DRL fpppo_2021_s7 (15.0 min)  DRL fpppo_2021_s7: cost ratio 21.206 % (exact 22.908 %), exact compliance 100.00 %, 15 min
+01:54:53    started  DRL fpppo_2022_s9
+01:55:49    finished DRL fpppo_2021_s8 (15.1 min)  DRL fpppo_2021_s8: cost ratio 21.209 % (exact 22.934 %), exact compliance 100.00 %, 15 min
+01:55:49    started  DRL fpppo_2023_s3
+01:55:59    finished DRL fpppo_2022_s5 (15.1 min)  DRL fpppo_2022_s5: cost ratio 23.390 % (exact 25.075 %), exact compliance 100.00 %, 15 min
+01:55:59    started  DRL fpppo_2023_s4
+01:56:01    finished DRL fpppo_2021_s9 (15.1 min)  DRL fpppo_2021_s9: cost ratio 21.181 % (exact 22.877 %), exact compliance 100.00 %, 15 min
+01:56:01    started  DRL fpppo_2023_s5
+01:56:03    finished DRL fpppo_2022_s4 (15.1 min)  DRL fpppo_2022_s4: cost ratio 23.350 % (exact 25.058 %), exact compliance 100.00 %, 15 min
+01:56:03    started  DRL fpppo_2023_s6
+01:56:05    finished DRL fpppo_2022_s6 (15.1 min)  DRL fpppo_2022_s6: cost ratio 23.422 % (exact 25.111 %), exact compliance 100.00 %, 15 min
+01:56:05    finished DRL fpppo_2022_s7 (15.1 min)  DRL fpppo_2022_s7: cost ratio 23.432 % (exact 25.114 %), exact compliance 100.00 %, 15 min
+01:56:05    started  DRL fpppo_2023_s7
+01:56:05    started  DRL fpppo_2023_s8
+01:56:07    finished DRL fpppo_2022_s3 (15.2 min)  DRL fpppo_2022_s3: cost ratio 23.392 % (exact 25.060 %), exact compliance 100.00 %, 15 min
+01:56:07    started  DRL fpppo_2023_s9
+01:56:13    finished DRL fpppo_2022_s8 (15.2 min)  DRL fpppo_2022_s8: cost ratio 23.430 % (exact 25.132 %), exact compliance 100.00 %, 15 min
+01:56:13    started  DRL pdppo_2019_s3
+02:09:45    finished DRL fpppo_2022_s9 (14.9 min)  DRL fpppo_2022_s9: cost ratio 23.418 % (exact 25.093 %), exact compliance 100.00 %, 15 min
+02:09:45    started  DRL pdppo_2019_s4
+02:10:53    finished DRL fpppo_2023_s3 (15.1 min)  DRL fpppo_2023_s3: cost ratio 30.396 % (exact 32.124 %), exact compliance 100.00 %, 15 min
+02:10:53    started  DRL pdppo_2019_s5
+02:11:11    finished DRL fpppo_2023_s4 (15.2 min)  DRL fpppo_2023_s4: cost ratio 30.373 % (exact 32.146 %), exact compliance 100.00 %, 15 min
+02:11:11    finished DRL fpppo_2023_s5 (15.2 min)  DRL fpppo_2023_s5: cost ratio 30.406 % (exact 32.146 %), exact compliance 100.00 %, 15 min
+02:11:11    started  DRL pdppo_2019_s6
+02:11:11    started  DRL pdppo_2019_s7
+02:11:17    finished DRL fpppo_2023_s7 (15.2 min)  DRL fpppo_2023_s7: cost ratio 30.483 % (exact 32.227 %), exact compliance 100.00 %, 15 min
+02:11:17    started  DRL pdppo_2019_s8
+02:11:19    finished DRL fpppo_2023_s6 (15.3 min)  DRL fpppo_2023_s6: cost ratio 30.408 % (exact 32.161 %), exact compliance 100.00 %, 15 min
+02:11:19    finished DRL fpppo_2023_s8 (15.2 min)  DRL fpppo_2023_s8: cost ratio 30.440 % (exact 32.204 %), exact compliance 100.00 %, 15 min
+02:11:19    started  DRL pdppo_2019_s9
+02:11:19    started  DRL pdppo_2020_s3
+02:11:21    finished DRL fpppo_2023_s9 (15.2 min)  DRL fpppo_2023_s9: cost ratio 30.442 % (exact 32.183 %), exact compliance 100.00 %, 15 min
+02:11:21    started  DRL pdppo_2020_s4
+02:11:49    finished DRL pdppo_2019_s3 (15.6 min)  DRL pdppo_2019_s3: cost ratio 29.844 % (exact 31.583 %), exact compliance 100.00 %, 16 min
+02:11:49    started  DRL pdppo_2020_s5
+02:25:22    finished DRL pdppo_2019_s4 (15.6 min)  DRL pdppo_2019_s4: cost ratio 29.803 % (exact 31.565 %), exact compliance 100.00 %, 16 min
+02:25:22    started  DRL pdppo_2020_s6
+02:26:24    finished DRL pdppo_2019_s5 (15.5 min)  DRL pdppo_2019_s5: cost ratio 29.868 % (exact 31.613 %), exact compliance 100.00 %, 15 min
+02:26:24    started  DRL pdppo_2020_s7
+02:26:53    finished DRL pdppo_2019_s6 (15.7 min)  DRL pdppo_2019_s6: cost ratio 29.881 % (exact 31.638 %), exact compliance 100.00 %, 16 min
+02:26:53    finished DRL pdppo_2019_s7 (15.7 min)  DRL pdppo_2019_s7: cost ratio 29.903 % (exact 31.653 %), exact compliance 100.00 %, 16 min
+02:26:53    started  DRL pdppo_2020_s8
+02:26:53    started  DRL pdppo_2020_s9
+02:27:01    finished DRL pdppo_2020_s4 (15.7 min)  DRL pdppo_2020_s4: cost ratio 29.846 % (exact 31.608 %), exact compliance 100.00 %, 16 min
+02:27:01    started  DRL pdppo_2021_s3
+02:27:03    finished DRL pdppo_2019_s8 (15.8 min)  DRL pdppo_2019_s8: cost ratio 29.883 % (exact 31.640 %), exact compliance 100.00 %, 16 min
+02:27:03    finished DRL pdppo_2019_s9 (15.7 min)  DRL pdppo_2019_s9: cost ratio 29.901 % (exact 31.641 %), exact compliance 100.00 %, 16 min
+02:27:03    finished DRL pdppo_2020_s3 (15.7 min)  DRL pdppo_2020_s3: cost ratio 29.912 % (exact 31.645 %), exact compliance 100.00 %, 16 min
+02:27:03    started  DRL pdppo_2021_s4
+02:27:03    started  DRL pdppo_2021_s5
+02:27:03    started  DRL pdppo_2021_s6
+02:27:29    finished DRL pdppo_2020_s5 (15.7 min)  DRL pdppo_2020_s5: cost ratio 29.923 % (exact 31.672 %), exact compliance 100.00 %, 16 min
+02:27:29    started  DRL pdppo_2021_s7
+02:41:00    finished DRL pdppo_2020_s6 (15.6 min)  DRL pdppo_2020_s6: cost ratio 29.933 % (exact 31.686 %), exact compliance 100.00 %, 16 min
+02:41:00    started  DRL pdppo_2021_s8
+02:41:58    finished DRL pdppo_2020_s7 (15.6 min)  DRL pdppo_2020_s7: cost ratio 29.911 % (exact 31.653 %), exact compliance 100.00 %, 16 min
+02:41:58    started  DRL pdppo_2021_s9
+02:42:36    finished DRL pdppo_2020_s8 (15.7 min)  DRL pdppo_2020_s8: cost ratio 29.946 % (exact 31.700 %), exact compliance 100.00 %, 16 min
+02:42:36    started  DRL pdppo_2022_s3
+02:42:42    finished DRL pdppo_2020_s9 (15.8 min)  DRL pdppo_2020_s9: cost ratio 29.962 % (exact 31.703 %), exact compliance 100.00 %, 16 min
+02:42:42    finished DRL pdppo_2021_s3 (15.7 min)  DRL pdppo_2021_s3: cost ratio 21.167 % (exact 22.861 %), exact compliance 100.00 %, 16 min
+02:42:42    started  DRL pdppo_2022_s4
+02:42:42    started  DRL pdppo_2022_s5
+02:42:54    finished DRL pdppo_2021_s5 (15.9 min)  DRL pdppo_2021_s5: cost ratio 21.139 % (exact 22.847 %), exact compliance 100.00 %, 16 min
+02:42:54    started  DRL pdppo_2022_s6
+02:42:58    finished DRL pdppo_2021_s4 (15.9 min)  DRL pdppo_2021_s4: cost ratio 21.124 % (exact 22.852 %), exact compliance 100.00 %, 16 min
+02:42:58    started  DRL pdppo_2022_s7
+02:43:00    finished DRL pdppo_2021_s6 (16.0 min)  DRL pdppo_2021_s6: cost ratio 21.160 % (exact 22.874 %), exact compliance 100.00 %, 16 min
+02:43:00    started  DRL pdppo_2022_s8
+02:43:18    finished DRL pdppo_2021_s7 (15.8 min)  DRL pdppo_2021_s7: cost ratio 21.206 % (exact 22.908 %), exact compliance 100.00 %, 16 min
+02:43:18    started  DRL pdppo_2022_s9
+02:56:24    finished DRL pdppo_2021_s8 (15.4 min)  DRL pdppo_2021_s8: cost ratio 21.209 % (exact 22.934 %), exact compliance 100.00 %, 15 min
+02:56:24    started  DRL pdppo_2023_s3
+02:57:30    finished DRL pdppo_2021_s9 (15.5 min)  DRL pdppo_2021_s9: cost ratio 21.181 % (exact 22.877 %), exact compliance 100.00 %, 15 min
+02:57:30    started  DRL pdppo_2023_s4
+02:58:22    finished DRL pdppo_2022_s3 (15.8 min)  DRL pdppo_2022_s3: cost ratio 23.392 % (exact 25.060 %), exact compliance 100.00 %, 16 min
+02:58:22    started  DRL pdppo_2023_s5
+02:58:24    finished DRL pdppo_2022_s4 (15.7 min)  DRL pdppo_2022_s4: cost ratio 23.350 % (exact 25.058 %), exact compliance 100.00 %, 16 min
+02:58:24    started  DRL pdppo_2023_s6
+02:58:26    finished DRL pdppo_2022_s5 (15.7 min)  DRL pdppo_2022_s5: cost ratio 23.390 % (exact 25.075 %), exact compliance 100.00 %, 16 min
+02:58:26    started  DRL pdppo_2023_s7
+02:58:42    finished DRL pdppo_2022_s8 (15.7 min)  DRL pdppo_2022_s8: cost ratio 23.430 % (exact 25.132 %), exact compliance 100.00 %, 16 min
+02:58:42    started  DRL pdppo_2023_s8
+02:58:44    finished DRL pdppo_2022_s6 (15.8 min)  DRL pdppo_2022_s6: cost ratio 23.422 % (exact 25.111 %), exact compliance 100.00 %, 16 min
+02:58:44    started  DRL pdppo_2023_s9
+02:58:48    finished DRL pdppo_2022_s7 (15.8 min)  DRL pdppo_2022_s7: cost ratio 23.432 % (exact 25.114 %), exact compliance 100.00 %, 16 min
+02:58:48    started  DRL focops_2019_s3
+02:59:04    finished DRL pdppo_2022_s9 (15.8 min)  DRL pdppo_2022_s9: cost ratio 23.418 % (exact 25.093 %), exact compliance 100.00 %, 16 min
+02:59:04    started  DRL focops_2019_s4
+03:12:05    finished DRL pdppo_2023_s3 (15.7 min)  DRL pdppo_2023_s3: cost ratio 30.396 % (exact 32.124 %), exact compliance 100.00 %, 16 min
+03:12:05    started  DRL focops_2019_s5
+03:13:02    finished DRL pdppo_2023_s4 (15.5 min)  DRL pdppo_2023_s4: cost ratio 30.373 % (exact 32.146 %), exact compliance 100.00 %, 15 min
+03:13:02    started  DRL focops_2019_s6
+03:14:08    finished DRL pdppo_2023_s5 (15.8 min)  DRL pdppo_2023_s5: cost ratio 30.406 % (exact 32.146 %), exact compliance 100.00 %, 16 min
+03:14:08    started  DRL focops_2019_s7
+03:14:12    finished DRL pdppo_2023_s6 (15.8 min)  DRL pdppo_2023_s6: cost ratio 30.408 % (exact 32.161 %), exact compliance 100.00 %, 16 min
+03:14:12    finished DRL pdppo_2023_s7 (15.8 min)  DRL pdppo_2023_s7: cost ratio 30.483 % (exact 32.227 %), exact compliance 100.00 %, 16 min
+03:14:12    started  DRL focops_2019_s8
+03:14:12    started  DRL focops_2019_s9
+03:14:32    finished DRL pdppo_2023_s9 (15.8 min)  DRL pdppo_2023_s9: cost ratio 30.442 % (exact 32.183 %), exact compliance 100.00 %, 16 min
+03:14:32    started  DRL focops_2020_s3
+03:14:40    finished DRL pdppo_2023_s8 (16.0 min)  DRL pdppo_2023_s8: cost ratio 30.440 % (exact 32.204 %), exact compliance 100.00 %, 16 min
+03:14:40    started  DRL focops_2020_s4
+03:16:10    finished DRL focops_2019_s3 (17.4 min)  DRL focops_2019_s3: cost ratio 29.863 % (exact 31.585 %), exact compliance 100.00 %, 17 min
+03:16:10    started  DRL focops_2020_s5
+03:16:26    finished DRL focops_2019_s4 (17.4 min)  DRL focops_2019_s4: cost ratio 29.774 % (exact 31.535 %), exact compliance 100.00 %, 17 min
+03:16:26    started  DRL focops_2020_s6
+03:29:07    finished DRL focops_2019_s5 (17.0 min)  DRL focops_2019_s5: cost ratio 29.871 % (exact 31.632 %), exact compliance 100.00 %, 17 min
+03:29:07    started  DRL focops_2020_s7
+03:30:26    finished DRL focops_2019_s6 (17.4 min)  DRL focops_2019_s6: cost ratio 29.908 % (exact 31.650 %), exact compliance 100.00 %, 17 min
+03:30:26    started  DRL focops_2020_s8
+03:31:44    finished DRL focops_2019_s7 (17.6 min)  DRL focops_2019_s7: cost ratio 29.906 % (exact 31.655 %), exact compliance 100.00 %, 18 min
+03:31:44    started  DRL focops_2020_s9
+03:31:48    finished DRL focops_2019_s8 (17.6 min)  DRL focops_2019_s8: cost ratio 29.882 % (exact 31.637 %), exact compliance 100.00 %, 18 min
+03:31:48    started  DRL focops_2021_s3
+03:31:50    finished DRL focops_2019_s9 (17.6 min)  DRL focops_2019_s9: cost ratio 29.838 % (exact 31.584 %), exact compliance 100.00 %, 18 min
+03:31:50    started  DRL focops_2021_s4
+03:32:06    finished DRL focops_2020_s3 (17.6 min)  DRL focops_2020_s3: cost ratio 29.896 % (exact 31.617 %), exact compliance 100.00 %, 17 min
+03:32:06    started  DRL focops_2021_s5
+03:32:10    finished DRL focops_2020_s4 (17.5 min)  DRL focops_2020_s4: cost ratio 29.848 % (exact 31.614 %), exact compliance 100.00 %, 17 min
+03:32:10    started  DRL focops_2021_s6
+03:33:14    finished DRL focops_2020_s5 (17.1 min)  DRL focops_2020_s5: cost ratio 29.907 % (exact 31.669 %), exact compliance 100.00 %, 17 min
+03:33:14    started  DRL focops_2021_s7
+03:33:26    finished DRL focops_2020_s6 (17.0 min)  DRL focops_2020_s6: cost ratio 29.963 % (exact 31.700 %), exact compliance 100.00 %, 17 min
+03:33:26    started  DRL focops_2021_s8
+03:44:45    finished DRL focops_2020_s7 (15.6 min)  DRL focops_2020_s7: cost ratio 29.925 % (exact 31.670 %), exact compliance 100.00 %, 16 min
+03:44:45    started  DRL focops_2021_s9
+03:45:45    finished DRL focops_2020_s8 (15.3 min)  DRL focops_2020_s8: cost ratio 29.911 % (exact 31.671 %), exact compliance 100.00 %, 15 min
+03:45:45    started  DRL focops_2022_s3
+03:46:51    finished DRL focops_2020_s9 (15.1 min)  DRL focops_2020_s9: cost ratio 29.893 % (exact 31.637 %), exact compliance 100.00 %, 15 min
+03:46:51    started  DRL focops_2022_s4
+03:46:53    finished DRL focops_2021_s3 (15.1 min)  DRL focops_2021_s3: cost ratio 21.136 % (exact 22.823 %), exact compliance 100.00 %, 15 min
+03:46:53    started  DRL focops_2022_s5
+03:46:59    finished DRL focops_2021_s4 (15.1 min)  DRL focops_2021_s4: cost ratio 21.066 % (exact 22.800 %), exact compliance 100.00 %, 15 min
+03:46:59    started  DRL focops_2022_s6
+03:47:05    finished DRL focops_2021_s5 (15.0 min)  DRL focops_2021_s5: cost ratio 21.154 % (exact 22.891 %), exact compliance 100.00 %, 15 min
+03:47:05    started  DRL focops_2022_s7
+03:47:09    finished DRL focops_2021_s6 (15.0 min)  DRL focops_2021_s6: cost ratio 21.187 % (exact 22.883 %), exact compliance 100.00 %, 15 min
+03:47:09    started  DRL focops_2022_s8
+03:47:49    finished DRL focops_2021_s7 (14.6 min)  DRL focops_2021_s7: cost ratio 21.212 % (exact 22.915 %), exact compliance 100.00 %, 15 min
+03:47:49    started  DRL focops_2022_s9
+03:48:05    finished DRL focops_2021_s8 (14.6 min)  DRL focops_2021_s8: cost ratio 21.243 % (exact 22.964 %), exact compliance 100.00 %, 15 min
+03:48:05    started  DRL focops_2023_s3
+03:58:15    finished DRL focops_2021_s9 (13.5 min)  DRL focops_2021_s9: cost ratio 21.121 % (exact 22.816 %), exact compliance 100.00 %, 13 min
+03:58:15    started  DRL focops_2023_s4
+03:59:11    finished DRL focops_2022_s3 (13.4 min)  DRL focops_2022_s3: cost ratio 23.389 % (exact 25.050 %), exact compliance 100.00 %, 13 min
+03:59:11    started  DRL focops_2023_s5
+04:00:13    finished DRL focops_2022_s5 (13.3 min)  DRL focops_2022_s5: cost ratio 23.403 % (exact 25.110 %), exact compliance 100.00 %, 13 min
+04:00:13    started  DRL focops_2023_s6
+04:00:15    finished DRL focops_2022_s4 (13.4 min)  DRL focops_2022_s4: cost ratio 23.275 % (exact 24.989 %), exact compliance 100.00 %, 13 min
+04:00:15    started  DRL focops_2023_s7
+04:00:21    finished DRL focops_2022_s6 (13.4 min)  DRL focops_2022_s6: cost ratio 23.437 % (exact 25.112 %), exact compliance 100.00 %, 13 min
+04:00:21    started  DRL focops_2023_s8
+04:00:27    finished DRL focops_2022_s7 (13.4 min)  DRL focops_2022_s7: cost ratio 23.434 % (exact 25.118 %), exact compliance 100.00 %, 13 min
+04:00:27    started  DRL focops_2023_s9
+04:00:37    finished DRL focops_2022_s8 (13.5 min)  DRL focops_2022_s8: cost ratio 23.378 % (exact 25.081 %), exact compliance 100.00 %, 13 min
+04:00:37    started  DRL cpo_2019_s3
+04:01:15    finished DRL focops_2022_s9 (13.4 min)  DRL focops_2022_s9: cost ratio 23.373 % (exact 25.050 %), exact compliance 100.00 %, 13 min
+04:01:15    started  DRL cpo_2019_s4
+04:01:33    finished DRL focops_2023_s3 (13.5 min)  DRL focops_2023_s3: cost ratio 30.391 % (exact 32.113 %), exact compliance 100.00 %, 13 min
+04:01:33    started  DRL cpo_2019_s5
+04:11:31    finished DRL focops_2023_s4 (13.3 min)  DRL focops_2023_s4: cost ratio 30.321 % (exact 32.095 %), exact compliance 100.00 %, 13 min
+04:11:31    started  DRL cpo_2019_s6
+04:12:29    finished DRL focops_2023_s5 (13.3 min)  DRL focops_2023_s5: cost ratio 30.387 % (exact 32.155 %), exact compliance 100.00 %, 13 min
+04:12:29    started  DRL cpo_2019_s7
+04:13:40    finished DRL focops_2023_s7 (13.4 min)  DRL focops_2023_s7: cost ratio 30.482 % (exact 32.227 %), exact compliance 100.00 %, 13 min
+04:13:40    started  DRL cpo_2019_s8
+04:13:48    finished DRL focops_2023_s6 (13.6 min)  DRL focops_2023_s6: cost ratio 30.456 % (exact 32.197 %), exact compliance 100.00 %, 14 min
+04:13:48    started  DRL cpo_2019_s9
+04:13:50    finished DRL focops_2023_s8 (13.5 min)  DRL focops_2023_s8: cost ratio 30.441 % (exact 32.205 %), exact compliance 100.00 %, 13 min
+04:13:50    started  DRL cpo_2020_s3
+04:13:58    finished DRL focops_2023_s9 (13.5 min)  DRL focops_2023_s9: cost ratio 30.380 % (exact 32.122 %), exact compliance 100.00 %, 13 min
+04:13:58    started  DRL cpo_2020_s4
+04:14:36    finished DRL cpo_2019_s3 (14.0 min)  DRL cpo_2019_s3: cost ratio 29.897 % (exact 31.647 %), exact compliance 100.00 %, 14 min
+04:14:36    started  DRL cpo_2020_s5
+04:15:12    finished DRL cpo_2019_s4 (13.9 min)  DRL cpo_2019_s4: cost ratio 29.890 % (exact 31.635 %), exact compliance 100.00 %, 14 min
+04:15:12    started  DRL cpo_2020_s6
+04:15:22    finished DRL cpo_2019_s5 (13.8 min)  DRL cpo_2019_s5: cost ratio 29.926 % (exact 31.673 %), exact compliance 100.00 %, 14 min
+04:15:22    started  DRL cpo_2020_s7
+04:25:34    finished DRL cpo_2019_s6 (14.0 min)  DRL cpo_2019_s6: cost ratio 29.891 % (exact 31.641 %), exact compliance 100.00 %, 14 min
+04:25:34    started  DRL cpo_2020_s8
+04:26:22    finished DRL cpo_2019_s7 (13.9 min)  DRL cpo_2019_s7: cost ratio 29.898 % (exact 31.646 %), exact compliance 100.00 %, 14 min
+04:26:22    started  DRL cpo_2020_s9
+04:27:40    finished DRL cpo_2019_s8 (14.0 min)  DRL cpo_2019_s8: cost ratio 29.898 % (exact 31.650 %), exact compliance 100.00 %, 14 min
+04:27:40    started  DRL cpo_2021_s3
+04:27:50    finished DRL cpo_2019_s9 (14.0 min)  DRL cpo_2019_s9: cost ratio 29.924 % (exact 31.670 %), exact compliance 100.00 %, 14 min
+04:27:50    started  DRL cpo_2021_s4
+04:27:56    finished DRL cpo_2020_s3 (14.1 min)  DRL cpo_2020_s3: cost ratio 29.922 % (exact 31.668 %), exact compliance 100.00 %, 14 min
+04:27:56    finished DRL cpo_2020_s4 (14.0 min)  DRL cpo_2020_s4: cost ratio 29.915 % (exact 31.652 %), exact compliance 100.00 %, 14 min
+04:27:56    started  DRL cpo_2021_s5
+04:27:56    started  DRL cpo_2021_s6
+04:28:34    finished DRL cpo_2020_s5 (14.0 min)  DRL cpo_2020_s5: cost ratio 29.947 % (exact 31.688 %), exact compliance 100.00 %, 14 min
+04:28:34    started  DRL cpo_2021_s7
+04:29:10    finished DRL cpo_2020_s6 (14.0 min)  DRL cpo_2020_s6: cost ratio 29.927 % (exact 31.677 %), exact compliance 100.00 %, 14 min
+04:29:10    started  DRL cpo_2021_s8
+04:29:18    finished DRL cpo_2020_s7 (13.9 min)  DRL cpo_2020_s7: cost ratio 29.916 % (exact 31.662 %), exact compliance 100.00 %, 14 min
+04:29:18    started  DRL cpo_2021_s9
+04:39:32    finished DRL cpo_2020_s8 (14.0 min)  DRL cpo_2020_s8: cost ratio 29.933 % (exact 31.679 %), exact compliance 100.00 %, 14 min
+04:39:32    started  DRL cpo_2022_s3
+04:40:22    finished DRL cpo_2020_s9 (14.0 min)  DRL cpo_2020_s9: cost ratio 29.958 % (exact 31.705 %), exact compliance 100.00 %, 14 min
+04:40:22    started  DRL cpo_2022_s4
+04:41:46    finished DRL cpo_2021_s3 (14.1 min)  DRL cpo_2021_s3: cost ratio 21.177 % (exact 22.892 %), exact compliance 100.00 %, 14 min
+04:41:46    started  DRL cpo_2022_s5
+04:41:52    finished DRL cpo_2021_s4 (14.0 min)  DRL cpo_2021_s4: cost ratio 21.199 % (exact 22.897 %), exact compliance 100.00 %, 14 min
+04:41:52    started  DRL cpo_2022_s6
+04:42:00    finished DRL cpo_2021_s5 (14.1 min)  DRL cpo_2021_s5: cost ratio 21.189 % (exact 22.903 %), exact compliance 100.00 %, 14 min
+04:42:00    started  DRL cpo_2022_s7
+04:42:04    finished DRL cpo_2021_s6 (14.1 min)  DRL cpo_2021_s6: cost ratio 21.176 % (exact 22.884 %), exact compliance 100.00 %, 14 min
+04:42:04    started  DRL cpo_2022_s8
+04:42:32    finished DRL cpo_2021_s7 (14.0 min)  DRL cpo_2021_s7: cost ratio 21.209 % (exact 22.915 %), exact compliance 100.00 %, 14 min
+04:42:32    started  DRL cpo_2022_s9
+04:43:11    finished DRL cpo_2021_s8 (14.0 min)  DRL cpo_2021_s8: cost ratio 21.227 % (exact 22.943 %), exact compliance 100.00 %, 14 min
+04:43:11    started  DRL cpo_2023_s3
+04:43:25    finished DRL cpo_2021_s9 (14.1 min)  DRL cpo_2021_s9: cost ratio 21.201 % (exact 22.907 %), exact compliance 100.00 %, 14 min
+04:43:25    started  DRL cpo_2023_s4
+04:53:33    finished DRL cpo_2022_s3 (14.0 min)  DRL cpo_2022_s3: cost ratio 23.422 % (exact 25.109 %), exact compliance 100.00 %, 14 min
+04:53:33    started  DRL cpo_2023_s5
+04:54:25    finished DRL cpo_2022_s4 (14.0 min)  DRL cpo_2022_s4: cost ratio 23.416 % (exact 25.093 %), exact compliance 100.00 %, 14 min
+04:54:25    started  DRL cpo_2023_s6
+04:55:53    finished DRL cpo_2022_s6 (14.0 min)  DRL cpo_2022_s6: cost ratio 23.422 % (exact 25.112 %), exact compliance 100.00 %, 14 min
+04:55:53    started  DRL cpo_2023_s7
+04:55:59    finished DRL cpo_2022_s5 (14.2 min)  DRL cpo_2022_s5: cost ratio 23.445 % (exact 25.135 %), exact compliance 100.00 %, 14 min
+04:55:59    started  DRL cpo_2023_s8
+04:56:11    finished DRL cpo_2022_s7 (14.2 min)  DRL cpo_2022_s7: cost ratio 23.437 % (exact 25.127 %), exact compliance 100.00 %, 14 min
+04:56:11    started  DRL cpo_2023_s9
+04:56:13    finished DRL cpo_2022_s8 (14.1 min)  DRL cpo_2022_s8: cost ratio 23.409 % (exact 25.104 %), exact compliance 100.00 %, 14 min
+04:56:33    finished DRL cpo_2022_s9 (14.0 min)  DRL cpo_2022_s9: cost ratio 23.438 % (exact 25.127 %), exact compliance 100.00 %, 14 min
+04:57:07    finished DRL cpo_2023_s3 (13.9 min)  DRL cpo_2023_s3: cost ratio 30.434 % (exact 32.181 %), exact compliance 100.00 %, 14 min
+04:57:19    finished DRL cpo_2023_s4 (13.9 min)  DRL cpo_2023_s4: cost ratio 30.420 % (exact 32.168 %), exact compliance 100.00 %, 14 min
+05:06:15    finished DRL cpo_2023_s5 (12.7 min)  DRL cpo_2023_s5: cost ratio 30.427 % (exact 32.169 %), exact compliance 100.00 %, 13 min
+05:07:05    finished DRL cpo_2023_s6 (12.7 min)  DRL cpo_2023_s6: cost ratio 30.438 % (exact 32.190 %), exact compliance 100.00 %, 13 min
+05:08:13    finished DRL cpo_2023_s7 (12.3 min)  DRL cpo_2023_s7: cost ratio 30.463 % (exact 32.213 %), exact compliance 100.00 %, 12 min
+05:08:17    finished DRL cpo_2023_s8 (12.3 min)  DRL cpo_2023_s8: cost ratio 30.428 % (exact 32.181 %), exact compliance 100.00 %, 12 min
+05:08:27    finished DRL cpo_2023_s9 (12.3 min)  DRL cpo_2023_s9: cost ratio 30.453 % (exact 32.195 %), exact compliance 100.00 %, 12 min
+05:08:27  done: code/runs\v11

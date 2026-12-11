@@ -1,0 +1,22 @@
+  agents: no guard_band.json, the cost limit stays at the literal 0.00376
+anchor (agent's zero action): w_H = 1.0000, w_B = 1.0000
+  ep   0  (MPC at the anchor values, zero action)  val cost ratio 22.357 %
+  ep   5  train 2006  cost ratio 19.427 %  w_H 1.07  w_B 1.03  |  val cost ratio 22.329 %  (best 22.329 @ ep 5)  2 min
+  ep  10  train 2010  cost ratio 25.250 %  w_H 0.99  w_B 1.05  |  val cost ratio 22.352 %  (best 22.329 @ ep 5)  4 min
+  ep  15  train 2013  cost ratio 21.271 %  w_H 1.02  w_B 1.05  |  val cost ratio 22.346 %  (best 22.329 @ ep 5)  6 min
+  ep  20  train 2015  cost ratio 20.676 %  w_H 0.96  w_B 1.05  |  val cost ratio 22.297 %  (best 22.297 @ ep 20)  8 min
+  ep  25  train 2006  cost ratio 19.443 %  w_H 0.98  w_B 1.05  |  val cost ratio 22.242 %  (best 22.242 @ ep 25)  9 min
+  ep  30  train 2012  cost ratio 25.392 %  w_H 0.96  w_B 1.08  |  val cost ratio 22.283 %  (best 22.242 @ ep 25)  11 min
+  ep  35  train 2007  cost ratio 22.346 %  w_H 0.96  w_B 1.13  |  val cost ratio 22.318 %  (best 22.242 @ ep 25)  12 min
+  ep  40  train 2015  cost ratio 20.720 %  w_H 0.97  w_B 1.13  |  val cost ratio 22.282 %  (best 22.242 @ ep 25)  13 min
+  ep  45  train 2008  cost ratio 18.964 %  w_H 0.96  w_B 1.17  |  val cost ratio 22.311 %  (best 22.242 @ ep 25)  14 min
+  ep  50  train 2010  cost ratio 25.160 %  w_H 0.94  w_B 1.23  |  val cost ratio 22.281 %  (best 22.242 @ ep 25)  16 min
+  ep  55  train 2016  cost ratio 21.519 %  w_H 0.94  w_B 1.26  |  val cost ratio 22.317 %  (best 22.242 @ ep 25)  17 min
+  ep  60  train 2009  cost ratio 24.575 %  w_H 0.87  w_B 1.23  |  val cost ratio 22.528 %  (best 22.242 @ ep 25)  19 min
+training done: best validation 22.242 % at episode 25 (episode 0 = plain MPC 22.357 %)
+TEST 2019 s7: anchored MPC (zero action) nan % (plain MPC, main run 28.198 %) -> MPC-CPO 28.121 %, compliance 100.00 %
+TEST 2020 s7: anchored MPC (zero action) nan % (plain MPC, main run 28.074 %) -> MPC-CPO 28.045 %, compliance 100.00 %
+TEST 2021 s7: anchored MPC (zero action) nan % (plain MPC, main run 19.745 %) -> MPC-CPO 19.618 %, compliance 100.00 %
+TEST 2022 s7: anchored MPC (zero action) nan % (plain MPC, main run 21.396 %) -> MPC-CPO 21.324 %, compliance 100.00 %
+TEST 2023 s7: anchored MPC (zero action) nan % (plain MPC, main run 28.996 %) -> MPC-CPO 28.879 %, compliance 100.00 %
+done in 20 min

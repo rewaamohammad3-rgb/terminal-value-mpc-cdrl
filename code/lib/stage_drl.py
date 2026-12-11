@@ -176,6 +176,8 @@ def run_dayahead(run_dir, cfg, algo, test, seed, episodes, log):
     else:
         hyper = {"delta": float(getattr(cfg, "DRL_CPO_DELTA", 0.002))} if algo == "cpo" else \
             {"lr": float(getattr(cfg, "DRL_FT_LR", 2e-5))}
+        if algo in ("fpppo", "pdppo") and getattr(cfg, "DRL_PPO_ENT", None) is not None:
+            hyper["ent"] = float(cfg.DRL_PPO_ENT)
         agent = AG.make(algo, obs_dim, DA.ACT, seed=seed, **hyper)
 
     hist = []
@@ -232,6 +234,7 @@ def run_dayahead(run_dir, cfg, algo, test, seed, episodes, log):
             o = o2
         agent.update(buf)
         h = {"ep": ep, "year": pl.year, "train_return": R, "train_cost": C,
+             "log_std": float(agent.actor.log_std.detach().mean()),
              "mult": getattr(agent, "mult", 0.0)}
         if ep % every == 0 or ep == episodes:
             vd, vr = validate()

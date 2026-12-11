@@ -1,3 +1,23 @@
+# -*- coding: utf-8 -*-
+"""
+S5  Every paper figure and table from a finished run.       python S5_figures.py [RUN_NAME]
+
+Reads runs/<RUN_NAME>/ (default: RUN_NAME in config.py) and writes
+
+  runs/<RUN_NAME>/Results/figures/   PNG (300 dpi) + PDF, IEEE column widths
+  runs/<RUN_NAME>/Results/tables/    CSV + Markdown + LaTeX rows for each table
+  runs/<RUN_NAME>/Results/numbers.json   every number quoted in the text, in one place
+
+Needs only numpy, matplotlib and (optional) scipy. It does not import the pipeline, so it can be
+re-run at any time without touching the results.
+
+Conventions
+  * Headline indicator: corrected operating cost on the EXACT network (substation power, losses
+    included), and the cost ratio = that cost / the cost of buying the whole load from the grid.
+  * MPC-CPO: tables give the mean (and std) over all seeds. Single-trajectory figures use the seed
+    with the best VALIDATION score (2017-2018), so no test data is used to pick it.
+  * Operation-day figures use OP_DATE below (change it freely).
+"""
 import datetime
 import glob
 import importlib.util
@@ -10,6 +30,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt                                     # noqa: E402
+import matplotlib.ticker                                             # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm  # noqa: E402
 from matplotlib.lines import Line2D                                  # noqa: E402
 from matplotlib.patches import Patch                                 # noqa: E402
@@ -18,11 +39,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OP_DATE = datetime.date(2020, 5, 23)          # day of the 24 h operation / voltage / flow figures
 VOLT_HOURS = [3, 9, 13, 20]                   # hours of the feeder voltage profiles
 
+# ───────────────────────────────────────────────────────────── style
 COL1, COL2 = 3.5, 7.16
 plt.rcParams.update({
     "font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
-    "mathtext.fontset": "stix", "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
-    "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7, "axes.linewidth": 0.6,
+    "mathtext.fontset": "stix", "font.size": 8.5, "axes.titlesize": 8.5, "axes.labelsize": 8.5,
+    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5, "axes.linewidth": 0.6,
+    "axes.unicode_minus": True, "axes.formatter.use_mathtext": True,
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
     "grid.color": "#e4e3df", "grid.linewidth": 0.5, "axes.axisbelow": True, "lines.linewidth": 1.2,
     "legend.frameon": False, "savefig.dpi": 300, "savefig.bbox": "tight",
@@ -47,6 +70,7 @@ def panel(ax, letter, text=""):
     ax.set_title("(%s) %s" % (letter, text), loc="left", fontsize=8, pad=3)
 
 
+# ───────────────────────────────────────────────────────────── data
 class Run(object):
     def __init__(self, run_dir):
         self.d = run_dir
@@ -138,6 +162,7 @@ def daily(x):
     return np.asarray(x[:n * 24]).reshape(n, 24).sum(1)
 
 
+# ───────────────────────────────────────────────────────────── tables
 def write_table(out, name, header, rows, caption, digits=None):
     os.makedirs(out, exist_ok=True)
 
@@ -331,6 +356,7 @@ def _tou_blocks(pi):
     return out
 
 
+# ───────────────────────────────────────────────────────────── figures
 def legend_below(ax, **kw):
     """Put this panel's legend under the panel, below its x label (placed by save())."""
     ax._below = kw
@@ -383,7 +409,7 @@ def save(fig, out, name):
 
 
 def fig_cost_years(R, out):
-    fig, b = plt.subplots(1, 1, figsize=(COL2 * 0.62, 2.3))
+    fig, (b, z) = plt.subplots(1, 2, figsize=(COL2, 2.5), gridspec_kw=dict(width_ratios=[1.15, 1]))
     rows = [m for m in METHODS if m != "mpc" and R.kpis(m)][::-1]
     for i, m in enumerate(rows):
         ks = R.kpis(m)
@@ -391,16 +417,43 @@ def fig_cost_years(R, out):
                       for y in R.years])
         b.plot([0, d.mean()], [i, i], color=COLOR[m], lw=5, alpha=0.35, solid_capstyle="butt")
         b.scatter(d, np.full(len(d), i) + np.linspace(-0.18, 0.18, len(d)), s=9, color=COLOR[m], zorder=3, lw=0)
-        b.text(max(d.max(), 0) + 0.03, i, "%+.3f" % d.mean(), fontsize=6.5, color=INK2, va="center")
+        b.text(max(d.max(), 0) + 0.03, i, "%+.3f" % d.mean(), fontsize=7, color=INK2, va="center")
     b.axvline(0, color=INK, lw=0.8)
     b.set_yticks(range(len(rows)))
-    b.set_yticklabels([NAME[m] for m in rows])
+    b.set_yticklabels([NAME[m] + (" (%d seeds)" % len(R.kpis(m))) for m in rows])
     b.grid(axis="y", visible=False)
     b.set_xlabel("Δ cost ratio against MPC (pp)")
     lo, hi = b.get_xlim()
-    b.set_xlim(lo, hi + 0.15)
-    b.set_title("Difference from MPC: bar = 5-year mean, dots = years", fontsize=7.5, loc="left")
-    fig.tight_layout()
+    b.set_xlim(lo, hi + 0.2)
+    panel(b, "a", "All methods: bar = 5-year mean, dots = years")
+    cmap = plt.get_cmap("tab10")
+    for yi, y in enumerate(R.years):
+        c0 = R.kpi("mpc", y)["cost_ratio_pct_exact"]
+        d = [R.kpi("mpcdrl", y, s_)["cost_ratio_pct_exact"] - c0 for s_ in R.seeds]
+        z.plot([0, np.mean(d)], [yi, yi], color=RED, lw=5, alpha=0.3, solid_capstyle="butt")
+        for k_, s_ in enumerate(R.seeds):
+            z.scatter(d[k_], yi + (k_ - (len(R.seeds) - 1) / 2) * 0.05, s=14 if s_ == R.rep else 8,
+                      marker="D" if s_ == R.rep else "o", color=cmap(k_ % 10), lw=0, zorder=3)
+    dm = [np.mean([np.mean([R.kpi("mpcdrl", y, s_)["cost_ratio_pct_exact"] for y in R.years])
+                   - np.mean([R.kpi("mpc", y)["cost_ratio_pct_exact"] for y in R.years])]) for s_ in R.seeds]
+    yi = len(R.years)
+    z.plot([0, np.mean(dm)], [yi, yi], color=RED, lw=5, alpha=0.5, solid_capstyle="butt")
+    for k_, s_ in enumerate(R.seeds):
+        z.scatter(dm[k_], yi + (k_ - (len(R.seeds) - 1) / 2) * 0.05, s=14 if s_ == R.rep else 8,
+                  marker="D" if s_ == R.rep else "o", color=cmap(k_ % 10), lw=0, zorder=3)
+    z.text(0.02, yi, "%+.3f" % np.mean(dm), fontsize=7, color=INK2, va="center")
+    z.axvline(0, color=INK, lw=0.8)
+    z.set_yticks(range(len(R.years) + 1))
+    z.set_yticklabels([str(y) for y in R.years] + ["2019-2023"])
+    z.grid(axis="y", visible=False)
+    z.set_xlim(-0.16, 0.16)
+    z.set_xlabel("Δ cost ratio against MPC (pp)")
+    panel(z, "b", "Zoom: MPC-CPO, %d seeds" % len(R.seeds))
+    hh = [Line2D([], [], ls="", marker="o", ms=3.5, color=cmap(k_ % 10), label="seed %d" % s_) if s_ != R.rep else
+          Line2D([], [], ls="", marker="D", ms=4, color=cmap(k_ % 10), label="seed %d (selected)" % s_)
+          for k_, s_ in enumerate(R.seeds)]
+    fig.tight_layout(w_pad=1.2)
+    fig_legend_below(fig, handles=hh, ncol=6, columnspacing=0.8, handletextpad=0.2, fontsize=7)
     save(fig, out, "F01_cost_per_year")
 
 
@@ -440,82 +493,138 @@ def fig_cost_breakdown(R, out):
     save(fig, out, "F02_cost_energy_breakdown")
 
 
+def _c1_hist(run_dir, m, y, s_):
+    p = os.path.join(run_dir, "drl", "history_%s_%d_s%d.json" % (m, y, s_))
+    if not os.path.exists(p):
+        return None
+    with io.open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def fig_case1_training(R, out):
-    y = R.years[1] if len(R.years) > 1 else R.years[0]
-    hs = {m: R.history(m, y) for m in DRL4}
-    hs = {m: h for m, h in hs.items() if h}
-    if not hs:
+    # mean and min-max band; (b) training return with the training-year effect removed.
+    y = R.years[0]
+    seeds = sorted({int(os.path.basename(q).split("_s")[-1][:-5]) for q in
+                    glob.glob(os.path.join(R.d, "drl", "history_fpppo_%d_s*.json" % y))})
+    H = {m: [h for h in (_c1_hist(R.d, m, y, s_) for s_ in seeds) if h] for m in DRL4}
+    H = {m: h for m, h in H.items() if h}
+    if not H:
         return
-    # no voltage violation during training: every multiplier stays at 0, so no dual panel
-    fig, (a, b) = plt.subplots(1, 2, figsize=(COL2, 3.0))
-    k = 12
-    mk = {"fpppo": dict(), "pdppo": dict(marker="o", ms=3.2, mfc="white", markevery=4),
-          "focops": dict(), "cpo": dict()}
-    for m, h in hs.items():
-        ep = [x["ep"] for x in h if "val_score" in x]
-        vs = [x["val_score"] for x in h if "val_score" in x]
-        a.plot(ep, vs, LS[m], color=COLOR[m], lw=1.5, label=NAME[m], **mk[m])
-        j = int(np.argmin(vs))
-        a.scatter([ep[j]], [vs[j]], s=46, facecolor="none", edgecolor=COLOR[m], lw=1.3, zorder=5)
-        tr = np.array([x["train_return"] for x in h[1:] if "train_return" in x])
-        if len(tr) >= k:
-            b.plot(np.arange(k, len(tr) + 1), np.convolve(tr, np.ones(k) / k, "valid") / 1e3, LS[m],
-                   color=COLOR[m], lw=1.5, **({"marker": "o", "ms": 3.2, "mfc": "white", "markevery": 24}
-                                             if m == "pdppo" else {}))
-    h0 = list(hs.values())[0][0]["val_score"]
+    ent0 = os.path.join(os.path.dirname(R.d), "ppo_ent0")
+    He = [h for h in (_c1_hist(ent0, "fpppo", y, s_) for s_ in range(10)) if h]
+    # training-year effect: mean return of each training year over every run and episode
+    allr = {}
+    for hs in list(H.values()) + [He]:
+        for h in hs:
+            for x in h[1:]:
+                allr.setdefault(x["year"], []).append(x["train_return"])
+    ym = {k: np.mean(v) for k, v in allr.items()}
+    fig, (a, b) = plt.subplots(1, 2, figsize=(COL2, 2.9))
+    k = 25
+    mk = {"pdppo": dict(marker="o", ms=3.0, mfc="white", markevery=6)}
+    def curves(hs):
+        ep = [x["ep"] for x in hs[0] if "val_score" in x]
+        V = np.array([[x["val_score"] for x in h if "val_score" in x] for h in hs])
+        A = np.array([[x["train_return"] - ym[x["year"]] for x in h[1:]] for h in hs])
+        A = np.array([np.convolve(r, np.ones(k) / k, "valid") for r in A])
+        return ep, V, A
+    for m, hs in H.items():
+        ep, V, A = curves(hs)
+        a.fill_between(ep, V.min(0), V.max(0), color=COLOR[m], alpha=0.12, lw=0)
+        a.plot(ep, V.mean(0), LS[m], color=COLOR[m], lw=1.4, **mk.get(m, {}))
+        x = np.arange(k, k + A.shape[1])
+        b.fill_between(x, A.min(0), A.max(0), color=COLOR[m], alpha=0.12, lw=0)
+        b.plot(x, A.mean(0), LS[m], color=COLOR[m], lw=1.4, **mk.get(m, {}))
+    if He:
+        ep, V, A = curves(He)
+        a.plot(ep, V.mean(0), color=INK2, lw=1.0, ls=(0, (1, 1)))
+        b.plot(np.arange(k, k + A.shape[1]), A.mean(0), color=INK2, lw=1.0, ls=(0, (1, 1)))
+    h0 = list(H.values())[0][0][0]["val_score"]
     a.axhline(h0, color=MUTED, ls="--", lw=1.0)
+    a.axhline(R.kpi("mpc", y)["val_score_pct"] if R.kpi("mpc", y) and "val_score_pct" in R.kpi("mpc", y) else np.nan,
+              color=COLOR["mpc"], lw=0.8)
     a.set_xlabel("episode (one training year each)")
-    a.set_ylabel("validation cost ratio $\\chi$ (%)")
-    panel(a, "a", "Validation cost ratio, 2017-2018")
+    a.set_ylabel(r"validation cost ratio $\chi_{plan}$ (%)")
+    panel(a, "a", "Validation, 2017-2018 (mean and range over %d seeds)" % len(seeds))
+    b.axhline(0, color=INK, lw=0.6)
     b.set_xlabel("episode")
-    b.set_ylabel(r"training return ($\times10^3$, 12-episode mean)")
-    panel(b, "b", "Training return")
-    for ax in (a, b):
-        ax.tick_params(labelsize=8.5)
-        ax.xaxis.label.set_size(9)
-        ax.yaxis.label.set_size(9)
+    b.set_ylabel("training return minus year mean (%d-ep. mean)" % k)
+    panel(b, "b", "Training return, training-year effect removed")
     fig.tight_layout(w_pad=1.6)
     hh = []
-    for m in hs:
-        kw = {"marker": "o", "ms": 3.2, "mfc": "white"} if m == "pdppo" else {}
+    for m in H:
+        kw = {"marker": "o", "ms": 3.0, "mfc": "white"} if m == "pdppo" else {}
         lab = NAME[m] + (" (= FP-PPO)" if m == "pdppo" else "")
-        hh.append(Line2D([], [], color=COLOR[m], ls=LS[m], lw=1.5, label=lab, **kw))
-    hh.append(Line2D([], [], color=MUTED, ls="--", lw=1.0, label="cloned MPC policy (episode 0)"))
-    hh.append(Line2D([], [], ls="none", marker="o", ms=6, mfc="none", mec=INK, label="kept checkpoint"))
-    fig_legend_below(fig, handles=hh, ncol=3, columnspacing=1.4, fontsize=8.5)
+        hh.append(Line2D([], [], color=COLOR[m], ls=LS[m], lw=1.4, label=lab, **kw))
+    if He:
+        hh.append(Line2D([], [], color=INK2, ls=(0, (1, 1)), lw=1.0, label="FP-PPO, no entropy bonus (%d seeds)" % len(He)))
+    hh.append(Line2D([], [], color=MUTED, ls="--", lw=1.0, label="MPC clone (episode 0)"))
+    fig_legend_below(fig, handles=hh, ncol=3, columnspacing=1.2, fontsize=7.5)
     save(fig, out, "F03_case1_training")
 
 
+LONG_RUN = os.path.join(HERE, "runs", "mpccpo_100ep", "drl")
+
+
 def fig_case2_training(R, out):
+    # 100-episode continuation of seeds 0-4.
     if not R.seeds:
         return
-    fig, (a, b) = plt.subplots(1, 2, figsize=(COL2, 2.25))
-    cmap = plt.get_cmap("Reds")
-    for i, s in enumerate(R.seeds):
-        h = R.history("mpcdrl", s=s)
-        if not h:
-            continue
-        col = cmap(0.35 + 0.6 * i / max(1, len(R.seeds) - 1))
+    from matplotlib.markers import MarkerStyle  # noqa: F401
+    fig, (a, c, b) = plt.subplots(1, 3, figsize=(COL2, 2.6), gridspec_kw=dict(width_ratios=[1.1, 1, 0.9]))
+    cmap = plt.get_cmap("tab10")
+    marks = "osD^vP*Xph"
+    v0 = R.history("mpcdrl", s=R.seeds[0])[0]["val_score"]
+    curves = []
+    for i, s_ in enumerate(R.seeds):
+        h = R.history("mpcdrl", s=s_)
         ep = [x["ep"] for x in h if "val_score" in x]
         vs = [x["val_score"] for x in h if "val_score" in x]
-        a.plot(ep, vs, color=col, marker="o", ms=2.0, lw=0.9, label="seed %d" % s)
-        j = int(np.argmin(vs))
-        a.scatter([ep[j]], [vs[j]], s=30, facecolor="none", edgecolor=col, lw=1.0, zorder=4)
-        if s == R.rep:
+        curves.append(vs)
+        col = cmap(i % 10)
+        a.plot(ep, vs, color=col, lw=0.8, marker=marks[i % 10], ms=2.3, alpha=0.9)
+        jj = int(np.argmin(vs))
+        a.scatter([ep[jj]], [vs[jj]], s=34, facecolor="none", edgecolor=col, lw=1.0, zorder=4)
+        if s_ == R.rep:
             b.plot(range(1, len(h)), [x.get("w_H_mean", 1) for x in h[1:]], color=ORANGE, lw=1.0, label=r"mean $w_H$")
             b.plot(range(1, len(h)), [x.get("w_B_mean", 1) for x in h[1:]], color=BLUE, lw=1.0, label=r"mean $w_B$")
-    v0 = R.history("mpcdrl", s=R.seeds[0])[0]["val_score"]
-    a.axhline(v0, color=COLOR["mpc"], ls="--", lw=1.0, label="MPC (episode 0)")
-    a.set_xlabel("episode (one training year each)")
-    a.set_ylabel("validation cost ratio, 2017-2018 (%)")
-    legend_below(a, ncol=3, columnspacing=0.8)
-    panel(a, "a", "Selection metric; circles = kept checkpoint")
+    a.axhline(v0, color=INK, ls="--", lw=1.0)
+    a.set_xlabel("episode")
+    a.set_ylabel(r"validation $\chi_{plan}$, 2017-2018 (%)")
+    panel(a, "a", "Each seed; circles = kept checkpoint")
+    C = np.array(curves) - v0
+    ep = [x["ep"] for x in R.history("mpcdrl", s=R.seeds[0]) if "val_score" in x]
+    n = C.shape[0]
+    half = 2.262 * C.std(0, ddof=1) / np.sqrt(n) if n > 1 else np.zeros(C.shape[1])
+    c.fill_between(ep, C.mean(0) - half, C.mean(0) + half, color=RED, alpha=0.2, lw=0)
+    c.plot(ep, C.mean(0), color=RED, lw=1.4, label="%d seeds, 60 episodes" % n)
+    L = []
+    for s_ in range(5):
+        p = os.path.join(LONG_RUN, "history_mpcdrl_train_s%d.json" % s_)
+        if os.path.exists(p):
+            with io.open(p, encoding="utf-8") as fh:
+                hh_ = json.load(fh)
+            L.append([x["val_score"] for x in hh_ if "val_score" in x])
+    if L and len({len(x) for x in L}) == 1:
+        L = np.array(L) - v0
+        epl = np.arange(0, 5 * L.shape[1], 5)
+        hl = 2.776 * L.std(0, ddof=1) / np.sqrt(len(L))
+        c.fill_between(epl, L.mean(0) - hl, L.mean(0) + hl, color=MUTED, alpha=0.18, lw=0)
+        c.plot(epl, L.mean(0), color=INK2, lw=1.0, ls="--", label="seeds 0-4, 100 episodes")
+    c.axhline(0, color=INK, lw=0.6)
+    c.set_xlabel("episode")
+    c.set_ylabel("Δ validation $\\chi_{plan}$ against MPC (pp)")
+    legend_below(c, ncol=1, fontsize=7)
+    panel(c, "b", "Mean over seeds, 95% band")
     b.axhline(1.0, color=INK, lw=0.6)
     b.set_xlabel("episode")
     b.set_ylabel("mean multiplier over the training year")
     legend_below(b, ncol=2)
-    panel(b, "b", "Multipliers explored (seed %d)" % R.rep)
-    fig.tight_layout(w_pad=1.2)
+    panel(b, "c", "Multipliers explored (seed %d)" % R.rep)
+    fig.tight_layout(w_pad=0.9)
+    hh = [Line2D([], [], color=cmap(i % 10), marker=marks[i % 10], ms=3, lw=0.8, label="seed %d" % s_)
+          for i, s_ in enumerate(R.seeds)] + [Line2D([], [], color=INK, ls="--", lw=1.0, label="MPC (episode 0)")]
+    fig_legend_below(fig, handles=hh, ncol=6, columnspacing=0.8, handletextpad=0.3, fontsize=7)
     save(fig, out, "F04_case2_training")
 
 
@@ -532,10 +641,11 @@ def fig_case2_values(R, out):
         ax.fill_between(days, W[:, :, j].min(0), W[:, :, j].max(0), color=col, alpha=0.18, lw=0)
         med = np.median(W[:, :, j], 0)
         sm = np.convolve(np.pad(med, 3, mode="edge"), np.ones(7) / 7, "valid")
-        ax.plot(days, med, color=col, lw=0.5, alpha=0.6)
-        ax.plot(days, sm, color=col, lw=1.3)
+        ax.plot(days, sm, color=col, lw=1.0, alpha=0.7)
+        wr = R.values(y, R.rep)["w"][:, j]
+        ax.plot(days, np.convolve(np.pad(wr, 3, mode="edge"), np.ones(7) / 7, "valid"), color=INK, lw=1.1)
         ax.set_ylabel("$%s$" % sym)
-    panel(axs[0], "a", "Hydrogen value multiplier (seeds %s)" % ",".join(map(str, moved)))
+    panel(axs[0], "a", "Hydrogen value multiplier (%d seeds that moved)" % len(moved))
     panel(axs[1], "b", "Battery value multiplier")
     tm, td = R.trace("mpc", y)["soh2"], R.trace("mpcdrl", y)["soh2"]
     axs[2].plot(days, daily(tm)[:len(days)] / 24 * 100, color=COLOR["mpc"], lw=1.0, label="MPC")
@@ -552,12 +662,12 @@ def fig_case2_values(R, out):
     fig.tight_layout(h_pad=0.4)
     hh = [Line2D([], [], color=INK, lw=0.8, ls="--", label="MPC constant ($w=1$)"),
           Patch(facecolor=MUTED, alpha=0.3, lw=0, label="range over seeds"),
-          Line2D([], [], color=MUTED, lw=0.5, label="median"),
-          Line2D([], [], color=MUTED, lw=1.3, label="7-day mean"),
-          Line2D([], [], color=COLOR["mpc"], lw=1.0, label="MPC, (c)"),
-          Line2D([], [], color=COLOR["mpcdrl"], lw=1.0, ls="--", label="MPC-CPO (seed %d), (c)" % R.rep),
-          Line2D([], [], color=MUTED, lw=0.6, ls=":", label="reserve, (c)")]
-    fig_legend_below(fig, handles=hh, ncol=3, columnspacing=0.9, fontsize=6.0)
+          Line2D([], [], color=MUTED, lw=1.0, label="median, 7-day mean"),
+          Line2D([], [], color=INK, lw=1.1, label="seed %d, 7-day mean" % R.rep),
+          Line2D([], [], color=COLOR["mpc"], lw=1.0, label="MPC tank"),
+          Line2D([], [], color=COLOR["mpcdrl"], lw=1.0, ls="--", label="MPC-CPO tank (seed %d)" % R.rep),
+          Line2D([], [], color=MUTED, lw=0.6, ls=":", label="reserve")]
+    fig_legend_below(fig, handles=hh, ncol=2, columnspacing=0.9, fontsize=7)
     save(fig, out, "F05_case2_learned_values")
 
 
@@ -589,36 +699,64 @@ def fig_case2_years(R, out):
     save(fig, out, "F06_case2_per_year")
 
 
+def daily_corr(R, m, y, s_=None):
+    """Daily tank-corrected cost (cu): net grid cost on the exact network plus the hydrogen drawn
+    from the tank that day at the reference price; the days sum to C^corr."""
+    c = daily(R.hourly_cost(m, y, s_))
+    sh = np.asarray(R.trace(m, y, s_)["soh2"], float)
+    e_hd = R.kpi("mpc", y)["plant"]["tank_return_MWh"]
+    nd = len(c)
+    start = np.r_[0.5, sh[23:24 * nd - 1:24]]
+    end = sh[23:24 * nd:24]
+    return c + R.pr * e_hd * (start[:nd] - end[:nd])
+
+
 def fig_daily(R, out):
     ms = [m for m in METHODS if m != "mpc" and R.kpis(m)]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(COL2, 2.3), gridspec_kw=dict(width_ratios=[1, 1.2]))
+    fig, (a, b, z) = plt.subplots(1, 3, figsize=(COL2, 2.5), gridspec_kw=dict(width_ratios=[1, 1, 1]))
+    base = {y: daily_corr(R, "mpc", y) for y in R.years}
     for i, m in enumerate(ms[::-1]):
-        dd = np.concatenate([daily(R.hourly_cost(m, y)) - daily(R.hourly_cost("mpc", y)) for y in R.years])
+        dd = np.concatenate([daily_corr(R, m, y) - base[y] for y in R.years])
         bt, wr = int((dd < -1).sum()), int((dd > 1).sum())
         n = float(len(dd))
         eq = len(dd) - bt - wr
         a.barh(i, bt / n * 100, color=AQUA, height=0.62)
         a.barh(i, eq / n * 100, left=bt / n * 100, color="#d9d8d3", height=0.62)
         a.barh(i, wr / n * 100, left=(bt + eq) / n * 100, color=ORANGE, height=0.62)
-        a.text(bt / n * 50, i, "%d" % bt, ha="center", va="center", fontsize=6.2, color="white")
-        a.text((bt + eq + wr / 2) / n * 100, i, "%d" % wr, ha="center", va="center", fontsize=6.2, color="white")
+        a.text(bt / n * 50, i, "%d" % bt, ha="center", va="center", fontsize=6.5, color="white")
+        a.text((bt + eq + wr / 2) / n * 100, i, "%d" % wr, ha="center", va="center", fontsize=6.5, color="white")
         cum = np.concatenate([[0], np.cumsum(dd)]) / 1e3
-        b.plot(np.arange(len(cum)) / 365.25 + R.years[0], cum, LS[m], color=COLOR[m], label=NAME[m])
+        if m != "mpcdrl":
+            b.plot(np.arange(len(cum)) / 365.25 + R.years[0], cum, LS[m], color=COLOR[m], label=NAME[m])
     a.set_yticks(range(len(ms)))
     a.set_yticklabels([NAME[m] + (" (s%d)" % R.rep if m == "mpcdrl" else "") for m in ms[::-1]])
     a.set_xlim(0, 100)
     a.set_xlabel("share of the %d test days (%%)" % len(dd))
     a.grid(axis="y", visible=False)
-    legend_below(a, handles=[Patch(color=AQUA, label="cheaper than MPC"), Patch(color="#d9d8d3", label="equal"),
-                      Patch(color=ORANGE, label="dearer")], ncol=3, fontsize=6.2)
-    panel(a, "a", "Days won and lost against MPC")
+    legend_below(a, handles=[Patch(color=AQUA, label="cheaper"), Patch(color="#d9d8d3", label="equal"),
+                      Patch(color=ORANGE, label="dearer")], ncol=3, fontsize=7)
+    panel(a, "a", "Days against MPC (±1 cu)")
     b.axhline(0, color=INK, lw=0.8)
     b.set_xlabel("test period")
-    b.set_ylabel("cumulative extra grid cost (k)")
+    b.set_ylabel("cumulative difference (k cu)")
     b.set_xticks(R.years)
-    legend_below(b, ncol=5, columnspacing=0.8)
-    panel(b, "b", "Cumulative difference from MPC")
-    fig.tight_layout(w_pad=1.2)
+    b.tick_params(axis="x", labelrotation=45)
+    legend_below(b, ncol=2, columnspacing=0.8, fontsize=7)
+    panel(b, "b", "MPC clone and Case 1 (seed 0)")
+    for s_ in R.seeds:
+        dd = np.concatenate([daily_corr(R, "mpcdrl", y, s_) - base[y] for y in R.years])
+        cum = np.concatenate([[0], np.cumsum(dd)]) / 1e3
+        z.plot(np.arange(len(cum)) / 365.25 + R.years[0], cum, color=RED if s_ == R.rep else MUTED,
+               lw=1.3 if s_ == R.rep else 0.6, alpha=1 if s_ == R.rep else 0.8, zorder=3 if s_ == R.rep else 2)
+    z.axhline(0, color=INK, lw=0.8)
+    z.set_xlabel("test period")
+    z.set_ylabel("cumulative difference (k cu)")
+    z.set_xticks(R.years)
+    z.tick_params(axis="x", labelrotation=45)
+    legend_below(z, handles=[Line2D([], [], color=RED, lw=1.3, label="seed %d (selected)" % R.rep),
+                             Line2D([], [], color=MUTED, lw=0.6, label="other seeds")], ncol=2, fontsize=7)
+    panel(z, "c", "MPC-CPO, %d seeds" % len(R.seeds))
+    fig.tight_layout(w_pad=0.8)
     save(fig, out, "F07_daily_paired")
 
 
@@ -686,7 +824,7 @@ def fig_operation(R, out):
     legend_below(b, ncol=5, fontsize=5.8, columnspacing=0.7)
     panel(b, "b", "MPC energy balance: sources (+), sinks (-), demand (line)")
     axes = [fig.add_subplot(lower[0, 0]), fig.add_subplot(lower[0, 1]), fig.add_subplot(lower[1, 0]), fig.add_subplot(lower[1, 1])]
-    ms = [m for m in METHODS if R.trace(m, y) is not None]
+    ms = [m for m in ("mpc", "cpo", "mpcdrl") if R.trace(m, y) is not None]
     for m in ms:
         T = R.trace(m, y)
         axes[0].step(H, T["act_b"][sl] / 1e6, LS[m], where="mid", color=COLOR[m], lw=1.0)
@@ -707,8 +845,10 @@ def fig_operation(R, out):
         ax.set_xticks(range(0, 24, 3))
     for ax in axes[2:]:
         ax.set_xlabel("hour of %s" % OP_DATE.strftime("%d %B %Y"))
-    fig_legend_below(fig, handles=[Line2D([], [], color=COLOR[m], ls=LS[m], lw=1.3, label=NAME[m]) for m in ms],
-                     ncol=6, columnspacing=1.0, title="(c)-(f)", title_fontsize=6.3)
+    fig_legend_below(fig, handles=[Line2D([], [], color=COLOR[m], ls=LS[m], lw=1.3,
+                                          label=NAME[m] + (" (Case 1, seed 0)" if m == "cpo" else
+                                                           " (seed %d)" % R.rep if m == "mpcdrl" else ""))
+                                   for m in ms], ncol=3, columnspacing=1.2)
     save(fig, out, "F08_operation_day")
 
 
@@ -760,17 +900,22 @@ def fig_voltage(R, out):
     a.set_ylabel("bus")
     a.grid(False)
     cb = fig.colorbar(im, ax=a, fraction=0.06, pad=0.02)
-    cb.set_label("V (pu)", fontsize=7)
-    cb.ax.tick_params(labelsize=6)
+    cb.set_label("V (pu)", fontsize=7.5)
+    cb.ax.tick_params(labelsize=7)
     panel(a, "a", "MPC, %s, exact DistFlow" % OP_DATE.strftime("%d %b"))
     x = np.arange(1, 34)
+    segs = [np.arange(1, 34)]
     for hh, col in zip(VOLT_HOURS, ["#123a6b", AQUA, YELLOW, RED]):
-        b.plot(x, V[D0 + hh], color=col, lw=1.0, marker="o", ms=1.6, label="%02d:00" % hh)
-    ms = [m for m in METHODS if R.network(m, y) is not None]
+        for k_, sg in enumerate(segs):
+            b.plot(sg, V[D0 + hh][sg - 1], color=col, lw=1.0, marker="o", ms=1.8,
+                   label="%02d:00" % hh if k_ == 0 else None)
+    ms = [m for m in ("mpc", "cpo", "mpcdrl") if R.network(m, y) is not None]
     for m in ms:
         Vm = R.network(m, y)["v_exact"]
-        c.plot(x, Vm.min(0), LS[m], color=COLOR[m], lw=0.9, label=NAME[m])
-        c.plot(x, Vm.max(0), LS[m], color=COLOR[m], lw=0.9)
+        for k_, sg in enumerate(segs):
+            c.plot(sg, Vm.min(0)[sg - 1], LS[m], color=COLOR[m], lw=0.9, marker="o", ms=1.4,
+                   label=NAME[m] if k_ == 0 else None)
+            c.plot(sg, Vm.max(0)[sg - 1], LS[m], color=COLOR[m], lw=0.9, marker="o", ms=1.4)
     allv = np.concatenate([R.network(m, y)["v_exact"].ravel() for m in ms])
     lo, hi = min(0.925, allv.min() - 0.02), max(1.06, allv.max() + 0.005)
     for ax in (b, c):
@@ -840,9 +985,10 @@ def fig_power(R, out):
         ax.set_xlabel("hour")
         ax.set_ylabel("receiving bus of branch")
         ax.grid(False)
-        cb = fig.colorbar(im, ax=ax, fraction=0.06, pad=0.02)
-        cb.set_label(lab + ", + toward load", fontsize=6.5)
-        cb.ax.tick_params(labelsize=6)
+        cb = fig.colorbar(im, ax=ax, fraction=0.06, pad=0.02,
+                          format=matplotlib.ticker.FuncFormatter(lambda v, _: "$%.1f$" % v if abs(v) > 1e-9 else "$0$"))
+        cb.set_label(lab + ", + toward load", fontsize=7.5)
+        cb.ax.tick_params(labelsize=7)
         panel(ax, let, tt)
     ph, qh = t["act_h"] / 1e6, t["qh"]
     th = np.linspace(0, 2 * np.pi, 200)
@@ -972,6 +1118,7 @@ def fig_sizing(R, out):
     save(fig, out, "F15_sizing_screen")
 
 
+# ───────────────────────────────────────────────────────────── main
 def fig_value_concept(R, out):
     """Terminal value of stored hydrogen and one week of daily multipliers (best-validation seed)."""
     E_HD, a_lo, a_hi, s_res = 280.73, 1.5, 0.5, 0.3
@@ -1017,25 +1164,6 @@ def fig_value_concept(R, out):
 
 
 # figures used by the manuscript, under the names main.tex includes
-PAPER_FIGS = {"F00_value_concept": "value_concept", "F01_cost_per_year": "case1_annual",
-              "F03_case1_training": "case1_training", "F04_case2_training": "case2_training",
-              "F05_case2_learned_values": "case2_values", "F06_case2_per_year": "case2_years",
-              "F07_daily_paired": "daily_paired", "F08_operation_day": "operation_day",
-              "F09_hourly_profiles": "hourly_profiles", "F10_voltage": "voltage", "F12_power_flows": "power_flow"}
-
-
-def export_paper(figs, dest):
-    import shutil
-    if not os.path.isdir(dest):
-        return
-    for src, dst in PAPER_FIGS.items():
-        for ext in (".pdf", ".png"):
-            f = os.path.join(figs, src + ext)
-            if os.path.exists(f):
-                shutil.copyfile(f, os.path.join(dest, dst + ext))
-    print("  paper figures copied to", dest)
-
-
 def main():
     if len(sys.argv) > 1:
         run = sys.argv[1]
@@ -1061,7 +1189,6 @@ def main():
             f(R, figs)
         except Exception as e:                                       # noqa: BLE001
             print("  SKIPPED %s: %s" % (f.__name__, e))
-    export_paper(figs, os.path.join(HERE, "Manuscript_v6", "figures"))
     with io.open(os.path.join(res, "numbers.json"), "w", encoding="utf-8") as fh:
         json.dump(nums, fh, indent=1, default=float)
     print("\nmain table (five-year means, exact network):")
