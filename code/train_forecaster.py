@@ -5,30 +5,25 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-J = os.path.join(HERE, "_tree", "Journal_")
-FIXCODE = os.path.join(J, "Fix", "code")
-for p in (os.path.join(J, "Forecaster", "code"), J, FIXCODE):
-    if p not in sys.path:
-        sys.path.insert(0, p)
+sys.path.insert(0, os.path.join(HERE, "core"))
 sys.dont_write_bytecode = True
 
 import numpy as np                                                    # noqa: E402
 
-import plant_b                                                        # noqa: E402
+import plant_ratings                                                        # noqa: E402
 import settings                                                       # noqa: E402
 
-# as in make_forecasts_b.py: raise the plant before the forecaster is imported, so its
-# normalisation is built from the plant ratings the pipeline uses
+# set the plant ratings before the forecaster is imported, so its scaling matches the plant
 if settings.PLANT_SPLIT is not None:
-    plant_b.apply_split(*settings.PLANT_SPLIT)
+    plant_ratings.apply_split(*settings.PLANT_SPLIT)
 else:
-    plant_b.apply(settings.GEN_SCALE)
+    plant_ratings.apply(settings.GEN_SCALE)
 
-import lstm_residual as L                                             # noqa: E402
+import lstm_forecaster as L                                             # noqa: E402
 import forecast as F                                                  # noqa: E402
 
-plant_b.sync_forecast_scales()
-plant_b.check()
+plant_ratings.sync_forecast_scales()
+plant_ratings.check()
 
 SEED = 0
 OUT = settings.forecast_dir()
@@ -46,7 +41,7 @@ def log(msg):
 def main():
     force = "--force" in sys.argv
     t0 = time.time()
-    wpath = L.weights(SEED, L.TRIAL_DATA)
+    wpath = L.weights(SEED)
     log("Residual LSTM, seed %d; weather module %s" % (SEED, F.W.__file__))
     log("normalisation: " + ", ".join("%s %.0f W" % (k, v) for k, v in F.SCALE.items()))
     if force or not os.path.exists(wpath):

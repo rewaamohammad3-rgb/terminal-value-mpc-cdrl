@@ -10,7 +10,6 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(HERE, "lib")
 sys.path.insert(0, LIB)
-import build_tree  # noqa: E402
 import core        # noqa: E402
 
 PY = sys.executable
@@ -88,9 +87,6 @@ def main():
     shutil.copy2(os.path.abspath(a.config), used)
 
     say(log, "run %s  stages %s  workers %d" % (name, ",".join(stages), workers))
-    if build_tree.stale():
-        say(log, "building the code tree from ../pipeline_codes_20261113")
-        build_tree.build()
     core.prepare_forecasts(run_dir, cfg, ALL_YEARS)
 
     mpc_years = [2020] if a.quick else list(cfg.MPC_YEARS)

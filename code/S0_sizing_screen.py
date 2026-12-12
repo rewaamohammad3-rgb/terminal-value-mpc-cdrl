@@ -6,7 +6,6 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "lib"))
-import build_tree  # noqa: E402
 import core        # noqa: E402
 
 PV_SIZES = [1.8, 2.5, 3.0, 3.5]                  # MWp
@@ -20,8 +19,6 @@ def main():
     cfg = core.load_config(os.path.join(HERE, "config.py"))
     run_dir = os.path.join(HERE, "runs", cfg.RUN_NAME)
     os.makedirs(run_dir, exist_ok=True)
-    if build_tree.stale():
-        build_tree.build()
     core.prepare_forecasts(run_dir, cfg, range(2005, 2024))
     b = core.bootstrap(cfg, run_dir)
     W, NP, m = b["W"], b["NP"], b["m"]

@@ -75,7 +75,7 @@ def _plant(task):
             # 48 h planner: hours 25-48 repeat the 00:00 forecast of hours 1-24 (no look-ahead
             # beyond what the 24 h forecaster issues); only the first 24 h are committed.
             import dayahead
-            from run_stage2 import terminal_target
+            from controller import terminal_target
             orig, t0, me = dayahead.plan_day, self.t, self
 
             def plan_long(b_, ctl, soc, soh2, Fday, pbp, php, s_term):

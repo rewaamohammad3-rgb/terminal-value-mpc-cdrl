@@ -127,7 +127,7 @@ class TargetsYear(object):
         """One day: the MPC plans with this day's values, then the real-time layer runs 24 h."""
         b, cfg = self.b, self.cfg
         M2, S3 = b["M2"], b["S3"]
-        from run_stage2 import terminal_target
+        from controller import terminal_target
         env, N, t0 = self.env, self.N, self.t
         w_h, w_b = self.set_values(a)
         self.values[t0 // H] = (w_h, w_b)

@@ -78,6 +78,19 @@
    "d_pp": -0.29061971150106203,
    "room_pct": 10.013180299260192
   },
+  "water_value": {
+   "label": "Water value ($w_H=2.00$, $w_B=1.96$)",
+   "per_year": {
+    "2019": 30.432264879196758,
+    "2020": 30.66128024072971,
+    "2021": 21.43084813502954,
+    "2022": 23.850485255166895,
+    "2023": 31.16888625923084
+   },
+   "mean": 27.508752953870747,
+   "d_pp": 0.35218707558484397,
+   "room_pct": -12.134458012794953
+  },
   "C_mpc_perfect_forecast": {
    "label": "MPC ($w=1$), perfect 24~h forecasts",
    "per_year": {
@@ -118,7 +131,7 @@
    "room_pct": 76.07155731461413
   },
   "B_bound_executed": {
-   "label": "Perfect-foresight bound (executed)",
+   "label": "Perfect-foresight reference (executed)",
    "per_year": {
     "2019": 27.19938581849011,
     "2020": 27.1983713562655,

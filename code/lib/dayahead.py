@@ -6,7 +6,7 @@ H_DAY = 24
 
 
 class _Capture(object):
-    """Wraps clarabel.DefaultSolver inside mpc2 so the whole solution vector is kept."""
+    """Wraps clarabel.DefaultSolver inside planner so the whole solution vector is kept."""
     last = None
 
     def __init__(self, real):
@@ -88,11 +88,11 @@ def no_shed_charging(pb, ph, L, R, el_min):
 
 
 def run_mpc_year(b, cfg, year, hours=None, capture=None):
-    """run_stage3.run, with the plan made once per day instead of once per hour."""
+    """voltage_band.run, with the plan made once per day instead of once per hour."""
     import time
     m, W, M2, S3, IND = b["m"], b["W"], b["M2"], b["S3"], b["IND"]
     from dispatch import Dispatch
-    from run_stage2 import terminal_target
+    from controller import terminal_target
     s_conv, s_res, soh2_0 = float(cfg.S_CONV_MVA), float(getattr(cfg, "S_RES", 0.3)), 0.5
     fc_min = el_min = 0.15
     bess = S3.set_bess(b["c_rated"], float(cfg.BESS_P_MW) * 1e6)
@@ -244,7 +244,7 @@ def to_action(plant, pb, ph, q):
 
 def mpc_policy(b, cfg, plant):
     """The MPC as a day-ahead policy on the DRL plant: used to generate demonstrations."""
-    from run_stage2 import terminal_target
+    from controller import terminal_target
     ctl = new_controller(b, cfg)
     F = plant.F                                               # (N, 24, 3) MW
 

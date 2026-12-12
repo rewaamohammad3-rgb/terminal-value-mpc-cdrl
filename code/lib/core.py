@@ -9,19 +9,17 @@ import numpy as np
 
 LIB = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(LIB)
-TREE = os.path.join(ROOT, "_tree")
-PAPER = os.path.join(TREE, "paper", "main", "journal")
-J = os.path.join(TREE, "Journal_")
-DELIVERED_FORECASTS = os.path.join(J, "Fix", "forecasts")
+CORE = os.path.join(ROOT, "core")
+DELIVERED_FORECASTS = os.path.normpath(os.path.join(ROOT, "..", "data", "forecasts"))
 
-# What the forecast files on disk were produced for (plant B, as delivered).
+# Plant the forecast files in data/forecasts were made for.
 FORECAST_PLANT = {"pv_scale": 1.0, "wind_scale": 1.2379, "load_scale": 1.0}
 DELIVERED = {"A_PV_m2": 10160.0, "PV_MWp": 0.18 * 10160.0 / 1000.0, "WIND_MW": 3.0,
              "C_rated_Ah": 8000.0, "BESS_usable_MWh": None}
 
 
 def load_config(path):
-    spec = importlib.util.spec_from_file_location("v3_config", path)
+    spec = importlib.util.spec_from_file_location("run_config", path)
     cfg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cfg)
     return cfg
@@ -41,7 +39,7 @@ def config_dict(cfg):
 
 
 def scales(cfg):
-    """Plant multipliers relative to the delivered plant model (PV 1.83 MWp, wind 3.0 MW)."""
+    """Plant multipliers relative to the base plant model (PV 1.83 MWp, wind 3.0 MW)."""
     return {"pv_scale": float(cfg.PV_MWP) / DELIVERED["PV_MWp"],
             "wind_scale": float(cfg.WIND_MW) / DELIVERED["WIND_MW"],
             "load_scale": float(cfg.LOAD_SCALE)}
@@ -62,7 +60,7 @@ def forecast_dir(run_dir, cfg):
 
 
 def prepare_forecasts(run_dir, cfg, years):
-    """Write rescaled copies of the forecasts when ratings or load differ from plant B."""
+    """Write rescaled copies of the forecasts when ratings or load differ from the base files."""
     d = forecast_dir(run_dir, cfg)
     if d == DELIVERED_FORECASTS:
         return d
@@ -91,7 +89,7 @@ def set_defaults(func, **kw):
 
 
 def c_rated_for(m, usable_mwh, soc_min=0.20, soc_max=0.90):
-    """Battery capacity (Ah) that gives the requested usable energy, as mpc2 computes it."""
+    """Battery capacity (Ah) that gives the requested usable energy, as planner computes it."""
     per_ah = m.BESS(m.BESSParams()).v_oc(0.6) * 3600 / 3.6e9          # MWh per Ah
     return float(usable_mwh) / ((soc_max - soc_min) * per_ah)
 
@@ -105,14 +103,10 @@ def bootstrap(cfg, run_dir, hours=None):
         return _BOOT
     os.environ.setdefault("PYTHONDONTWRITEBYTECODE", "1")
     sys.dont_write_bytecode = True
-    for p in (os.path.join(J, "DRL", "code"), os.path.join(J, "Network", "code"),
-              os.path.join(J, "Grid_connection", "code"),
-              os.path.join(PAPER, "Stage 3", "code"), os.path.join(PAPER, "Stage 2", "code"),
-              os.path.join(PAPER, "Stage 1", "code"), os.path.join(J, "Fix", "code"), J):
-        if p not in sys.path:
-            sys.path.insert(0, p)
+    if CORE not in sys.path:
+        sys.path.insert(0, CORE)
 
-    import weather_real as W
+    import weather as W
     m = W.m
 
     # 1. ratings, as dataclass defaults so every later instantiation sees them
@@ -149,18 +143,18 @@ def bootstrap(cfg, run_dir, hours=None):
 
     import tariff4 as G4
     if G4.enabled(cfg):
-        import voltagefix as _VF
+        import voltage_rows as _VF
         _off = lambda *a, **k: False                     # noqa: E731
-        _VF.apply = lambda *a, **k: {"disabled": "grid-connected (v4)"}
+        _VF.apply = lambda *a, **k: {"disabled": "grid-connected"}
         _VF.patch_scoring = _off
         _VF.patch_planner_class = _off
         _VF.patch_plant_scoring = _off
     import settings
     if G4.enabled(cfg):
-        settings.VOLTAGE_SHED_FIX = False
-        settings.CURTAIL_FIX = False
+        settings.VOLTAGE_ROWS = False
+        settings.CURTAILMENT = False
     sc = scales(cfg)
-    settings.PLANT_B = True
+    settings.PLANT_RATINGS = True
     settings.PLANT_SPLIT = (sc["pv_scale"], sc["wind_scale"])
     settings.GUARD_BAND_PU = float(cfg.GUARD_BAND_PU)
     set_defaults(settings.apply, margin=float(cfg.GUARD_BAND_PU))
@@ -168,12 +162,12 @@ def bootstrap(cfg, run_dir, hours=None):
     settings.forecast_dir = lambda: fdir
 
     # 5. the controller stack, now that the plant is final
-    import mpc2 as M2
-    import run_stage3 as S3
+    import planner as M2
+    import voltage_band as S3
     import indicators as IND
     set_defaults(S3.set_bess, c_rated=c_rated, p_max=float(cfg.BESS_P_MW) * 1e6)
     settings.apply()
-    import ubound as _UB
+    import planner_bounds as _UB
     _UB.NET_BOUNDS[0] = bool(getattr(cfg, "PLANNER_NET_BOUNDS", False))
     _UB.GROSS_CHARGE[0] = bool(getattr(cfg, "PLANNER_GROSS_CHARGE", False))
 
@@ -181,9 +175,9 @@ def bootstrap(cfg, run_dir, hours=None):
         return np.load(os.path.join(fdir, "forecast_residual_%d.npy" % year))
     S3.FC.forecasts = _fc
 
-    import network_profiles as NP                       # applies the scoring corrections
+    import distflow as NP                       # applies the scoring corrections
     if G4.enabled(cfg):
-        import curtailfix as _CF
+        import curtailment as _CF
 
         def _delivered_all(tr):                          # exported, not curtailed
             pv = np.asarray(tr["P_pv"], float)

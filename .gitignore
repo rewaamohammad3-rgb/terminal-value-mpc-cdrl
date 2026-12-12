@@ -2,6 +2,9 @@ __pycache__/
 *.pyc
 *.npz
 *.npy
-code/_tree/
+!data/forecasts/*.npy
+data/weather/cache/
 code/runs/
+code/forecaster.log
+code/forecaster_results.json
 *.log.tmp

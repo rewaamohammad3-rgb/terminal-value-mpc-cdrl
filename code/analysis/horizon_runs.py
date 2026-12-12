@@ -72,7 +72,7 @@ def run_task(name, year):
         def step(self, a):
             if self.ctl.H == H:
                 return super(Plant, self).step(a)
-            from run_stage2 import terminal_target
+            from controller import terminal_target
             orig, t0, me = dayahead.plan_day, self.t, self
 
             def plan_long(b_, ctl, soc, soh2, Fday, pbp, php, s_term):

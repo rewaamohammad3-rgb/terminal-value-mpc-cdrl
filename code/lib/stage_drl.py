@@ -301,7 +301,7 @@ def main():
             os.environ["DRL_MPC_TRACE"] = os.path.join(run_dir, "mpc", "trace_%d.npz")
         b = core.bootstrap(cfg, run_dir)
         import drl_env as E
-        import train as T
+        import drl_train as T
         import agents as AG
         E.PROD_DATA = b["forecast_dir"]
         AG.COST_LIMIT = float(getattr(cfg, "DRL_COST_LIMIT", AG.COST_LIMIT))

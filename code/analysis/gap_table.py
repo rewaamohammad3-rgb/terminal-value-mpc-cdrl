@@ -93,6 +93,11 @@ def main():
                                                                  s6["settings"]["best_fixed"]["w_B"]), "MPC, optimized fixed values"),
                       ("Seasonal", "MPC, seasonal values")):
         rows.append((name, {y: s6["rows"][key]["per_year"][str(y)] for y in Y}, key))
+    wv = os.path.join(RES, "water_value.json")
+    if os.path.exists(wv):
+        wv = rj(wv)
+        rows.append(("Water value ($w_H=%.2f$, $w_B=%.2f$)" % tuple(wv["w_used"]),
+                     {y: wv["test_pct"][str(y)] for y in Y}, "water_value"))
     if "--anchor" in a:
         wh, wb = (float(v) for v in a[a.index("--anchor") + 1].split(","))
         w = sweep("main", wh, wb)
@@ -101,7 +106,7 @@ def main():
     for name, key in (("MPC ($w=1$), perfect 24~h forecasts", "C_mpc_perfect_forecast"),
                       ("Tuned fixed, perfect 24~h forecasts", "D_fixed_perfect_forecast"),
                       ("Seasonal, perfect 24~h forecasts", "D_seasonal_perfect_forecast"),
-                      ("Perfect-foresight bound (executed)", "B_bound_executed")):
+                      ("Perfect-foresight reference (executed)", "B_bound_executed")):
         v = pf(key)
         if v:
             rows.append((name, v, key))

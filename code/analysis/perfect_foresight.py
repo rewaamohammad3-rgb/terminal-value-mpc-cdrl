@@ -58,7 +58,7 @@ B = core.bootstrap(cfg, RUN)
 M2, S3, IND, NP, m, W = B["M2"], B["S3"], B["IND"], B["NP"], B["m"], B["W"]
 import dayahead as DA                                 # noqa: E402
 import tariff4 as G4                                  # noqa: E402
-import batteryfix as BF                               # noqa: E402
+import battery_losses as BF                               # noqa: E402
 import clarabel                                       # noqa: E402
 sys.path.insert(0, os.path.join(CODE, "mpc_drl_targets"))
 import targets_drl as TD                              # noqa: E402
