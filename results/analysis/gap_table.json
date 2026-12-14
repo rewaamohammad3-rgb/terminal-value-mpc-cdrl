@@ -79,7 +79,7 @@
    "room_pct": 10.013180299260192
   },
   "water_value": {
-   "label": "Water value ($w_H=2.00$, $w_B=1.96$)",
+   "label": "Perfect-foresight dual heuristic ($w_H=2.00$, $w_B=1.96$)",
    "per_year": {
     "2019": 30.432264879196758,
     "2020": 30.66128024072971,

@@ -96,7 +96,7 @@ def main():
     wv = os.path.join(RES, "water_value.json")
     if os.path.exists(wv):
         wv = rj(wv)
-        rows.append(("Water value ($w_H=%.2f$, $w_B=%.2f$)" % tuple(wv["w_used"]),
+        rows.append(("Perfect-foresight dual heuristic ($w_H=%.2f$, $w_B=%.2f$)" % tuple(wv["w_used"]),
                      {y: wv["test_pct"][str(y)] for y in Y}, "water_value"))
     if "--anchor" in a:
         wh, wb = (float(v) for v in a[a.index("--anchor") + 1].split(","))
