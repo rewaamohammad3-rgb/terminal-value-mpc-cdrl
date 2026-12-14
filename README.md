@@ -81,7 +81,13 @@ version 2020-10-06; https://doi.org/10.25832/time_series/2020-10-06). Download
 ```
 python opsd_scenario.py setup path/to/time_series_60min_singleindex.csv
 python opsd_scenario.py run --workers 4
+python opsd_compare.py --workers 4
 ```
+
+`opsd_compare.py` adds the paired comparison of MPC-CPO with the re-tuned slopes, the validation
+scores of the scenario and the daily multipliers and hourly profiles behind the explanation in the
+paper. `stress_static.py` (after the `stress1.4` runs) evaluates fixed terminal multipliers and
+reserve levels on the stressed feeder with the same selection rules as the MPC-CPO checkpoints.
 
 Results are written to `code/runs/<RUN_NAME>/`; the analysis scripts write to
 `code/runs/main/analysis/` and `code/runs/main/figures/`. `python run.py --quick` runs a two-week
@@ -98,7 +104,7 @@ the stages it needs, and run the matching analysis script:
 | `mpccpo_100ep.py` | MPC-CPO trained for 100 episodes | S1, S3 | `S5_figures.py` |
 | `mpc_fpppo.py`, `mpc_focops.py` | MPC-CPO loop with FP-PPO or FOCOPS | S1, S3 | `compare_algos.py` |
 | `stress1.4.py`, `stress1.4_fpppo.py`, `stress1.4_d01.py` | demand ×1.4, voltage limit 0.02 (0.01) | S1, S2, S3 | `stress_compare.py`, `stress_diag.py` |
-| `stress1.4_cs.py`, `stress1.4_d01_cs.py` | as above, MPC-CPO checkpoints selected subject to the voltage limit | S3 (MPC from `stress1.4`) | `stress_compare.py`, `stress_diag.py`, `stress_figure.py` |
+| `stress1.4_cs.py`, `stress1.4_d01_cs.py` | as above, MPC-CPO checkpoints selected subject to the voltage limit | S3 (MPC from `stress1.4`) | `stress_compare.py`, `stress_diag.py`, `stress_figure.py`, `stress_static.py` |
 | `battery_only.py` | no electrolyser or fuel cell | S1 | `stats_case2.py` |
 | `eta095.py`, `tank_realgas.py` | battery efficiency 0.95; tank reduced for the real-gas factor | S1 | — |
 | `store_real.py` | both changes together, MPC-CPO retrained with ten seeds | S1, S3 | `results/variants/store_real/store_real_summary.json` |
@@ -158,14 +164,14 @@ and `v11` (further seeds) of the main run.
 | Table 6, Figure 8 | `results/analysis/gap_table.md`, `slopes_sweep.md`, `horizon7d.json`, `pf_*.json`, `water_value.md`, `results/baselines/S6_terminal_baselines.md`, battery-only row: `results/analysis/stats_case2.md`, `results/variants/battery_only/mpc/`; `results/figures/gap_bars.pdf` |
 | Figure 9 | `results/analysis/sweep/sweep_wB_1.000.md`, `results/figures/wh_sweep.pdf` |
 | Table 7 | `results/analysis/algos.md` |
-| Table 8, Figure 10 | `results/analysis/stress.md`, `stress_diag.md`, `results/variants/stress1.4*/`, `results/figures/stress_voltage.pdf` |
+| Table 8, Figure 10 | `results/analysis/stress.md`, `stress_diag.md`, `stress_static.md` (fixed terminal values), `results/variants/stress1.4*/`, `results/figures/stress_voltage.pdf` |
 | Figure 11 | `results/figures/F08_operation_day.pdf` |
 | Figure 12 | `results/figures/F07_daily_paired.pdf`, `results/tables/T7_daily_paired.md` |
 | Table 9 | `results/tables/T6_energy_cost_breakdown.md` |
 | Figure 13 | `results/figures/F09_hourly_profiles.pdf` |
 | Table 10 | `results/sensitivity/S7_demand_sensitivity.md` |
 | Plant-parameter runs (Section 4.7) | `results/variants/eta095/mpc/`, `results/variants/tank_realgas/mpc/`, `results/variants/store_real/` |
-| Market-data scenario (Section 4.7) | `results/variants/opsd/opsd_results.json` |
+| Market-data scenario, Table 11 (Section 4.7) | `results/variants/opsd/opsd_results.json`, `opsd_compare.json` |
 | Supplementary Figures S1–S2 | `results/figures/F12_power_flows.pdf`, `F10_voltage.pdf` |
 
 ## Data
