@@ -11,7 +11,8 @@ RUNS = {"MPC": ("stress1.4", None), "MPC clone": ("stress1.4", ("il", [0, 1, 2])
         "CPO (direct schedule)": ("stress1.4", ("cpo", [0, 1, 2])),
         "MPC-CPO (CPO, seed 2)": ("stress1.4", ("mpcdrl", [2])),
         "MPC-CPO (PPO, seed 2)": ("stress1.4_fpppo", ("mpcdrl", [2])),
-        "MPC-CPO (CPO, d_C = 0.01, five seeds)": ("stress1.4_d01", ("mpcdrl", [0, 1, 2, 3, 4]))}
+        "MPC-CPO (CPO, d_C = 0.01, five seeds)": ("stress1.4_d01", ("mpcdrl", [0, 1, 2, 3, 4])),
+        "MPC-CPO (CPO, d_C = 0.01, constraint-aware, five seeds)": ("stress1.4_d01_cs", ("mpcdrl", [0, 1, 2, 3, 4]))}
 
 
 def load(run, spec):

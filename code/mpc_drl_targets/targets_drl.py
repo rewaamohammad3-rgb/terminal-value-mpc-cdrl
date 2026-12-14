@@ -284,17 +284,38 @@ def stage_train(res_dir, algo, seed, episodes=None, hours=None, check=False):
         return agent.act(o, greedy=True)[0]
 
     def validate():
-        ds = []
+        """Validation cost ratio and share of hours outside the band (planning model), 2017-2018."""
+        ds, cs = [], []
         for y in VAL_YEARS:
-            _, k = run_year(plant(y), greedy)
-            ds.append(k[SEL_KEY])
-        return float(np.mean(ds))
+            pl = plant(y)
+            o, done, C, nd = pl.reset(), False, 0.0, 0
+            while not done:
+                o, _, done, info = pl.step(greedy(o))
+                C += info["cost"]
+                nd += 1
+            ds.append(pl.kpis()[SEL_KEY])
+            cs.append(C / nd)
+        return float(np.mean(ds)), float(np.mean(cs))
+
+    # "constrained": keep the cheapest checkpoint whose validation share is within the cost limit
+    # (if none is, the one with the lowest share); "cost": the cheapest checkpoint (default)
+    select = str(getattr(cfg, "TARGETS_SELECT", "cost"))
+    d_lim = float(AG.COST_LIMIT)
+
+    def better(vd, vc, best):
+        if select != "constrained":
+            return vd < best["score"]
+        ok, ok_b = vc <= d_lim, best["share"] <= d_lim
+        if ok != ok_b:
+            return ok
+        return vd < best["score"] if ok else vc < best["share"]
 
     t0 = time.time()
-    vd = validate()
-    best = {"score": vd, "state": agent.state(), "ep": 0}
-    hist = [{"ep": 0, "val_score": vd, "phase": "MPC (zero action: anchor values)"}]
-    log("  ep   0  (MPC at the anchor values, zero action)  val cost ratio %.3f %%" % vd)
+    vd, vc = validate()
+    best = {"score": vd, "share": vc, "state": agent.state(), "ep": 0}
+    hist = [{"ep": 0, "val_score": vd, "val_share": vc, "phase": "MPC (zero action: anchor values)"}]
+    log("  selection: %s (cost limit %.4f)" % (select, d_lim))
+    log("  ep   0  (MPC at the anchor values, zero action)  val cost ratio %.3f %%  share %.4f" % (vd, vc))
 
     n_ep = int(episodes or getattr(cfg, "TARGETS_DRL_EPISODES", 60))
     every = int(getattr(cfg, "DRL_EVAL_EVERY", 5))
@@ -322,13 +343,13 @@ def stage_train(res_dir, algo, seed, episodes=None, hours=None, check=False):
              "w_H_mean": float(np.mean(W_RANGE ** W[:, 0])),
              "w_B_mean": float(np.mean(W_RANGE ** W[:, 1]))}
         if ep % every == 0 or ep == n_ep:
-            vd = validate()
-            h["val_score"] = vd
-            if vd < best["score"]:
-                best = {"score": vd, "state": agent.state(), "ep": ep}
+            vd, vc = validate()
+            h["val_score"], h["val_share"] = vd, vc
+            if better(vd, vc, best):
+                best = {"score": vd, "share": vc, "state": agent.state(), "ep": ep}
             log("  ep %3d  train %d  cost ratio %.3f %%  w_H %.2f  w_B %.2f  |  val cost ratio %.3f %%"
-                "  (best %.3f @ ep %d)  %.0f min"
-                % (ep, pl.year, h["train_score"], h["w_H_mean"], h["w_B_mean"], vd,
+                "  share %.4f  (best %.3f @ ep %d)  %.0f min"
+                % (ep, pl.year, h["train_score"], h["w_H_mean"], h["w_B_mean"], vd, vc,
                    best["score"], best["ep"], (time.time() - t0) / 60))
         hist.append(h)
     agent.load(best["state"])

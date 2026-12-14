@@ -48,16 +48,16 @@ def wh_sweep(w_b):
     ax.plot(v, exact, color=C_LEARN, lw=2, marker="o", ms=4, label=r"nonlinear DistFlow, $\chi$")
     ax.plot(v, plan, color=C_FC, lw=2, marker="o", ms=4, label=r"planning balance, $\chi_{plan}$")
     i1 = ws.index(1.0)
-    ax.annotate("hand-set $w_H=1$", (v[i1], exact[i1]), xytext=(0, 14), textcoords="offset points",
-                ha="center", fontsize=7.5, color=INK, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
+    ax.annotate("MPC\n($w_H=1$)", (v[i1], exact[i1]), xytext=(53, exact[i1] - 0.5), textcoords="data",
+                ha="left", va="center", fontsize=7.5, color=INK, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
     ax.set_xticks([15, 30, 50, 90, 150, 300])
     ax.set_xticklabels(["15", "30", "50", "90", "150", "300"])
     ax.minorticks_off()
-    ax.set_xlabel(r"Terminal value of hydrogen above the reserve, $45\,w_H$ (per MWh of fuel-cell output)")
+    ax.set_xlabel(r"Terminal value of hydrogen above the reserve, $45\,w_H$ (cu/MWh of fuel-cell output, log scale)")
     ax.set_ylabel(r"$\chi$ (%), validation 2017-2018")
     ax.grid(axis="y", color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
-    ax.legend(frameon=False, fontsize=7.5, loc="center right")
+    ax.legend(frameon=False, fontsize=7.5, loc="center right", bbox_to_anchor=(1.0, 0.4))
     os.makedirs(paths.FIG, exist_ok=True)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(paths.FIG, "wh_sweep." + ext), dpi=300, bbox_inches="tight")

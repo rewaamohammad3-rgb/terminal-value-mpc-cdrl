@@ -426,6 +426,9 @@ def fig_cost_years(R, out):
     lo, hi = b.get_xlim()
     b.set_xlim(lo, hi + 0.2)
     panel(b, "a", "All methods: bar = 5-year mean, dots = years")
+    legend_below(b, handles=[Patch(facecolor=MUTED, alpha=0.35, lw=0, label="five-year mean (mean over seeds)"),
+                             Line2D([], [], ls="", marker="o", ms=3.5, color=MUTED, label="one test year")],
+                 ncol=2, columnspacing=0.8, handletextpad=0.3, fontsize=7)
     cmap = plt.get_cmap("tab10")
     for yi, y in enumerate(R.years):
         c0 = R.kpi("mpc", y)["cost_ratio_pct_exact"]
@@ -452,8 +455,8 @@ def fig_cost_years(R, out):
     hh = [Line2D([], [], ls="", marker="o", ms=3.5, color=cmap(k_ % 10), label="seed %d" % s_) if s_ != R.rep else
           Line2D([], [], ls="", marker="D", ms=4, color=cmap(k_ % 10), label="seed %d (selected)" % s_)
           for k_, s_ in enumerate(R.seeds)]
+    legend_below(z, handles=hh, ncol=4, columnspacing=0.6, handletextpad=0.1, fontsize=6.5)
     fig.tight_layout(w_pad=1.2)
-    fig_legend_below(fig, handles=hh, ncol=6, columnspacing=0.8, handletextpad=0.2, fontsize=7)
     save(fig, out, "F01_cost_per_year")
 
 
@@ -713,7 +716,7 @@ def daily_corr(R, m, y, s_=None):
 
 def fig_daily(R, out):
     ms = [m for m in METHODS if m != "mpc" and R.kpis(m)]
-    fig, (a, b, z) = plt.subplots(1, 3, figsize=(COL2, 2.5), gridspec_kw=dict(width_ratios=[1, 1, 1]))
+    fig, (a, z) = plt.subplots(1, 2, figsize=(COL2 * 0.72, 2.5))
     base = {y: daily_corr(R, "mpc", y) for y in R.years}
     for i, m in enumerate(ms[::-1]):
         dd = np.concatenate([daily_corr(R, m, y) - base[y] for y in R.years])
@@ -725,24 +728,14 @@ def fig_daily(R, out):
         a.barh(i, wr / n * 100, left=(bt + eq) / n * 100, color=ORANGE, height=0.62)
         a.text(bt / n * 50, i, "%d" % bt, ha="center", va="center", fontsize=6.5, color="white")
         a.text((bt + eq + wr / 2) / n * 100, i, "%d" % wr, ha="center", va="center", fontsize=6.5, color="white")
-        cum = np.concatenate([[0], np.cumsum(dd)]) / 1e3
-        if m != "mpcdrl":
-            b.plot(np.arange(len(cum)) / 365.25 + R.years[0], cum, LS[m], color=COLOR[m], label=NAME[m])
     a.set_yticks(range(len(ms)))
     a.set_yticklabels([NAME[m] + (" (s%d)" % R.rep if m == "mpcdrl" else "") for m in ms[::-1]])
     a.set_xlim(0, 100)
     a.set_xlabel("share of the %d test days (%%)" % len(dd))
     a.grid(axis="y", visible=False)
     legend_below(a, handles=[Patch(color=AQUA, label="cheaper"), Patch(color="#d9d8d3", label="equal"),
-                      Patch(color=ORANGE, label="dearer")], ncol=3, fontsize=7)
-    panel(a, "a", "Days against MPC (±1 cu)")
-    b.axhline(0, color=INK, lw=0.8)
-    b.set_xlabel("test period")
-    b.set_ylabel("cumulative difference (k cu)")
-    b.set_xticks(R.years)
-    b.tick_params(axis="x", labelrotation=45)
-    legend_below(b, ncol=2, columnspacing=0.8, fontsize=7)
-    panel(b, "b", "MPC clone and Case 1 (seed 0)")
+                      Patch(color=ORANGE, label="more expensive")], ncol=3, fontsize=7)
+    panel(a, "a", "Days against MPC (\u00b11 cu)")
     for s_ in R.seeds:
         dd = np.concatenate([daily_corr(R, "mpcdrl", y, s_) - base[y] for y in R.years])
         cum = np.concatenate([[0], np.cumsum(dd)]) / 1e3
@@ -755,7 +748,7 @@ def fig_daily(R, out):
     z.tick_params(axis="x", labelrotation=45)
     legend_below(z, handles=[Line2D([], [], color=RED, lw=1.3, label="seed %d (selected)" % R.rep),
                              Line2D([], [], color=MUTED, lw=0.6, label="other seeds")], ncol=2, fontsize=7)
-    panel(z, "c", "MPC-CPO, %d seeds" % len(R.seeds))
+    panel(z, "b", "MPC-CPO, %d seeds" % len(R.seeds))
     fig.tight_layout(w_pad=0.8)
     save(fig, out, "F07_daily_paired")
 
@@ -785,7 +778,7 @@ def fig_operation(R, out):
         a.plot([], [], color=MUTED, ls=":", lw=1.0, label="00:00 forecast")
     a2 = a.twinx()
     a2.step(np.r_[H, 24] - 0.5, np.r_[R.pi, R.pi[-1]], where="post", color=MUTED, lw=0.8)
-    a2.set_ylabel("import price", color=MUTED, fontsize=7)
+    a2.set_ylabel("import price (cu/MWh)", color=MUTED, fontsize=7)
     a2.grid(False)
     a2.spines["right"].set_visible(True)
     a.set_ylabel("MW")
@@ -855,6 +848,8 @@ def fig_operation(R, out):
 def fig_hourly(R, out):
     y = int(getattr(R.cfg, "PLOT_YEAR", R.years[0]))
     fig, axs = plt.subplots(1, 3, figsize=(COL2, 2.2))
+    direct = [m for m in ("il",) + tuple(DRL4) if R.trace(m, y) is not None]
+    prof = {}
     for m in METHODS:
         t = R.trace(m, y)
         if t is None:
@@ -862,11 +857,19 @@ def fig_hourly(R, out):
         n = R.network(m, y)
         h = np.arange(len(t["act_b"])) % 24
         ps = n["P_slack"] if n is not None else (t["P_def"] - t["P_curt"]) / 1e6
-        for ax, x in zip(axs, (ps, t["act_b"] / 1e6, t["act_h"] / 1e6)):
-            ax.plot(range(24), [np.mean(x[h == i]) for i in range(24)], LS[m], color=COLOR[m], lw=1.0, label=NAME[m])
+        prof[m] = [np.array([np.mean(x[h == i]) for i in range(24)]) for x in (ps, t["act_b"] / 1e6, t["act_h"] / 1e6)]
+    lines = [("mpc", BLUE, "-", "MPC"), ("mpcdrl", RED, "-", "MPC-CPO")]
+    if direct:
+        prof["direct"] = [np.mean([prof[m][j] for m in direct], axis=0) for j in range(3)]
+        lines.append(("direct", ORANGE, "--", "MPC clone and Case 1 (mean of %d)" % len(direct)))
+    for m, col, ls, lab in lines:
+        if m in prof:
+            for ax, x in zip(axs, prof[m]):
+                ax.plot(range(24), x, ls, color=col, lw=1.1, label=lab)
     a2 = axs[0].twinx()
     a2.step(np.r_[np.arange(24), 24] - 0.5, np.r_[R.pi, R.pi[-1]], where="post", color=MUTED, lw=0.8)
-    a2.set_ylabel("import price", color=MUTED, fontsize=7)
+    a2.set_ylabel("import price (cu/MWh)", color=MUTED, fontsize=7)
+    a2.tick_params(axis="y", labelsize=6.5, colors=MUTED)
     a2.grid(False)
     a2.spines["right"].set_visible(True)
     for ax, (l, t_) in zip(axs, (("a", "Substation power (+ import)"), ("b", "Battery (+ discharge)"),
@@ -876,10 +879,10 @@ def fig_hourly(R, out):
         ax.set_xticks([0, 6, 12, 18, 23])
         panel(ax, l, t_)
     axs[0].set_ylabel("MW, mean over %d" % y)
-    fig.tight_layout(w_pad=0.6)
-    fig_legend_below(fig, handles=[Line2D([], [], color=COLOR[m], ls=LS[m], lw=1.3, label=NAME[m]) for m in METHODS]
-                     + [Line2D([], [], color=MUTED, lw=0.8, label="import price, (a) right axis")], ncol=7,
-                     columnspacing=1.0)
+    fig.tight_layout(w_pad=2.2)
+    fig_legend_below(fig, handles=[Line2D([], [], color=c, ls=ls, lw=1.3, label=lab) for _, c, ls, lab in lines]
+                     + [Line2D([], [], color=MUTED, lw=0.8, label="import price, (a) right axis")], ncol=4,
+                     columnspacing=1.2)
     save(fig, out, "F09_hourly_profiles")
 
 
@@ -902,7 +905,7 @@ def fig_voltage(R, out):
     cb = fig.colorbar(im, ax=a, fraction=0.06, pad=0.02)
     cb.set_label("V (pu)", fontsize=7.5)
     cb.ax.tick_params(labelsize=7)
-    panel(a, "a", "MPC, %s, exact DistFlow" % OP_DATE.strftime("%d %b"))
+    panel(a, "a", "MPC, %s, nonlinear DistFlow" % OP_DATE.strftime("%d %b"))
     x = np.arange(1, 34)
     segs = [np.arange(1, 34)]
     for hh, col in zip(VOLT_HOURS, ["#123a6b", AQUA, YELLOW, RED]):

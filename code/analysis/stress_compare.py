@@ -64,7 +64,7 @@ mpc = {"chi": np.mean([mk[y]["cost_ratio_pct_exact"] for y in YEARS]),
        "vmin": np.mean([mk[y]["v_min_exact"] for y in YEARS])}
 
 
-def method(run, algo, seeds, d_c=None):
+def method(run, algo, seeds, d_c=None, constrained=False):
     d_c = D_C if d_c is None else d_c
     tag = algo + "_%d_s" + "%d"
     R = {(y, s): js(os.path.join(run, "drl", "result_%s.json" % ((algo + "_%d_s%d") % (y, s))))
@@ -86,7 +86,17 @@ def method(run, algo, seeds, d_c=None):
            "per_seed": {int(s): float(chi[s]) for s in seeds}}
     if algo == "mpcdrl":
         val = {s: R[(YEARS[0], s)]["val_score_pct"] for s in seeds}
-        sel = min(seeds, key=lambda s: val[s])
+        share = {}
+        for s in seeds:
+            h = js(os.path.join(run, "drl", "history_mpcdrl_train_s%d.json" % s))
+            e = [x for x in h if x["ep"] == int(R[(YEARS[0], s)]["best_episode"]) and "val_score" in x]
+            share[s] = float(e[0].get("val_share", float("nan"))) if e else float("nan")
+        if constrained:     # the cheapest seed whose kept checkpoint meets d_C on validation, else the lowest share
+            ok = [s for s in seeds if share[s] <= d_c]
+            sel = min(ok, key=lambda s: val[s]) if ok else min(seeds, key=lambda s: share[s])
+        else:
+            sel = min(seeds, key=lambda s: val[s])
+        out["val_share"] = {int(s): v for s, v in share.items()}
         lo2, hi2 = boot(dd[sel])
         out.update(sel=int(sel), val={int(s): float(v) for s, v in val.items()},
                    ep={int(s): int(R[(YEARS[0], s)]["best_episode"]) for s in seeds},
@@ -122,6 +132,11 @@ if os.path.exists(os.path.join(RUN_PPO, "drl", "result_mpcdrl_2023_s4.json")):
 RUN_D01 = os.path.join(CODE, "runs", "stress1.4_d01")
 if os.path.exists(os.path.join(RUN_D01, "drl", "result_mpcdrl_2023_s4.json")):
     res["MPC-CPO (CPO, d_C = 0.01)"] = method(RUN_D01, "mpcdrl", [0, 1, 2, 3, 4], d_c=0.01)
+for rn, nm, dc in (("stress1.4_cs", "MPC-CPO (CPO, constraint-aware selection)", D_C),
+                   ("stress1.4_d01_cs", "MPC-CPO (CPO, d_C = 0.01, constraint-aware selection)", 0.01)):
+    rd = os.path.join(CODE, "runs", rn)
+    if os.path.exists(os.path.join(rd, "drl", "result_mpcdrl_2023_s4.json")):
+        res[nm] = method(rd, "mpcdrl", [0, 1, 2, 3, 4], d_c=dc, constrained=True)
 
 L = ["# Stressed case: demand x1.4, cost limit d_C = %.3f" % D_C, "",
      "MPC: chi %.3f %%, kappa_V %.2f %%, %.0f violating h/yr (nonlinear), planning-model share %.2f %%, mean annual V_min %.4f pu"
@@ -138,9 +153,10 @@ for n in [x for _, x in names] + [k for k in res if k.startswith("MPC-CPO")]:
 for n in [k for k in res if k.startswith("MPC-CPO")]:
     r = res[n]
     L += ["", "%s: selected seed %d (episode %d), Δ %+.3f pp [%+.3f, %+.3f], cheaper in %d of 5 years, %.1f violating h/yr; "
-          "validation %s; kept episodes %s" % (n, r["sel"], r["ep"][r["sel"]], r["d_sel"], r["ci_sel"][0], r["ci_sel"][1],
+          "validation %s; validation share %s; kept episodes %s" % (n, r["sel"], r["ep"][r["sel"]], r["d_sel"], r["ci_sel"][0], r["ci_sel"][1],
                                               r["sel_years_cheaper"], r["sel_viol_h"],
-                                              {k: round(v, 3) for k, v in r["val"].items()}, r["ep"])]
+                                              {k: round(v, 3) for k, v in r["val"].items()},
+                                              {k: round(v, 4) for k, v in r.get("val_share", {}).items()}, r["ep"])]
 txt = "\n".join(L) + "\n"
 os.makedirs(paths.OUT, exist_ok=True)
 io.open(os.path.join(paths.OUT, "stress.md"), "w", encoding="utf-8").write(txt)

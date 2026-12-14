@@ -39,13 +39,14 @@ def _plant(task):
     y = int(task["year"])
     horizon = int(task.get("horizon", H))
     demand = task.get("demand", "base")
+    slopes = task.get("slopes")
 
     class Plant(TD.TargetsYear):
         def __init__(self):
             super(Plant, self).__init__(b, cfg, y)
-            if horizon != H:
+            if horizon != H or slopes is not None:
                 import dayahead
-                self.ctl = dayahead.new_controller(b, cfg, horizon=horizon)
+                self.ctl = dayahead.new_controller(b, cfg, horizon=horizon, slopes=slopes)
                 self.c0 = self.ctl.c.copy()
                 k = np.arange(self.ctl.H) * b["M2"].NV
                 self.i_bd, self.i_bc = k + b["M2"].BD, k + b["M2"].BC

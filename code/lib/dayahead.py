@@ -38,11 +38,13 @@ def install_capture(M2):
     return M2.clarabel.DefaultSolver
 
 
-def new_controller(b, cfg, horizon=H_DAY):
+def new_controller(b, cfg, horizon=H_DAY, slopes=None):
+    """slopes: (a_lo, a_hi) of the hydrogen terminal value, if not the default (1.5, 0.5)."""
     M2 = b["M2"]
     install_capture(M2)
+    kw = {} if slopes is None else {"a_lo": float(slopes[0]), "a_hi": float(slopes[1])}
     ctl = M2.MPC2(horizon=horizon, rho=0.01, lam_v=10.0, lam_term=800.0, s_res=float(getattr(cfg, "S_RES", 0.3)),
-                  s_conv=float(cfg.S_CONV_MVA))
+                  s_conv=float(cfg.S_CONV_MVA), **kw)
     import tariff4 as G4
     return G4.apply_prices(ctl, M2, cfg)
 

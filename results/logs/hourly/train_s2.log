@@ -1,0 +1,38 @@
+  BC epoch   0  action MSE 0.0392
+  BC epoch  10  action MSE 0.0164
+  BC epoch  20  action MSE 0.0139
+  BC epoch  30  action MSE 0.0127
+  BC epoch  40  action MSE 0.0120
+  BC epoch  50  action MSE 0.0113
+  BC epoch  59  action MSE 0.0108
+  ep   0  (hourly MPC clone)  val chi_plan 22.732 %  share 0.0000  0 min
+  ep  10  train 2009  return -450.3  |  val chi_plan 22.731 %  share 0.0000  (best 22.731 @ ep 10)  4 min
+  ep  20  train 2005  return -364.4  |  val chi_plan 22.742 %  share 0.0000  (best 22.731 @ ep 10)  9 min
+  ep  30  train 2010  return -456.8  |  val chi_plan 22.752 %  share 0.0000  (best 22.731 @ ep 10)  13 min
+  ep  40  train 2014  return -448.8  |  val chi_plan 22.759 %  share 0.0000  (best 22.731 @ ep 10)  16 min
+  ep  50  train 2014  return -448.3  |  val chi_plan 22.788 %  share 0.0000  (best 22.731 @ ep 10)  18 min
+  ep  60  train 2012  return -466.3  |  val chi_plan 22.764 %  share 0.0000  (best 22.731 @ ep 10)  20 min
+  ep  70  train 2008  return -346.2  |  val chi_plan 22.802 %  share 0.0000  (best 22.731 @ ep 10)  22 min
+  ep  80  train 2008  return -344.5  |  val chi_plan 22.815 %  share 0.0000  (best 22.731 @ ep 10)  24 min
+  ep  90  train 2010  return -457.5  |  val chi_plan 22.828 %  share 0.0000  (best 22.731 @ ep 10)  26 min
+  ep 100  train 2005  return -365.9  |  val chi_plan 22.814 %  share 0.0000  (best 22.731 @ ep 10)  28 min
+  ep 110  train 2013  return -384.3  |  val chi_plan 22.754 %  share 0.0000  (best 22.731 @ ep 10)  30 min
+  ep 120  train 2009  return -451.1  |  val chi_plan 22.757 %  share 0.0000  (best 22.731 @ ep 10)  32 min
+  ep 130  train 2009  return -451.0  |  val chi_plan 22.834 %  share 0.0000  (best 22.731 @ ep 10)  34 min
+  ep 140  train 2007  return -407.1  |  val chi_plan 22.834 %  share 0.0000  (best 22.731 @ ep 10)  36 min
+  ep 150  train 2006  return -352.1  |  val chi_plan 22.857 %  share 0.0000  (best 22.731 @ ep 10)  39 min
+  ep 160  train 2014  return -448.0  |  val chi_plan 22.848 %  share 0.0000  (best 22.731 @ ep 10)  40 min
+  ep 170  train 2016  return -389.9  |  val chi_plan 22.878 %  share 0.0000  (best 22.731 @ ep 10)  43 min
+  ep 180  train 2005  return -367.6  |  val chi_plan 22.904 %  share 0.0000  (best 22.731 @ ep 10)  44 min
+  ep 190  train 2009  return -452.2  |  val chi_plan 22.898 %  share 0.0000  (best 22.731 @ ep 10)  46 min
+  ep 200  train 2016  return -391.2  |  val chi_plan 22.902 %  share 0.0000  (best 22.731 @ ep 10)  48 min
+TEST cpo 2019 s2: chi 30.304 % (MPC 30.091 %), kappa 100.00 %
+TEST cpo 2020 s2: chi 30.170 % (MPC 29.943 %), kappa 100.00 %
+TEST cpo 2021 s2: chi 21.700 % (MPC 21.606 %), kappa 100.00 %
+TEST cpo 2022 s2: chi 23.556 % (MPC 23.258 %), kappa 100.00 %
+TEST cpo 2023 s2: chi 31.310 % (MPC 30.884 %), kappa 100.00 %
+TEST clone 2019 s2: chi 30.291 % (MPC 30.091 %), kappa 100.00 %
+TEST clone 2020 s2: chi 30.181 % (MPC 29.943 %), kappa 100.00 %
+TEST clone 2021 s2: chi 21.702 % (MPC 21.606 %), kappa 100.00 %
+TEST clone 2022 s2: chi 23.551 % (MPC 23.258 %), kappa 100.00 %
+TEST clone 2023 s2: chi 31.314 % (MPC 30.884 %), kappa 100.00 %

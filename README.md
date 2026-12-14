@@ -2,13 +2,15 @@
 
 Code and results for the paper
 
-> **Learning Terminal Storage Values for Model Predictive Control of a Hydrogen–Battery Microgrid**
+> **Learning Terminal Storage Values for Day-Ahead Scheduling of a Hydrogen–Battery Microgrid:
+> A Constrained Deep Reinforcement Learning Benchmark**
 
 A day-ahead MPC schedules a grid-connected PV–wind–battery–hydrogen plant on the IEEE 33-bus
 feeder under a time-of-use tariff. In MPC-CPO, a CPO agent sets the MPC's end-of-day values of
 stored hydrogen and battery energy once a day. It is compared with the MPC, with tuned fixed and
-seasonal terminal values, and with four constrained DRL policies (FP-PPO, PD-PPO, FOCOPS, CPO)
-that set the 24 h schedule directly. Training years 2005–2016, validation 2017–2018, test 2019–2023.
+seasonal terminal values, with separately tuned hydrogen slopes, with four constrained DRL policies
+(FP-PPO, PD-PPO, FOCOPS, CPO) that set the 24 h schedule directly, and with an hourly sequential CPO
+policy. Training years 2005–2016, validation 2017–2018, test 2019–2023.
 
 ## Layout
 
@@ -30,7 +32,8 @@ code/
   lib/                       run stages: day-ahead loop, tariff, demonstrations, DRL training
   mpc_drl_targets/           MPC-CPO environment and training loop
   analysis/                  confidence intervals, perfect-foresight reference, water value, sweeps,
-                             longer horizons, stressed case, comparison of update rules
+                             separate hydrogen slopes, hourly CPO, longer horizons, stressed case,
+                             comparison of update rules, market-data scenario
 data/weather/                PVGIS hourly weather, Hurghada, Egypt, 2005–2023
 data/forecasts/              24 h demand, PV and wind forecasts used by the planner, one file per year
 data/forecaster/             trained weights of the residual LSTM forecaster
@@ -64,6 +67,20 @@ python horizon_ci.py
 python gap_table.py
 python gap_bars.py
 python wh_sweep_fig.py 1
+python slopes_sweep.py                   # separate hydrogen slopes (Table 6, Figure 8)
+python hourly_cpo.py demos               # hourly sequential policy: demonstrations from the MPC
+python hourly_cpo.py train 0 --episodes 200   # one seed (0, 1, 2 in the paper)
+python hourly_cpo.py report              # hourly clone and hourly CPO (Tables 4 and 5)
+python hourly_cpo.py retest 0            # re-score a trained seed with every annual indicator
+```
+
+The market-data scenario uses the Open Power System Data time series (60 min, single index,
+version 2020-10-06; https://doi.org/10.25832/time_series/2020-10-06). Download
+`time_series_60min_singleindex.csv` (about 125 MB) and run, from `code/analysis/`:
+
+```
+python opsd_scenario.py setup path/to/time_series_60min_singleindex.csv
+python opsd_scenario.py run --workers 4
 ```
 
 Results are written to `code/runs/<RUN_NAME>/`; the analysis scripts write to
@@ -81,8 +98,10 @@ the stages it needs, and run the matching analysis script:
 | `mpccpo_100ep.py` | MPC-CPO trained for 100 episodes | S1, S3 | `S5_figures.py` |
 | `mpc_fpppo.py`, `mpc_focops.py` | MPC-CPO loop with FP-PPO or FOCOPS | S1, S3 | `compare_algos.py` |
 | `stress1.4.py`, `stress1.4_fpppo.py`, `stress1.4_d01.py` | demand ×1.4, voltage limit 0.02 (0.01) | S1, S2, S3 | `stress_compare.py`, `stress_diag.py` |
+| `stress1.4_cs.py`, `stress1.4_d01_cs.py` | as above, MPC-CPO checkpoints selected subject to the voltage limit | S3 (MPC from `stress1.4`) | `stress_compare.py`, `stress_diag.py`, `stress_figure.py` |
 | `battery_only.py` | no electrolyser or fuel cell | S1 | `stats_case2.py` |
 | `eta095.py`, `tank_realgas.py` | battery efficiency 0.95; tank reduced for the real-gas factor | S1 | — |
+| `store_real.py` | both changes together, MPC-CPO retrained with ten seeds | S1, S3 | `results/variants/store_real/store_real_summary.json` |
 
 `python train_forecaster.py` rebuilds `data/forecasts/` from the weights in `data/forecaster/`
 (`--force` retrains them first). The weather cache in `data/weather/cache/` is built on first use.
@@ -131,27 +150,32 @@ and `v11` (further seeds) of the main run.
 |---|---|
 | Table 2 | `results/tables/T1_plant_tariff.md` |
 | Table 3 | `code/config.py` |
-| Table 4 | `results/drl/history_*.json`, `results/drl/result_*.json` (`minutes`), `results/analysis/stats_case1.md` |
-| Table 5, Figure 6 | `results/tables/T2_main_results.md`, `results/analysis/stats_case1.md`, `results/figures/F01_cost_per_year.pdf` |
-| Table 6, Figures 7–9 | `results/tables/T4_case2_per_year.md`, `T5_case2_seeds.md`, `results/analysis/stats_case2.md`, `results/figures/F04_*`, `F06_*`, `F05_*` |
-| Table 7, Figure 10 | `results/analysis/gap_table.md`, `horizon7d.json`, `pf_*.json`, `water_value.md`, `results/baselines/S6_terminal_baselines.md`, battery-only row: `results/analysis/stats_case2.md`, `results/variants/battery_only/mpc/`; `results/figures/gap_bars.pdf` |
-| Figure 11 | `results/analysis/sweep/sweep_wB_1.000.md`, `results/figures/wh_sweep.pdf` |
-| Table 8 | `results/analysis/algos.md` |
-| Table 9 | `results/analysis/stress.md`, `stress_diag.md` |
-| Table 10 | `results/tables/T6_energy_cost_breakdown.md` |
-| Table 11 | `results/sensitivity/S7_demand_sensitivity.md` |
+| Table 4 | `results/drl/history_*.json`, `results/drl/result_*.json` (`minutes`), `results/analysis/stats_case1.md`; hourly rows: `results/hourly/`, `results/logs/hourly/` |
+| Table 5, Figure 5 | `results/tables/T2_main_results.md`, `results/analysis/stats_case1.md`, `results/analysis/stats_case2.md`, `results/hourly/hourly_table5.json`, `results/figures/F01_cost_per_year.pdf` |
 | Figure 3 | `results/figures/F00_value_concept.pdf` |
-| Figure 5 | `results/figures/F03_case1_training.pdf` |
-| Figures 12–14 | `results/figures/F08_operation_day.pdf`, `F10_voltage.pdf`, `F12_power_flows.pdf` |
-| Figure 15 | `results/figures/F07_daily_paired.pdf`, `results/tables/T7_daily_paired.md` |
-| Figure 16 | `results/figures/F09_hourly_profiles.pdf` |
-| Plant-parameter runs (Section 4.7) | `results/variants/eta095/mpc/`, `results/variants/tank_realgas/mpc/` |
+| Figure 4 | `results/figures/F03_case1_training.pdf` |
+| Figures 6–7 | `results/figures/F04_case2_training.pdf`, `F05_case2_learned_values.pdf` |
+| Table 6, Figure 8 | `results/analysis/gap_table.md`, `slopes_sweep.md`, `horizon7d.json`, `pf_*.json`, `water_value.md`, `results/baselines/S6_terminal_baselines.md`, battery-only row: `results/analysis/stats_case2.md`, `results/variants/battery_only/mpc/`; `results/figures/gap_bars.pdf` |
+| Figure 9 | `results/analysis/sweep/sweep_wB_1.000.md`, `results/figures/wh_sweep.pdf` |
+| Table 7 | `results/analysis/algos.md` |
+| Table 8, Figure 10 | `results/analysis/stress.md`, `stress_diag.md`, `results/variants/stress1.4*/`, `results/figures/stress_voltage.pdf` |
+| Figure 11 | `results/figures/F08_operation_day.pdf` |
+| Figure 12 | `results/figures/F07_daily_paired.pdf`, `results/tables/T7_daily_paired.md` |
+| Table 9 | `results/tables/T6_energy_cost_breakdown.md` |
+| Figure 13 | `results/figures/F09_hourly_profiles.pdf` |
+| Table 10 | `results/sensitivity/S7_demand_sensitivity.md` |
+| Plant-parameter runs (Section 4.7) | `results/variants/eta095/mpc/`, `results/variants/tank_realgas/mpc/`, `results/variants/store_real/` |
+| Market-data scenario (Section 4.7) | `results/variants/opsd/opsd_results.json` |
+| Supplementary Figures S1–S2 | `results/figures/F12_power_flows.pdf`, `F10_voltage.pdf` |
 
 ## Data
 
 Weather data: PVGIS, European Commission Joint Research Centre,
 https://re.jrc.ec.europa.eu/pvg_tools/en/ (© European Union, 2001–2026). Reuse is authorised
 provided the source is acknowledged.
+
+Load and price data of the market-data scenario (not included; see above): Open Power System Data,
+Data Package Time Series, version 2020-10-06, https://doi.org/10.25832/time_series/2020-10-06.
 
 ## Licence
 

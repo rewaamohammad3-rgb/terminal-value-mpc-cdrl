@@ -1,0 +1,68 @@
+{
+ "cpo": {
+  "2019": {
+   "cost_ratio_pct": 28.618990944239183,
+   "cost_ratio_pct_exact": 30.28772064590647,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  },
+  "2020": {
+   "cost_ratio_pct": 28.369959513148764,
+   "cost_ratio_pct_exact": 30.02156350609707,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  },
+  "2021": {
+   "cost_ratio_pct": 19.937711685219377,
+   "cost_ratio_pct_exact": 21.558597293418963,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  },
+  "2022": {
+   "cost_ratio_pct": 21.75311221723386,
+   "cost_ratio_pct_exact": 23.352240260870445,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  },
+  "2023": {
+   "cost_ratio_pct": 29.335344042422687,
+   "cost_ratio_pct_exact": 31.00008637328891,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  }
+ },
+ "clone": {
+  "2019": {
+   "cost_ratio_pct": 28.701725344671736,
+   "cost_ratio_pct_exact": 30.38751629426856,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  },
+  "2020": {
+   "cost_ratio_pct": 28.527500099108515,
+   "cost_ratio_pct_exact": 30.19819061211413,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  },
+  "2021": {
+   "cost_ratio_pct": 19.99181215911161,
+   "cost_ratio_pct_exact": 21.636558358176266,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  },
+  "2022": {
+   "cost_ratio_pct": 21.90659385341244,
+   "cost_ratio_pct_exact": 23.53025272915157,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  },
+  "2023": {
+   "cost_ratio_pct": 29.56223413770449,
+   "cost_ratio_pct_exact": 31.248318907393546,
+   "kappa_exact_pct": 100.0,
+   "violating_hours": 0
+  }
+ },
+ "best_ep": 80,
+ "minutes": 47.719253381093345
+}
